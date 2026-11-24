@@ -24,6 +24,12 @@ import net.vg.fishingfrenzy.entity.client.BreamModel;
 import net.vg.fishingfrenzy.entity.client.BullheadModel;
 import net.vg.fishingfrenzy.entity.client.CatfishModel;
 import net.vg.fishingfrenzy.entity.client.WoodskipModel;
+import net.vg.fishingfrenzy.entity.client.SturgeonModel;
+import net.vg.fishingfrenzy.entity.client.RainbowTroutModel;
+import net.vg.fishingfrenzy.entity.client.IcePipModel;
+import net.vg.fishingfrenzy.entity.client.AnglerModel;
+import net.vg.fishingfrenzy.entity.client.LargemouthBassModel;
+import net.vg.fishingfrenzy.entity.client.SlimejackModel;
 import net.vg.fishingfrenzy.entity.client.CarpModel;
 import net.vg.fishingfrenzy.entity.client.CobblestoneFishModel;
 import net.vg.fishingfrenzy.entity.client.DoradoModel;
@@ -57,7 +63,13 @@ public class DynamicFishSystem {
             Map.entry("eel", EelModel.class),
             Map.entry("tuna", TunaModel.class),
             Map.entry("void_salmon", VoidSalmonModel.class),
-            Map.entry("walleye", WalleyeModel.class)
+            Map.entry("walleye", WalleyeModel.class),
+            Map.entry("sturgeon", SturgeonModel.class),
+            Map.entry("rainbow_trout", RainbowTroutModel.class),
+            Map.entry("ice_pip", IcePipModel.class),
+            Map.entry("angler", AnglerModel.class),
+            Map.entry("largemouth_bass", LargemouthBassModel.class),
+            Map.entry("slimejack", SlimejackModel.class)
     );
 
     public static void registerAllFish() {

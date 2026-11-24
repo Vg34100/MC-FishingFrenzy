@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "rainbow_trout",
+  "ingredient": "fishingfrenzy:rainbow_trout",
+  "result": {
+    "id": "fishingfrenzy:cooked_rainbow_trout"
+  }
+}

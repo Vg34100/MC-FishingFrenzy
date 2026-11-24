@@ -1,66 +1,60 @@
 package net.vg.fishingfrenzy.entity.client;
 
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-// Made with Blockbench 5.1.3
-// Exported for Minecraft version 1.17 or later with Mojang mappings
-// Paste this class into your mod and generate all required imports
-
-
+/** Generated from dorado.bbmodel by fishgen.py; edit the Blockbench model and regenerate. */
 public class DoradoModel extends EntityModel<LivingEntityRenderState> {
-	private final ModelPart dorado;
-	private final ModelPart main;
-	private final ModelPart head;
-	private final ModelPart body;
-	private final ModelPart tail;
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
+            Identifier.fromNamespaceAndPath("fishingfrenzy", "dorado"), "main");
 
-	public DoradoModel(ModelPart root) {
-        super(root.getChild("dorado"));
-		this.dorado = root.getChild("dorado");
-		this.main = this.dorado.getChild("main");
-		this.head = this.main.getChild("head");
-		this.body = this.main.getChild("body");
-		this.tail = this.main.getChild("tail");
-	}
+    private final ModelPart fish;
+    private final ModelPart tail;
 
-	public static LayerDefinition createBodyLayer() {
-		MeshDefinition meshdefinition = new MeshDefinition();
-		PartDefinition partdefinition = meshdefinition.getRoot();
+    public DoradoModel(ModelPart root) {
+        super(root.getChild("root"));
+        this.fish = root.getChild("root");
+        this.tail = this.fish.getChild("tail");
+    }
 
-		PartDefinition dorado = partdefinition.addOrReplaceChild("dorado", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition main = dorado.addOrReplaceChild("main", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create()
+                        .texOffs(28, 0).addBox(-1.25F, -1.5F, -8.0F, 2.5F, 3.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 0).addBox(-1.5F, -2.0F, -4.0F, 3.0F, 4.0F, 7.0F, new CubeDeformation(0.0F))
+                        .texOffs(52, 0).addBox(0.0F, -4.0F, -3.0F, 0.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 12).addBox(0.0F, 2.0F, 0.0F, 0.0F, 1.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 18.0F, 0.0F));
+        root.addOrReplaceChild("left_pectoral", CubeListBuilder.create().texOffs(7, 12).addBox(0.0F, 0.0F, 0.0F, 2.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.5F, 0.5F, -3.0F, 0.0F, 0.0F, -0.4363F));
+        root.addOrReplaceChild("right_pectoral", CubeListBuilder.create().texOffs(18, 12).addBox(-2.0F, 0.0F, 0.0F, 2.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.5F, 0.5F, -3.0F, 0.0F, 0.0F, 0.4363F));
+        PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(42, 0).addBox(-0.75F, -1.0F, -3.0F, 1.5F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+                        .texOffs(21, 0).addBox(0.0F, -2.5F, 0.0F, 0.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 6.0F));
 
-		PartDefinition head = main.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 16).addBox(-3.0F, -4.0F, -3.0F, 6.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 22).addBox(-2.5F, -5.0F, -4.0F, 5.0F, 1.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 16).addBox(-2.5F, -4.0F, -5.0F, 5.0F, 4.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(meshdefinition, 64, 32);
+    }
 
-		PartDefinition body = main.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -3.0F, -1.0F, 6.0F, 3.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(22, 13).addBox(3.0F, -1.0F, -1.0F, 1.0F, 0.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 0).addBox(4.0F, -1.0F, -1.0F, 1.0F, 0.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 2).addBox(-5.0F, -1.0F, -1.0F, 1.0F, 0.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 22).addBox(-4.0F, -1.0F, -1.0F, 1.0F, 0.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 9).addBox(-2.5F, -4.0F, -1.0F, 5.0F, 1.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 4).addBox(0.0F, -7.0F, -1.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 22).addBox(0.0F, -8.0F, 0.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 25).addBox(0.0F, -7.0F, 1.0F, 0.0F, 3.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(22, 9).addBox(-2.5F, -5.0F, -1.0F, 5.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+    private void applySwimmingAnimation(LivingEntityRenderState state) {
+        float swimWave = Mth.sin(state.ageInTicks * 0.6F);
+        float swimScale = state.isInWater ? 1.0F : 1.4F;
+        this.fish.yRot += -0.05F * swimWave * swimScale;
+        this.tail.yRot += -0.30F * swimWave * swimScale;
+    }
 
-		PartDefinition tail = main.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(24, 8).addBox(-1.0F, 0.0F, 0.0F, 2.0F, 0.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(22, 12).addBox(-2.0F, 0.0F, 1.0F, 4.0F, 0.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(18, 25).addBox(1.0F, 0.0F, 2.0F, 1.0F, 0.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(22, 25).addBox(-2.0F, 0.0F, 2.0F, 1.0F, 0.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.0F, 5.0F));
-
-		return LayerDefinition.create(meshdefinition, 64, 64);
-	}
-
-	@Override
-	public void setupAnim(LivingEntityRenderState state) {
-		this.tail.xRot = Mth.sin(state.ageInTicks * (state.isInWater ? 0.7F : 1.35F)) * (state.isInWater ? 0.55F : 0.9F);
-	}
+    @Override
+    public void setupAnim(LivingEntityRenderState state) {
+        this.root().getAllParts().forEach(ModelPart::resetPose);
+        this.applySwimmingAnimation(state);
+    }
 }

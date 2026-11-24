@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fishingfrenzy:item/ice_pip_bait",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5646098
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1378565
+      }
+    ]
+  }
+}

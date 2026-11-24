@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"fishingfrenzy:item/cobblestone_fish"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fishingfrenzy:item/cobblestone_fish_spawn_egg"
+  }
+}

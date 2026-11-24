@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"fishingfrenzy:item/dorado"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fishingfrenzy:item/dorado_spawn_egg"
+  }
+}
