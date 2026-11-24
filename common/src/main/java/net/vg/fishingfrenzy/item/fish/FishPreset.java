@@ -84,7 +84,7 @@ public class FishPreset {
     };
 
     public static Consumer<FishPropertiesBuilder> TIME_DUSK = builder -> {
-        builder.setMinTime(19000).setMaxTime(23000);
+        builder.setMinTime(11500).setMaxTime(14000);
     };
 
     public static Consumer<FishPropertiesBuilder> WEATHER_RAIN = builder -> {

@@ -11,6 +11,9 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.EyesLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -46,6 +49,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class DynamicFishSystem {
     private static final Map<String, Class<? extends EntityModel<LivingEntityRenderState>>> FISH_MODELS = Map.ofEntries(
@@ -71,6 +75,9 @@ public class DynamicFishSystem {
             Map.entry("largemouth_bass", LargemouthBassModel.class),
             Map.entry("slimejack", SlimejackModel.class)
     );
+
+    /** Fish with a textures/entity/<name>_glow.png drawn full-bright on top (like spider eyes). */
+    private static final Set<String> GLOWING_FISH = Set.of("angler");
 
     public static void registerAllFish() {
         Constants.LOGGER.info("Registering dynamic fish");
@@ -134,6 +141,15 @@ public class DynamicFishSystem {
                             Class<? extends EntityModel<LivingEntityRenderState>> modelClass, ModelLayerLocation modelLayer) {
             super(context, createModel(context, fishRegistry, modelClass, modelLayer), fishRegistry.getShadowRadius());
             this.texture = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + ".png");
+            if (GLOWING_FISH.contains(fishRegistry.getFishName())) {
+                RenderType glow = RenderTypes.eyes(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + "_glow.png"));
+                this.addLayer(new EyesLayer<LivingEntityRenderState, EntityModel<LivingEntityRenderState>>(this) {
+                    @Override
+                    public RenderType renderType() {
+                        return glow;
+                    }
+                });
+            }
         }
 
         private static EntityModel<LivingEntityRenderState> createModel(EntityRendererProvider.Context context, FishRegistry fishRegistry,

@@ -281,6 +281,8 @@ public class FishManager {
                         .setPrimaryColor(0x322c1c)
                         .setSecondaryColor(0x8a6f30)
                         .setEntitySize(0.58f, 0.34f)
+                        .setMinTime(11500)
+                        .setMaxTime(23000)
                         .setShadowRadius(0.23f)
                         .setYRange(HeightRanges.SEA_LEVEL.getRange())
         );

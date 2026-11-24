@@ -80,6 +80,15 @@
               }
             },
             {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 12000,
+                "max": 24000
+              }
+            },
+            {
               "condition": "minecraft:location_check",
               "predicate": {
                 "biomes": "#fishingfrenzy:freshwater_fishing_biomes"
@@ -195,6 +204,15 @@
               }
             },
             {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 0,
+                "max": 12000
+              }
+            },
+            {
               "condition": "minecraft:location_check",
               "predicate": {
                 "biomes": "#fishingfrenzy:rainbow_trout_fishing_biomes"
@@ -243,6 +261,15 @@
               }
             },
             {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 12000,
+                "max": 24000
+              }
+            },
+            {
               "condition": "minecraft:location_check",
               "predicate": {
                 "biomes": "#fishingfrenzy:angler_fishing_biomes"
@@ -264,6 +291,15 @@
                     "max": 70.0
                   }
                 }
+              }
+            },
+            {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 0,
+                "max": 12000
               }
             },
             {
@@ -291,6 +327,15 @@
               }
             },
             {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 12000,
+                "max": 24000
+              }
+            },
+            {
               "condition": "minecraft:weather_check",
               "raining": true
             },
@@ -298,6 +343,255 @@
               "condition": "minecraft:location_check",
               "predicate": {
                 "biomes": "#fishingfrenzy:slimejack_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:bonefish",
+          "weight": 15,
+          "quality": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 0,
+                "max": 12000
+              }
+            },
+            {
+              "condition": "minecraft:weather_check",
+              "raining": false
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:bonefish_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:carp",
+          "weight": 50,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:carp_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:cobblestone_fish",
+          "weight": 40,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": -10.0,
+                    "max": 30.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:cobblestone_fish_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:dorado",
+          "weight": 15,
+          "quality": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 0,
+                "max": 12000
+              }
+            },
+            {
+              "condition": "minecraft:weather_check",
+              "raining": false
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:dorado_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:eel",
+          "weight": 15,
+          "quality": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 12000,
+                "max": 24000
+              }
+            },
+            {
+              "condition": "minecraft:weather_check",
+              "raining": true
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:eel_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:tuna",
+          "weight": 15,
+          "quality": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:tuna_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:void_salmon",
+          "weight": 1,
+          "quality": 3,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "max": -40.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:weather_check",
+              "thundering": true
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:void_salmon_fishing_biomes"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fishingfrenzy:walleye",
+          "weight": 15,
+          "quality": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "position": {
+                  "y": {
+                    "min": 0.0,
+                    "max": 70.0
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:time_check",
+              "clock": "minecraft:overworld",
+              "period": 24000,
+              "value": {
+                "min": 11500,
+                "max": 23000
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "#fishingfrenzy:freshwater_fishing_biomes"
               }
             }
           ]

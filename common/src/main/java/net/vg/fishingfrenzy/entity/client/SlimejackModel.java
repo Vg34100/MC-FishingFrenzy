@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -22,7 +23,8 @@ public class SlimejackModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart tail;
 
     public SlimejackModel(ModelPart root) {
-        super(root.getChild("body"));
+        // The shell texture is partly see-through.
+        super(root.getChild("body"), RenderTypes::entityTranslucent);
         this.fish = root.getChild("body");
         this.tail = this.fish.getChild("tail");
     }

@@ -220,9 +220,13 @@ if (usesLegacyLoom) {
                         }
                     }
 
-                    // Location predicates used a singular biome field in 1.21.
-                    fileTree(resourceRoot).matching { include 'data/**/loot_table/**/*.json' }.files.each { lootFile ->
-                        lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"'), 'UTF-8')
+                    // Location predicates used a singular biome field in 1.20.1
+                    // (1.21 already reads `biomes`; renaming it there silently
+                    // dropped every biome check). 1.20.1.gradle expands the tags.
+                    if (is120) {
+                        fileTree(resourceRoot).matching { include 'data/**/loot_table/**/*.json' }.files.each { lootFile ->
+                            lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"'), 'UTF-8')
+                        }
                     }
 
                     // Before item definitions, the fishing-rod cast state lived in
@@ -272,6 +276,10 @@ if (usesLegacyLoom) {
             doLast {
                 def legacyReplacements = [
                         '.getOverworldClockTime()': '.getDayTime()',
+                        'net.minecraft.client.renderer.rendertype.RenderTypes': 'net.minecraft.client.renderer.RenderType',
+                        'net.minecraft.client.renderer.rendertype.RenderType': 'net.minecraft.client.renderer.RenderType',
+                        'RenderTypes::': 'RenderType::',
+                        'RenderTypes.': 'RenderType.',
                         'net.minecraft.resources.Identifier': 'net.minecraft.resources.ResourceLocation',
                         'Identifier.fromNamespaceAndPath': 'ResourceLocation.fromNamespaceAndPath',
                         'net.minecraft.advancements.criterion.MinMaxBounds': 'net.minecraft.advancements.critereon.MinMaxBounds',
@@ -377,6 +385,8 @@ import net.vg.fishingfrenzy.item.fish.FishManager;'''
                         )
                         source = source.replaceAll(/import net\.minecraft\.client\.renderer\.entity\.state\.LivingEntityRenderState;\s*/, '')
                         source = source.replace('EntityModel<LivingEntityRenderState>', 'EntityModel<CustomBreedableSchoolingFishEntity>')
+                        // Before render states the model kept only its render type.
+                        source = source.replaceAll(/super\(root\.getChild\("[^"]+"\), RenderType::(\w+)\);/, 'super(RenderType::\$1);')
                         source = source.replaceAll(/\s*super\(root\.getChild\("[^"]+"\)\);/, '')
                         source = source.replace('private void applySwimmingAnimation(LivingEntityRenderState state)',
                                 'private void applySwimmingAnimation(CustomBreedableSchoolingFishEntity entity, float ageInTicks)')
@@ -698,6 +708,34 @@ if (matrixValue('minecraft_version') == '26.3') {
                     }
                 }
                 if (changed) file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(advancement)) + '\n', 'UTF-8')
+            }
+
+            // 26.3 loot tables: a condition's id moved from `condition` to `type`,
+            // entries take one `condition` (several become all_of), and
+            // `functions` became `modifier`. Unknown keys are ignored silently,
+            // so without this every biome/time/weather check is dropped.
+            def convertLoot
+            convertLoot = { node ->
+                if (node instanceof List) return node.collect { convertLoot(it) }
+                if (!(node instanceof Map)) return node
+                def out = [:]
+                node.each { key, value ->
+                    if (key == 'condition' && value instanceof String) {
+                        out.type = value
+                    } else if (key == 'conditions' && value instanceof List) {
+                        def terms = value.collect { convertLoot(it) }
+                        out.condition = terms.size() == 1 ? terms[0] : [type: 'minecraft:all_of', terms: terms]
+                    } else if (key == 'functions' && value instanceof List) {
+                        out.modifier = value.collect { convertLoot(it) }
+                    } else {
+                        out[key] = convertLoot(value)
+                    }
+                }
+                return out
+            }
+            fileTree(destinationDir).matching { include 'data/**/loot_table/**/*.json' }.files.each { file ->
+                def loot = convertLoot(new groovy.json.JsonSlurper().parse(file))
+                file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(loot)) + '\n', 'UTF-8')
             }
         }
     }
