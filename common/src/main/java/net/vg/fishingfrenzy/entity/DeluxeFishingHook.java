@@ -28,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.vg.fishingfrenzy.Constants;
 import net.vg.fishingfrenzy.FishingFrenzy;
 import net.vg.fishingfrenzy.item.DeluxeFishingRodItem;
+import net.vg.fishingfrenzy.item.FishingMedium;
 import net.vg.fishingfrenzy.item.bait.BaitItem;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.mixin.FishingHookAccessor;
@@ -84,14 +85,20 @@ public class DeluxeFishingHook extends FishingHook {
     private boolean removeIfInvalid(Player player) {
         ItemStack itemStack = player.getMainHandItem();
         ItemStack itemStack2 = player.getOffhandItem();
-        boolean bl = itemStack.is(ModItems.DELUXE_FISHING_ROD.get());
-        boolean bl2 = itemStack2.is(ModItems.DELUXE_FISHING_ROD.get());
+        boolean bl = itemStack.getItem() instanceof DeluxeFishingRodItem;
+        boolean bl2 = itemStack2.getItem() instanceof DeluxeFishingRodItem;
         if (!player.isRemoved() && player.isAlive() && (bl || bl2) && !(this.distanceToSqr(player) > 1024.0)) {
             return false;
         } else {
             this.discard();
             return true;
         }
+    }
+
+    /** Nether rod hooks sit in lava. */
+    @Override
+    public boolean fireImmune() {
+        return true;
     }
 
     @Override
@@ -135,6 +142,15 @@ public class DeluxeFishingHook extends FishingHook {
                 Constants.LOGGER.info("{}  {}", baitProperties.getMultiCatchAmount(), baitProperties.getMultiCatchChance());
             }
 
+
+            FishingMedium medium = FishingMedium.of(usedItem);
+            if (medium != FishingMedium.WATER) {
+                //? if >=1.21 {
+                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable());
+                //? } else {
+                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable());
+                *///? }
+            }
 
             List<ItemStack> list = lootTable.getRandomItems(lootParams);
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)player, usedItem, this, list);
@@ -205,6 +221,16 @@ public class DeluxeFishingHook extends FishingHook {
         if (FishManager.FISH_REGISTRY_MAP.containsKey("cobblestone_fish")
                 && itemStack.is(FishManager.FISH_REGISTRY_MAP.get("cobblestone_fish").getFishRegistry().get())) {
             itemStack = new ItemStack(Items.COBBLESTONE);
+        }
+        if (FishingMedium.of(player) != FishingMedium.WATER) {
+            // A catch tossed out of lava would burn, and one tossed from the void falls back in:
+            // it lands at the angler's feet instead.
+            ItemEntity landed = new ItemEntity(this.level(), player.getX(), player.getY() + 0.5, player.getZ(), itemStack.copy());
+            landed.setDeltaMovement(0.0, 0.1, 0.0);
+            if (this.level() instanceof ServerLevel sl && sl.addFreshEntity(landed) && itemStack.is(ItemTags.FISHES)) {
+                player.awardStat(Stats.FISH_CAUGHT, itemStack.getCount());
+            }
+            return;
         }
         double v = Math.sqrt(Math.sqrt(d * d + e * e + f * f)) * 0.08;
 

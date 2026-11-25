@@ -2,7 +2,10 @@ package net.vg.fishingfrenzy.forge.client;
 
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -24,6 +27,8 @@ public final class FishingFrenzyForgeClient {
             ModClientEvents.registerClient();
             LegacyItemVisuals.register();
         });
+        ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new FishingFrenzySettingsScreen(parent)));
     }
 
     @SubscribeEvent

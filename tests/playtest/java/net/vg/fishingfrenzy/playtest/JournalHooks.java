@@ -28,6 +28,15 @@ public final class JournalHooks {
         FishJournalScreen.open();
     }
 
+    /** client ...#settings : opens the settings screen. */
+    public static void settings(Minecraft mc, String args) {
+        //#if >=26.2
+        //mc.setScreenAndShow(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null));
+        //#else
+        mc.setScreen(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null));
+        //#endif
+    }
+
     /** client ...#select N : selects the Nth fish in the open journal. */
     public static void select(Minecraft mc, String args) throws ReflectiveOperationException {
         Object screen = Playtest.screen(mc);

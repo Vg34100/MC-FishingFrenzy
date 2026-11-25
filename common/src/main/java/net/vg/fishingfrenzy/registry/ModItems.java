@@ -59,6 +59,36 @@ public class ModItems {
                     *///? }
             FISHING_RODS);
 
+    public static final RegistrySupplier<Item> NETHER_FISHING_ROD = registerItem("nether_fishing_rod",
+            () -> new DeluxeFishingRodItem(itemProperties("nether_fishing_rod").fireResistant()
+                    .durability(64)
+                    //? if >=26.1 {
+                    .enchantable(1)
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY), net.vg.fishingfrenzy.item.FishingMedium.LAVA),
+                    //? } else if >=1.21 {
+                    /*
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY), net.vg.fishingfrenzy.item.FishingMedium.LAVA),
+                    *///? } else {
+                    /*
+                    , net.vg.fishingfrenzy.item.FishingMedium.LAVA),
+                    *///? }
+            FISHING_RODS);
+
+    public static final RegistrySupplier<Item> END_FISHING_ROD = registerItem("end_fishing_rod",
+            () -> new DeluxeFishingRodItem(itemProperties("end_fishing_rod")
+                    .durability(64)
+                    //? if >=26.1 {
+                    .enchantable(1)
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY), net.vg.fishingfrenzy.item.FishingMedium.VOID),
+                    //? } else if >=1.21 {
+                    /*
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY), net.vg.fishingfrenzy.item.FishingMedium.VOID),
+                    *///? } else {
+                    /*
+                    , net.vg.fishingfrenzy.item.FishingMedium.VOID),
+                    *///? }
+            FISHING_RODS);
+
     public static final RegistrySupplier<Item> FISH_JOURNAL = registerItem("fish_journal",
             () -> new net.vg.fishingfrenzy.item.FishJournalItem(itemProperties("fish_journal").stacksTo(1)));
 

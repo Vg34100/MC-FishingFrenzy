@@ -280,10 +280,10 @@ if (usesLegacyLoom) {
 
                     // Before item definitions, the fishing-rod cast state lived in
                     // the old model override system.
-                    def rodModel = new File(resourceRoot, 'assets/fishingfrenzy/models/item/deluxe_fishing_rod.json')
-                    if (rodModel.isFile()) {
+                    fileTree(new File(resourceRoot, 'assets/fishingfrenzy/models/item')).matching { include '*_fishing_rod.json' }.files.each { rodModel ->
+                        def name = rodModel.name - '.json'
                         def model = new groovy.json.JsonSlurper().parse(rodModel)
-                        model.overrides = [[predicate: [cast: 1], model: 'fishingfrenzy:item/deluxe_fishing_rod_cast']]
+                        model.overrides = [[predicate: [cast: 1], model: "fishingfrenzy:item/${name}_cast"]]
                         rodModel.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + '\n', 'UTF-8')
                     }
                 }

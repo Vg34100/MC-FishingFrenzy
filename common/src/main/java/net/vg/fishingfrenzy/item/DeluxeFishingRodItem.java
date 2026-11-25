@@ -59,8 +59,20 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     private static final int BAR_COLOR = 0xFF6666FF;
     private static final int TOOLTIP_MAX_WEIGHT = 64;
 
-    public DeluxeFishingRodItem(Properties pProperties) {
-        super(pProperties);
+    private final FishingMedium medium;
+
+    public DeluxeFishingRodItem(Properties properties) {
+        this(properties, FishingMedium.WATER);
+    }
+
+    public DeluxeFishingRodItem(Properties properties, FishingMedium medium) {
+        super(properties);
+        this.medium = medium;
+    }
+
+    /** Water for the Deluxe rod, lava for the Nether rod, the void for the End rod. */
+    public FishingMedium medium() {
+        return medium;
     }
 
     @Override

@@ -3,7 +3,11 @@ package net.vg.fishingfrenzy.neoforge.client;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen;
 //? if >=26.1 {
 //? } else {
 /*import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -21,6 +25,13 @@ import net.vg.fishingfrenzy.registry.DynamicFishSystem;
 *///? }
 public final class FishingFrenzyNeoForgeClient {
     private FishingFrenzyNeoForgeClient() {
+    }
+
+    @SubscribeEvent
+    public static void registerSettingsScreen(FMLClientSetupEvent event) {
+        ModList.get().getModContainerById(Constants.MOD_ID).orElseThrow()
+                .registerExtensionPoint(IConfigScreenFactory.class,
+                        (container, parent) -> new FishingFrenzySettingsScreen(parent));
     }
 
     @SubscribeEvent

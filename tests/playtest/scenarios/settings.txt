@@ -1,0 +1,8 @@
+# Settings screen opens and renders.
+world flat
+wait 40
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot settings
+quit

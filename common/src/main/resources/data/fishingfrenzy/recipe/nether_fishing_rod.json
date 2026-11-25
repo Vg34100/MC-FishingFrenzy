@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "r": "minecraft:blaze_rod",
+    "s": "minecraft:string"
+  },
+  "pattern": [
+    "  r",
+    " rs",
+    "r s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishingfrenzy:nether_fishing_rod"
+  }
+}

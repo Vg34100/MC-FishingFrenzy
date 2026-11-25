@@ -39,7 +39,21 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     private static final int CAPACITY = 64;
     private static final String CONTENTS = "Items";
 
-    public DeluxeFishingRodItem(Properties properties) { super(properties); }
+    private final FishingMedium medium;
+
+    public DeluxeFishingRodItem(Properties properties) {
+        this(properties, FishingMedium.WATER);
+    }
+
+    public DeluxeFishingRodItem(Properties properties, FishingMedium medium) {
+        super(properties);
+        this.medium = medium;
+    }
+
+    /** Water for the Deluxe rod, lava for the Nether rod, the void for the End rod. */
+    public FishingMedium medium() {
+        return medium;
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

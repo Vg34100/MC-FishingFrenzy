@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 *///? }
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.ResourceKey;
@@ -191,6 +192,10 @@ public final class FishJournalScreen extends Screen {
         }
         if (!entry.getYRange().matches(63)) {
             out.add(hints(entry.getYRange().matches(-50) && !entry.getYRange().matches(0) ? "deep" : "caves"));
+        }
+        String extra = "journal.fishingfrenzy.hint.extra." + entry.getFishName();
+        if (Language.getInstance().has(extra)) {
+            out.add(Component.translatable(extra));
         }
         return out;
     }
