@@ -7,6 +7,7 @@
   ],
   "mixins": [
     "FishingHookAccessor",
+    "FishingRodHookedTriggerMixin",
     "FishingHookValidityMixin"
   ],
   "injectors": {

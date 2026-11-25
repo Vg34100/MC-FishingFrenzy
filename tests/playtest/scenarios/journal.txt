@@ -1,0 +1,28 @@
+# Catch fish with real hooks, then check the journal stats and screen.
+world flat
+wait 40
+run fill -9 56 -9 9 62 9 minecraft:stone
+run fill -8 57 -8 8 62 8 minecraft:water
+run fillbiome -16 50 -16 16 70 16 minecraft:river
+run tp @s 0 64 14
+run time set noon
+run weather clear
+wait 10
+server net.vg.fishingfrenzy.playtest.JournalHooks#stats
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel river vanilla 0 60 0 150
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel river-deluxe deluxe 0 60 0 150
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect river 0 60 0 20
+server net.vg.fishingfrenzy.playtest.JournalHooks#stats
+run give @s fishingfrenzy:fish_journal
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#open
+wait 40
+screenshot journal_first
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 4
+wait 10
+screenshot journal_bullhead
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 13
+wait 10
+screenshot journal_uncaught
+quit

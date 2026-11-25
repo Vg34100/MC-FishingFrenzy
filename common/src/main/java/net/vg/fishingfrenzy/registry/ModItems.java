@@ -59,6 +59,9 @@ public class ModItems {
                     *///? }
             FISHING_RODS);
 
+    public static final RegistrySupplier<Item> FISH_JOURNAL = registerItem("fish_journal",
+            () -> new net.vg.fishingfrenzy.item.FishJournalItem(itemProperties("fish_journal").stacksTo(1)));
+
 //    public static final RegistrySupplier<Item> WORM_BAIT = registerItem("worm_bait",
 //            () -> new BaitItem(new Item.Properties(), new BaitPropertiesBuilder()
 //                    .setLuckBonus(1)

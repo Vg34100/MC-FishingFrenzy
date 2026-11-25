@@ -60,6 +60,7 @@ public class ModTabRegsitry {
     public static void register() {
         TABS.register();
         appendAll(FISHING_FRENZY_GROUP, ModItems.FISHING_RODS);
+        CreativeTabRegistry.append(FISHING_FRENZY_GROUP, ModItems.FISH_JOURNAL);
         appendAll(FISHING_FRENZY_GROUP, ModItems.BAIT_ITEMS);
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.FISH));
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.COOKED_FISH));

@@ -57,12 +57,10 @@ if (!usesLegacyLoom) {
         // root Architectury configuration.  This must be set before selecting a
         // loader so Loom constructs the matching game/provider pipeline.
         minecraft = matrixValue('minecraft_version')
-        if (matrixValue('minecraft_version') == '26.3') {
-            // Standalone nodes contain native loader code and no @ExpectPlatform
-            // stubs. Avoid the unnecessary runtime transformer and its lingering
-            // non-daemon workers after a dedicated server has stopped.
-            compileOnly()
-        }
+        // Standalone nodes contain native loader code and no @ExpectPlatform
+        // stubs. Skip the runtime transformer: its non-daemon worker pools keep
+        // a dev server's JVM alive after /stop.
+        compileOnly()
         platformSetupLoomIde()
         if (isFabric) {
             fabric()
