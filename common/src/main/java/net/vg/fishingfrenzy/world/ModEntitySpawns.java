@@ -107,7 +107,14 @@ public class ModEntitySpawns {
 
     /** Returns the first failed natural-spawn gate, or {@code null} when all gates pass. */
     public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
-        if (!WaterAnimal.checkSurfaceWaterAnimalSpawnRules((EntityType<? extends WaterAnimal>) type, level, spawnType, pos, random)) {
+        // Cave fish (height range below sea level) skip the vanilla surface band check,
+        // which only allows the 13 blocks under sea level.
+        boolean caveFish = !fishRegistry.getYRange().matches(level.getSeaLevel());
+        if (caveFish) {
+            if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos.below()).is(FluidTags.WATER)) {
+                return "cave_water";
+            }
+        } else if (!WaterAnimal.checkSurfaceWaterAnimalSpawnRules((EntityType<? extends WaterAnimal>) type, level, spawnType, pos, random)) {
             return "surface_water";
         }
         if (!hasMinimumConnectedWater(level, pos)) {
