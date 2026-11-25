@@ -4,13 +4,21 @@ import dev.architectury.registry.level.entity.EntityAttributeRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+//? if >=26.1 {
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
+//? } else {
+/*import net.minecraft.world.entity.animal.AbstractSchoolingFish;
+*///? }
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.vg.fishingfrenzy.Constants;
@@ -38,12 +46,16 @@ public class DynamicFishEntityGenerator {
                                 MobCategory.WATER_AMBIENT
                         )
                         .sized(fishRegistry.getEntityWidth(), fishRegistry.getEntityHeight())
+                        //? if >=26.1 {
                         .build(
                                 ResourceKey.create(
                                         Registries.ENTITY_TYPE,
                                         Identifier.fromNamespaceAndPath(Constants.MOD_ID, entityName)
                                 )
                         )
+                        //? } else {
+                        /*.build(entityName)
+                        *///? }
 //                        .build(Identifier.fromNamespaceAndPath(Constants.MOD_ID, entityName))
         );
 
@@ -68,8 +80,12 @@ public class DynamicFishEntityGenerator {
         return AbstractSchoolingFish.createAttributes()
                 .add(Attributes.MAX_HEALTH, fishRegistry.getMaxHealth())
                 .add(Attributes.MOVEMENT_SPEED, fishRegistry.getMoveSpeed())
+                //? if >=26.1 {
                 .add(Attributes.ATTACK_DAMAGE, fishRegistry.getAttackDamage())
                 .add(Attributes.TEMPT_RANGE, 10.0);
+                //? } else {
+                /*.add(Attributes.ATTACK_DAMAGE, fishRegistry.getAttackDamage());
+                *///? }
     }
 
     public static void init() {

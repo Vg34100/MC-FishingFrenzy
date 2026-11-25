@@ -338,11 +338,17 @@ these mechanisms:
 | Behavior is loader-specific | Keep it in Fabric/NeoForge source, not shared/common code. |
 | Resource schema changed | Use target-specific resource processing or data generation. |
 
-Fishing Frenzy's 26.2 view is generated into `build/matrix-sources/` from the
-canonical 26.1.2 source. It replaces only verified, version-specific API moves
-and method renames. This is appropriate for a handful of deterministic changes;
-it is not a general text-replacement strategy. Do not use it for behavior
-differences or broad identifier substitutions.
+Fishing Frenzy keeps every Java version difference as Stonecutter `//? if`
+comments in the canonical trees (`common/`, `fabric/`, `neoforge/`, `forge/`),
+written in the active 26.1.2 state. Stonecutter's prepare task produces each
+target's view under `build/stonecutter/sources/`. The loader constant (`forge`,
+`fabric`, `neoforge`) is available for the few 1.20.1 lines that differ between
+Forge and Fabric. Two whole-file 1.20.1 implementations still live in
+`gradle/compat/1.20.1/java` and replace the shared file for that version only.
+Resource/data differences remain parsed transforms in `build.matrix.gradle`.
+
+Avoid lines that start with `//` as the only content of a conditional branch:
+Stonecutter treats such a branch as commented-out code and uncomments it.
 
 Generated source views must be declared as task inputs and compilation must
 depend on their generation task. Otherwise IntelliJ/Gradle can compile stale

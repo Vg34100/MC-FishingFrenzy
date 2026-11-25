@@ -19,10 +19,18 @@ public class TargetBaitItem extends BaitItem implements TargetBaitProperties {
     }
 
     public static int getPrimaryColor(CompoundTag nbt) {
+        //? if >=26.1 {
         return nbt.getIntOr("PrimaryColor", 0xFFFFFF);
+        //? } else {
+        /*return nbt.contains("PrimaryColor") ? nbt.getInt("PrimaryColor") : 0xFFFFFF;
+        *///? }
     }
 
     public static int getSecondaryColor(CompoundTag nbt) {
+        //? if >=26.1 {
         return nbt.getIntOr("SecondaryColor", 0xFFFFFF);
+        //? } else {
+        /*return nbt.contains("SecondaryColor") ? nbt.getInt("SecondaryColor") : 0xFFFFFF;
+        *///? }
     }
 }

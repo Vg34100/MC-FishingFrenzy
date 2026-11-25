@@ -71,7 +71,11 @@ public final class FishingFrenzyModMenu implements ModMenuApi {
         @Override
         public void onClose() {
             if (this.minecraft != null) {
+                //? if >=26.2 {
+                /*this.minecraft.setScreenAndShow(this.parent);
+                *///? } else {
                 this.minecraft.setScreen(this.parent);
+                //? }
             }
         }
 

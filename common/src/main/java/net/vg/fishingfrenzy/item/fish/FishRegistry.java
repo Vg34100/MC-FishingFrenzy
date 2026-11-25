@@ -3,10 +3,25 @@ package net.vg.fishingfrenzy.item.fish;
 import com.mojang.datafixers.util.Pair;
 import dev.architectury.registry.level.biome.BiomeModifications;
 import dev.architectury.registry.registries.RegistrySupplier;
+//? if >=26.2 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.core.component.DataComponents;
+*///? } else if >=26.1 {
 import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.core.component.DataComponents;
+//? } else if >=1.21 {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+import net.minecraft.core.component.DataComponents;
+*///? } else {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+
+*///? }
 import net.minecraft.nbt.CompoundTag;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,10 +30,16 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.SpawnEggItem;
+//? if >=26.1 {
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+//? } else if >=1.21 {
+/*import net.minecraft.world.item.component.CustomData;
+*///? } else {
+/*
+*///? }
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.material.Fluids;
 import net.vg.fishingfrenzy.Constants;
@@ -143,9 +164,17 @@ public class FishRegistry {
         ));
 
         this.spawnEgg = ModItems.ITEMS.register(name + "_spawn_egg", () ->
+                //? if >=26.1 {
                 new SpawnEggItem(ModItems.itemProperties(name + "_spawn_egg")
                         .component(DataComponents.ENTITY_DATA,
                                 TypedEntityData.of(fishEntityType.get(), new CompoundTag())))
+                //? } else if >=1.21 {
+                /*new SpawnEggItem(fishEntityType.get(), properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? } else if forge {
+                /*new net.minecraftforge.common.ForgeSpawnEggItem(fishEntityType, properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? } else {
+                /*new SpawnEggItem(fishEntityType.get(), properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? }
         );
 
     }
@@ -165,12 +194,26 @@ public class FishRegistry {
         if (shouldBucket) {
             this.bucketItem = ModItems.ITEMS.register(fish_name + "_bucket", () ->
                 new MobBucketItem(
+                        //? if >=1.21 {
                         fishEntityType.get(),
                         Fluids.WATER,
                         SoundEvents.BUCKET_EMPTY_FISH,
+                        //? } else if forge {
+                        /*fishEntityType,
+                        () -> Fluids.WATER,
+                        () -> SoundEvents.BUCKET_EMPTY_FISH,
+                        *///? } else {
+                        /*fishEntityType.get(),
+                        Fluids.WATER,
+                        SoundEvents.BUCKET_EMPTY_FISH,
+                        *///? }
                         ModItems.itemProperties(fish_name + "_bucket")
                                 .stacksTo(1)
+                                //? if >=1.21 {
                                 .component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+                                //? } else {
+                                /*
+                                *///? }
                 )
             );
         }
@@ -180,19 +223,35 @@ public class FishRegistry {
 
     // Handles ModFoodComponents
     private FoodProperties createFoodComponent(Pair<Integer, Float> foodAttributes, boolean snack, List<StatusEffectEntry> statusEffects) {
+        //? if >=26.1 {
         FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
 
         Consumable.Builder consumable = Consumable.builder();
 
+        //? } else if >=1.21 {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
+
+        *///? } else {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationMod(foodAttributes.getSecond());
+
+        *///? }
         if (snack) {
+            //? if >=26.1 {
             consumable.consumeSeconds(0.8F); // old fast food speed, likely half of default 1.6F
+            //? } else {
+            /*builder.fast();
+            *///? }
         }
 
         for (StatusEffectEntry entry : statusEffects) {
+            //? if >=26.1 {
             consumable.onConsume(new ApplyStatusEffectsConsumeEffect(
                     new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()),
                     entry.chance()
             ));
+            //? } else {
+            /*builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
+            *///? }
         }
 
 //        if (snack) {

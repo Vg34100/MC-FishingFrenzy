@@ -12,10 +12,16 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
+//? if >=26.1 {
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.vg.fishingfrenzy.Constants;
@@ -52,7 +58,11 @@ import java.util.Map;
 import java.util.Set;
 
 public class DynamicFishSystem {
+    //? if >=26.1 {
     private static final Map<String, Class<? extends EntityModel<LivingEntityRenderState>>> FISH_MODELS = Map.ofEntries(
+    //? } else {
+    /*private static final Map<String, Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>>> FISH_MODELS = Map.ofEntries(
+    *///? }
             Map.entry("anchovy", AnchovyModel.class),
             Map.entry("albacore", AlbacoreModel.class),
             Map.entry("blue_discus", BlueDiscusModel.class),
@@ -91,7 +101,11 @@ public class DynamicFishSystem {
     public static List<FishRenderDefinition> getFishRenderDefinitions() {
         List<FishRenderDefinition> definitions = new ArrayList<>();
         FishManager.FISH_REGISTRIES.forEach(fishRegistry -> {
+            //? if >=26.1 {
             Class<? extends EntityModel<LivingEntityRenderState>> modelClass = FISH_MODELS.get(fishRegistry.getFishName());
+            //? } else {
+            /*Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>> modelClass = FISH_MODELS.get(fishRegistry.getFishName());
+            *///? }
             if (modelClass != null) {
                 definitions.add(new FishRenderDefinition(fishRegistry, modelClass));
             }
@@ -101,14 +115,28 @@ public class DynamicFishSystem {
 
     public static final class FishRenderDefinition {
         private final FishRegistry fishRegistry;
+        //? if >=26.1 {
         private final Class<? extends EntityModel<LivingEntityRenderState>> modelClass;
+        //? } else {
+        /*private final Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>> modelClass;
+        *///? }
         private final ModelLayerLocation modelLayer;
 
+        //? if >=26.1 {
         private FishRenderDefinition(FishRegistry fishRegistry, Class<? extends EntityModel<LivingEntityRenderState>> modelClass) {
+        //? } else {
+        /*private FishRenderDefinition(FishRegistry fishRegistry, Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>> modelClass) {
+        *///? }
             this.fishRegistry = fishRegistry;
             this.modelClass = modelClass;
             this.modelLayer = new ModelLayerLocation(
+                    //? if >=26.1 {
                     Identifier.fromNamespaceAndPath(Constants.MOD_ID, fishRegistry.getFishName()), "main"
+                    //? } else if >=1.21 {
+                    /*ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, fishRegistry.getFishName()), "main"
+                    *///? } else {
+                    /*new ResourceLocation(Constants.MOD_ID, fishRegistry.getFishName()), "main"
+                    *///? }
             );
         }
 
@@ -129,21 +157,48 @@ public class DynamicFishSystem {
             }
         }
 
+        //? if >=26.1 {
         public EntityRenderer<CustomBreedableSchoolingFishEntity, ?> createRenderer(EntityRendererProvider.Context context) {
+        //? } else {
+        /*public EntityRenderer<CustomBreedableSchoolingFishEntity> createRenderer(EntityRendererProvider.Context context) {
+        *///? }
             return new FishRenderer(context, fishRegistry, modelClass, modelLayer);
         }
     }
 
+    //? if >=26.1 {
     private static class FishRenderer extends MobRenderer<CustomBreedableSchoolingFishEntity, LivingEntityRenderState, EntityModel<LivingEntityRenderState>> {
         private final Identifier texture;
+    //? } else {
+    /*private static class FishRenderer extends MobRenderer<CustomBreedableSchoolingFishEntity, EntityModel<CustomBreedableSchoolingFishEntity>> {
+        private final ResourceLocation texture;
+    *///? }
 
         public FishRenderer(EntityRendererProvider.Context context, FishRegistry fishRegistry,
+                            //? if >=26.1 {
                             Class<? extends EntityModel<LivingEntityRenderState>> modelClass, ModelLayerLocation modelLayer) {
+                            //? } else {
+                            /*Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>> modelClass, ModelLayerLocation modelLayer) {
+                            *///? }
             super(context, createModel(context, fishRegistry, modelClass, modelLayer), fishRegistry.getShadowRadius());
+            //? if >=26.1 {
             this.texture = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + ".png");
+            //? } else if >=1.21 {
+            /*this.texture = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + ".png");
+            *///? } else {
+            /*this.texture = new ResourceLocation(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + ".png");
+            *///? }
             if (GLOWING_FISH.contains(fishRegistry.getFishName())) {
+                //? if >=26.1 {
                 RenderType glow = RenderTypes.eyes(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + "_glow.png"));
                 this.addLayer(new EyesLayer<LivingEntityRenderState, EntityModel<LivingEntityRenderState>>(this) {
+                //? } else if >=1.21 {
+                /*RenderType glow = RenderType.eyes(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + "_glow.png"));
+                this.addLayer(new EyesLayer<CustomBreedableSchoolingFishEntity, EntityModel<CustomBreedableSchoolingFishEntity>>(this) {
+                *///? } else {
+                /*RenderType glow = RenderType.eyes(new ResourceLocation(Constants.MOD_ID, "textures/entity/" + fishRegistry.getFishName() + "_glow.png"));
+                this.addLayer(new EyesLayer<CustomBreedableSchoolingFishEntity, EntityModel<CustomBreedableSchoolingFishEntity>>(this) {
+                *///? }
                     @Override
                     public RenderType renderType() {
                         return glow;
@@ -152,11 +207,20 @@ public class DynamicFishSystem {
             }
         }
 
+        //? if >=26.1 {
         private static EntityModel<LivingEntityRenderState> createModel(EntityRendererProvider.Context context, FishRegistry fishRegistry,
                                                                          Class<? extends EntityModel<LivingEntityRenderState>> modelClass,
+        //? } else {
+        /*private static EntityModel<CustomBreedableSchoolingFishEntity> createModel(EntityRendererProvider.Context context, FishRegistry fishRegistry,
+                                                                         Class<? extends EntityModel<CustomBreedableSchoolingFishEntity>> modelClass,
+        *///? }
                                                                          ModelLayerLocation modelLayer) {
             try {
+                //? if >=26.1 {
                 Constructor<? extends EntityModel<LivingEntityRenderState>> constructor =
+                //? } else {
+                /*Constructor<? extends EntityModel<CustomBreedableSchoolingFishEntity>> constructor =
+                *///? }
                         modelClass.getConstructor(ModelPart.class);
                 return constructor.newInstance(context.bakeLayer(modelLayer));
             } catch (Exception e) {
@@ -164,12 +228,17 @@ public class DynamicFishSystem {
             }
         }
 
+        //? if >=26.1 {
         @Override
         public LivingEntityRenderState createRenderState() {
             return new LivingEntityRenderState();
         }
+        //? } else {
+/*
+        *///? }
 
         @Override
+        //? if >=26.1 {
         public void extractRenderState(CustomBreedableSchoolingFishEntity entity, LivingEntityRenderState state, float partialTick) {
             super.extractRenderState(entity, state, partialTick);
             state.isInWater = entity.isInWater();
@@ -178,19 +247,42 @@ public class DynamicFishSystem {
 
         @Override
         public Identifier getTextureLocation(LivingEntityRenderState state) {
+        //? } else {
+        /*public ResourceLocation getTextureLocation(CustomBreedableSchoolingFishEntity entity) {
+        *///? }
             return texture;
         }
 
         @Override
+        //? if >=26.1 {
         protected void setupRotations(LivingEntityRenderState state, PoseStack poseStack, float ageInTicks, float rotationYaw) {
             super.setupRotations(state, poseStack, ageInTicks, rotationYaw);
             if (state.isBaby) {
+        //? } else if >=1.21 {
+        /*protected void setupRotations(CustomBreedableSchoolingFishEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick, float scale) {
+            super.setupRotations(entity, poseStack, ageInTicks, rotationYaw, partialTick, scale);
+            if (entity.isBaby()) {
+        *///? } else {
+        /*protected void setupRotations(CustomBreedableSchoolingFishEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick) {
+            super.setupRotations(entity, poseStack, ageInTicks, rotationYaw, partialTick);
+            if (entity.isBaby()) {
+        *///? }
                 poseStack.scale(0.5f, 0.5f, 0.5f);
             }
             float wiggle = 4.3F * Mth.sin(0.6F * ageInTicks);
+            //? if >=26.3 {
+            /*poseStack.rotate(Axis.YP.rotationDegrees(wiggle));
+            if (!state.isInWater) {
+                poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
+            *///? } else if >=26.1 {
             poseStack.mulPose(Axis.YP.rotationDegrees(wiggle));
             if (!state.isInWater) {
                 poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            //? } else {
+            /*poseStack.mulPose(Axis.YP.rotationDegrees(wiggle));
+            if (!entity.isInWater()) {
+                poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            *///? }
             }
         }
     }

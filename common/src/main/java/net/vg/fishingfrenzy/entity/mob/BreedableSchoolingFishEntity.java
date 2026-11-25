@@ -1,9 +1,12 @@
 package net.vg.fishingfrenzy.entity.mob;
 
 import net.minecraft.core.particles.ParticleTypes;
+//? if >=26.1 {
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+//? } else {
+//? }
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -14,10 +17,18 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
+//? if >=26.1 {
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
+//? } else {
+/*import net.minecraft.world.entity.animal.AbstractSchoolingFish;
+*///? }
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+//? if >=26.1 {
 import net.minecraft.world.level.gamerules.GameRules;
+//? } else {
+/*import net.minecraft.world.level.GameRules;
+*///? }
 import net.minecraft.world.level.Level;
 import net.vg.fishingfrenzy.Constants;
 import org.jetbrains.annotations.NotNull;
@@ -64,9 +75,15 @@ public abstract class BreedableSchoolingFishEntity extends AbstractSchoolingFish
     }
 
     @Override
+    //? if >=1.21 {
     protected void defineSynchedData(SynchedEntityData.Builder arg) {
         super.defineSynchedData(arg);
         arg.define(DATA_BABY_ID, false);
+    //? } else {
+    /*protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DATA_BABY_ID, false);
+    *///? }
     }
 
     @Override
@@ -126,7 +143,11 @@ public abstract class BreedableSchoolingFishEntity extends AbstractSchoolingFish
     }
 
     protected void eat(Player player, InteractionHand hand, ItemStack stack) {
+        //? if >=1.21 {
         stack.consume(1, player);
+        //? } else {
+        /*if (!player.getAbilities().instabuild) stack.shrink(1);
+        *///? }
     }
     public boolean isBaby() {
         return this.entityData.get(DATA_BABY_ID);
@@ -203,7 +224,11 @@ public abstract class BreedableSchoolingFishEntity extends AbstractSchoolingFish
             Constants.LOGGER.debug("Baby Created");
             baby.setBaby(true);
             Constants.LOGGER.debug("Baby set to baby");
+            //? if >=26.1 {
             baby.snapTo(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
+            //? } else {
+            /*baby.moveTo(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
+            *///? }
             this.breed(level, other, baby);
             level.addFreshEntityWithPassengers(baby);
         } else {
@@ -221,28 +246,50 @@ public abstract class BreedableSchoolingFishEntity extends AbstractSchoolingFish
             this.resetLoveTicks();
             other.resetLoveTicks();
             this.level().broadcastEntityEvent(this, (byte)18);
+            //? if >=26.1 {
             if (level.getGameRules().get(GameRules.MOB_DROPS)) {
+            //? } else {
+            /*if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            *///? }
                 level.addFreshEntity(new ExperienceOrb(level, this.getX(), this.getY(), this.getZ(), this.getRandom().nextInt(7) + 1));
             }
         }
     }
 
     @Override
+    //? if >=26.1 {
     public void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putInt("Age", this.getBreedingAge());
         output.putInt("ForcedAge", this.forcedAge);
         output.putInt("InLove", this.loveTicks);
         output.storeNullable("LoveCause", UUIDUtil.STRING_CODEC, this.lovingPlayer);
+    //? } else {
+    /*public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("Age", this.getBreedingAge());
+        tag.putInt("ForcedAge", this.forcedAge);
+        tag.putInt("InLove", this.loveTicks);
+        if (this.lovingPlayer != null) tag.putUUID("LoveCause", this.lovingPlayer);
+    *///? }
     }
 
     @Override
+    //? if >=26.1 {
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setBreedingAge(input.getIntOr("Age", 0));
         this.forcedAge = input.getIntOr("ForcedAge", 0);
         this.loveTicks = input.getIntOr("InLove", 0);
         this.lovingPlayer = input.read("LoveCause", UUIDUtil.STRING_CODEC).orElse(null);
+    //? } else {
+    /*public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.setBreedingAge(tag.getInt("Age"));
+        this.forcedAge = tag.getInt("ForcedAge");
+        this.loveTicks = tag.getInt("InLove");
+        this.lovingPlayer = tag.hasUUID("LoveCause") ? tag.getUUID("LoveCause") : null;
+    *///? }
     }
 
     @Override

@@ -114,6 +114,10 @@ Use the smallest mechanism that fits:
 
 Avoid full source copies, giant overlays, broad regex rewriting, and Gradle-generated application source.
 
+Java version differences are Stonecutter `//? if` comments in the canonical trees
+(active state 26.1.2). Edit those files, never `build/stonecutter/`. Check with
+`gradlew compileMatrix`.
+
 ## Loader Rule
 
 Keep Fabric-only behavior under Fabric and NeoForge-only behavior under NeoForge when practical.

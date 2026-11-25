@@ -126,20 +126,40 @@ public class FishPreset {
 
     public static Consumer<FishPropertiesBuilder> FOOD_NUTRITIOUS = builder -> {
         builder.setFoodAttributes(4, 1.2f)
+                //? if >=26.1 {
                 .addStatusEffect(MobEffects.STRENGTH, 200, 0, 0.2f)
+                //? } else {
+                /*.addStatusEffect(MobEffects.DAMAGE_BOOST, 200, 0, 0.2f)
+                *///? }
                 .setCookedFoodAttributes(7, 1.9f)
+                //? if >=26.1 {
                 .addCookedStatusEffect(MobEffects.STRENGTH, 300, 1, 0.3f);
+                //? } else {
+                /*.addCookedStatusEffect(MobEffects.DAMAGE_BOOST, 300, 1, 0.3f);
+                *///? }
     };
 
     public static Consumer<FishPropertiesBuilder> FOOD_ENERGIZING = builder -> {
         builder.setFoodAttributes(3, 0.8f)
+                //? if >=26.1 {
                 .addStatusEffect(MobEffects.HASTE, 200, 0, 0.3f)
+                //? } else {
+                /*.addStatusEffect(MobEffects.DIG_SPEED, 200, 0, 0.3f)
+                *///? }
                 .setCookedFoodAttributes(4, 1.5f)
+                //? if >=26.1 {
                 .addCookedStatusEffect(MobEffects.HASTE, 400, 1, 0.8f);
+                //? } else {
+                /*.addCookedStatusEffect(MobEffects.DIG_SPEED, 400, 1, 0.8f);
+                *///? }
     };
 
     public static Consumer<FishPropertiesBuilder> EFFECT_SPEED = builder -> {
+        //? if >=26.1 {
         builder.addStatusEffect(MobEffects.SPEED, 200, 1, 0.5f);
+        //? } else {
+        /*builder.addStatusEffect(MobEffects.MOVEMENT_SPEED, 200, 1, 0.5f);
+        *///? }
     };
 
     public static Consumer<FishPropertiesBuilder> EFFECT_FIRE_RESISTANCE = builder -> {
@@ -155,7 +175,11 @@ public class FishPreset {
     };
 
     public static Consumer<FishPropertiesBuilder> EFFECT_JUMP_BOOST = builder -> {
+        //? if >=26.1 {
         builder.addStatusEffect(MobEffects.JUMP_BOOST, 200, 1, 0.5f);
+        //? } else {
+        /*builder.addStatusEffect(MobEffects.JUMP, 200, 1, 0.5f);
+        *///? }
     };
 
     @SafeVarargs

@@ -7,10 +7,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.storage.loot.LootTable;
+//? if >=26.1 {
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.TooltipDisplay;
+//? } else if >=1.21 {
+/*import net.minecraft.world.item.Item.TooltipContext;
+*///? } else {
+/*
+*///? }
 import java.util.List;
+//? if >=26.1 {
 import java.util.function.Consumer;
+//? } else {
+//? }
 import java.util.function.Supplier;
 
 public class BaitItem extends Item implements BaitProperties {
@@ -19,7 +28,11 @@ public class BaitItem extends Item implements BaitProperties {
     private final float useChance;
     private final int multiCatchAmount;
     private final float multiCatchChance;
+    //? if >=1.21 {
     private final ResourceKey<LootTable> lootTable;
+    //? } else {
+    /*private final net.minecraft.resources.ResourceLocation lootTable;
+    *///? }
     private final Supplier<Item> targetedFishSupplier;
 
 
@@ -62,7 +75,11 @@ public class BaitItem extends Item implements BaitProperties {
     }
 
     @Override
+    //? if >=1.21 {
     public ResourceKey<LootTable> getLootTable() {
+    //? } else {
+    /*public net.minecraft.resources.ResourceLocation getLootTable() {
+    *///? }
         return lootTable;
     }
 
@@ -72,9 +89,19 @@ public class BaitItem extends Item implements BaitProperties {
     }
 
     @Override
+    //? if >=26.1 {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> addLine, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, addLine, tooltipFlag);
         addLine.accept(Component.translatable(this.getDescriptionId() + ".hint").withStyle(ChatFormatting.DARK_GRAY));
+    //? } else if >=1.21 {
+    /*public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, tooltip, tooltipFlag);
+        tooltip.add(Component.translatable(this.getDescriptionId() + ".hint").withStyle(ChatFormatting.DARK_GRAY));
+    *///? } else {
+    /*public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, tooltip, tooltipFlag);
+        tooltip.add(Component.translatable(this.getDescriptionId() + ".hint").withStyle(ChatFormatting.DARK_GRAY));
+    *///? }
     }
 
 }

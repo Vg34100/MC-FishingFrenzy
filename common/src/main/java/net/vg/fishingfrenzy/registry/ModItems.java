@@ -2,13 +2,25 @@ package net.vg.fishingfrenzy.registry;
 
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+//? if >=1.21 {
 import net.minecraft.core.component.DataComponents;
+//? } else {
+/*
+*///? }
 import net.minecraft.core.registries.Registries;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+//? if >=1.21 {
 import net.minecraft.world.item.component.BundleContents;
+//? } else {
+/*
+*///? }
 import net.minecraft.world.level.ItemLike;
 import net.vg.fishingfrenzy.Constants;
 import net.vg.fishingfrenzy.item.DeluxeFishingRodItem;
@@ -35,8 +47,16 @@ public class ModItems {
     public static final RegistrySupplier<Item> DELUXE_FISHING_ROD = registerItem("deluxe_fishing_rod",
             () -> new DeluxeFishingRodItem(itemProperties("deluxe_fishing_rod")
                     .durability(64)
+                    //? if >=26.1 {
                     .enchantable(1)
                     .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)),
+                    //? } else if >=1.21 {
+                    /*
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)),
+                    *///? } else {
+                    /*
+                    ),
+                    *///? }
             FISHING_RODS);
 
 //    public static final RegistrySupplier<Item> WORM_BAIT = registerItem("worm_bait",
@@ -60,10 +80,14 @@ public class ModItems {
     }
 
     public static Item.Properties itemProperties(String name) {
+        //? if >=26.1 {
         return new Item.Properties().setId(ResourceKey.create(
                 Registries.ITEM,
                 Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)
         ));
+        //? } else {
+        /*return new Item.Properties();
+        *///? }
     }
 
     public static void register() {

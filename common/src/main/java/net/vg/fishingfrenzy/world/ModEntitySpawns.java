@@ -8,8 +8,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
+//? if >=26.1 {
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
+//? } else {
+/*import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.WaterAnimal;
+*///? }
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -41,17 +46,34 @@ public class ModEntitySpawns {
                             MobCategory.WATER_AMBIENT,
                             new MobSpawnSettings.SpawnerData(
                                     fishRegistry.getFishEntityType().get(),
+                            //? if >=26.3 {
+                            /*        net.minecraft.util.valueproviders.UniformInt.of(fishRegistry.getGroupSizes().getFirst(),
+                                    fishRegistry.getGroupSizes().getSecond())
+                            ),
+                            fishRegistry.getSpawningWeight()
+                            )
+                            *///? } else if >=26.1 {
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ),
                             fishRegistry.getSpawningWeight()
                             )
+                            //? } else {
+                            /*        fishRegistry.getSpawningWeight(),
+                                    fishRegistry.getGroupSizes().getFirst(),
+                                    fishRegistry.getGroupSizes().getSecond()
+                            ))
+                            *///? }
             );
 
             // Register spawn placement
             SpawnPlacementsRegistry.register(
                     fishRegistry.getFishEntityType(),
+                    //? if >=1.21 {
                     SpawnPlacementTypes.IN_WATER,
+                    //? } else {
+                    /*SpawnPlacements.Type.IN_WATER,
+                    *///? }
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, serverLevelAccessor, mobSpawnType, blockPos, random) ->
                             // Only check if the spawn location is in water
@@ -70,16 +92,33 @@ public class ModEntitySpawns {
                             MobCategory.WATER_AMBIENT,
                             new MobSpawnSettings.SpawnerData(
                                     fishRegistry.getFishEntityType().get(),
+                            //? if >=26.3 {
+                            /*        net.minecraft.util.valueproviders.UniformInt.of(fishRegistry.getGroupSizes().getFirst(),
+                                    fishRegistry.getGroupSizes().getSecond())
+                            ),
+                            fishRegistry.getSpawningWeight()
+                            )
+                            *///? } else if >=26.1 {
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ),
                             fishRegistry.getSpawningWeight()
                             )
+                            //? } else {
+                            /*        fishRegistry.getSpawningWeight(),
+                                    fishRegistry.getGroupSizes().getFirst(),
+                                    fishRegistry.getGroupSizes().getSecond()
+                            ))
+                            *///? }
             );
 
             SpawnPlacementsRegistry.register(
                     fishRegistry.getFishEntityType(),
+                    //? if >=1.21 {
                     SpawnPlacementTypes.IN_WATER,
+                    //? } else {
+                    /*SpawnPlacements.Type.IN_WATER,
+                    *///? }
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ((entityType, serverLevelAccessor, mobSpawnType, blockPos, randomSource) -> canSpawn(entityType, serverLevelAccessor, mobSpawnType, blockPos, randomSource, fishRegistry))
 
@@ -97,16 +136,28 @@ public class ModEntitySpawns {
         }
         // Architectury gives ResourceLocation here; fish config stores ResourceKey<Biome>.
         return context.getKey()
+                //? if >=26.1 {
                 .map(location -> fishRegistry.getBiomes().stream().anyMatch(biomeKey -> biomeKey.identifier().equals(location)))
+                //? } else {
+                /*.map(location -> fishRegistry.getBiomes().stream().anyMatch(biomeKey -> biomeKey.location().equals(location)))
+                *///? }
                 .orElse(true);
     }
 
+    //? if >=26.1 {
     public static boolean canSpawn(EntityType<? extends Entity> type, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
+    //? } else {
+    /*public static boolean canSpawn(EntityType<? extends Entity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
+    *///? }
         return getSpawnRuleFailure(type, level, spawnType, pos, random, fishRegistry) == null;
     }
 
     /** Returns the first failed natural-spawn gate, or {@code null} when all gates pass. */
+    //? if >=26.1 {
     public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
+    //? } else {
+    /*public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
+    *///? }
         // Cave fish (height range below sea level) skip the vanilla surface band check,
         // which only allows the 13 blocks under sea level.
         boolean caveFish = !fishRegistry.getYRange().matches(level.getSeaLevel());
@@ -126,7 +177,11 @@ public class ModEntitySpawns {
         if (!fishRegistry.getYRange().matches(pos.getY())) {
             return "height";
         }
+        //? if >=26.1 {
         long timeOfDay = level.getLevel().getOverworldClockTime();
+        //? } else {
+        /*long timeOfDay = level.getLevel().getDayTime();
+        *///? }
         if (!isWithinTimeRange(timeOfDay, fishRegistry.getMinTime(), fishRegistry.getMaxTime())) {
             return "time";
         }

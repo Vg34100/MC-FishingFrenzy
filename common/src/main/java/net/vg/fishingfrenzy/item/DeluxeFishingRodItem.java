@@ -9,7 +9,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+//? if >=26.1 {
 import net.minecraft.world.InteractionResult;
+//? } else {
+/*import net.minecraft.world.InteractionResultHolder;
+*///? }
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
@@ -22,11 +26,17 @@ import net.minecraft.world.inventory.tooltip.BundleTooltip;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
+//? if >=26.1 {
 import net.minecraft.world.item.ItemStackTemplate;
+//? } else {
+//? }
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BundleContents;
+//? if >=26.1 {
 import net.minecraft.world.item.component.TooltipDisplay;
+//? } else {
+//? }
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -39,7 +49,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+//? if >=26.1 {
 import java.util.function.Consumer;
+//? } else {
+//? }
 import java.util.stream.Collectors;
 
 public class DeluxeFishingRodItem extends FishingRodItem {
@@ -51,14 +64,22 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     }
 
     @Override
+    //? if >=26.1 {
     public InteractionResult use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+    //? } else {
+    /*public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+    *///? }
         ItemStack rodStack = pPlayer.getItemInHand(pHand);
         ItemStack baitStack = findBaitInBundle(rodStack);
 
         if (pPlayer.fishing != null) {
             if (!pLevel.isClientSide()) {
                 int i = pPlayer.fishing.retrieve(rodStack);
+                //? if >=26.1 {
                 rodStack.hurtAndBreak(i, pPlayer, pHand);
+                //? } else {
+                /*rodStack.hurtAndBreak(i, pPlayer, LivingEntity.getSlotForHand(pHand));
+                *///? }
             }
 
             pLevel.playSound((Player)null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.NEUTRAL, 1.0F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
@@ -82,7 +103,11 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             pPlayer.gameEvent(GameEvent.ITEM_INTERACT_START);
         }
 
+        //? if >=26.1 {
         return InteractionResult.SUCCESS;
+        //? } else {
+        /*return InteractionResultHolder.sidedSuccess(rodStack, pLevel.isClientSide);
+        *///? }
 
     }
 
@@ -97,7 +122,11 @@ public class DeluxeFishingRodItem extends FishingRodItem {
                 return false;
             } else {
                 ItemStack itemStack = slot.getItem();
+                //? if >=26.3 {
+                /*BundleContents.Mutable mutable = bundleContents.asMutable();
+                *///? } else {
                 BundleContents.Mutable mutable = new BundleContents.Mutable(bundleContents);
+                //? }
                 if (itemStack.isEmpty()) {
                     this.playRemoveOneSound(player);
                     ItemStack itemStack2 = mutable.removeOne();
@@ -124,7 +153,11 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             if (bundleContents == null) {
                 return false;
             } else {
+                //? if >=26.3 {
+                /*BundleContents.Mutable mutable = bundleContents.asMutable();
+                *///? } else {
                 BundleContents.Mutable mutable = new BundleContents.Mutable(bundleContents);
+                //? }
                 if (other.isEmpty()) {
                     ItemStack itemStack = mutable.removeOne();
                     if (itemStack != null) {
@@ -152,9 +185,15 @@ public class DeluxeFishingRodItem extends FishingRodItem {
         if (bundleContentsComponent.isEmpty()) {
             return ItemStack.EMPTY;
         }
+        //? if >=26.1 {
         for (ItemStackTemplate template : bundleContentsComponent.items()) {
             if (template.item().value() instanceof BaitItem) {
                 return template.create();
+        //? } else {
+        /*for (ItemStack itemStack : bundleContentsComponent.items()) {
+            if (itemStack.getItem() instanceof BaitItem) {
+                return itemStack.copy();
+        *///? }
 //                return template.toStack();
 //                I am unsure if this is the correct one.
             }
@@ -169,7 +208,13 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     public void decrementBaitInBundle(ItemStack rodStack, ItemStack usedBait) {
         if (usedBait.isEmpty()) return;
         BundleContents bundleContentsComponent = rodStack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+        //? if >=26.3 {
+        /*List<ItemStack> stacks = bundleContentsComponent.itemCopies().collect(Collectors.toList());
+        *///? } else if >=26.1 {
         List<ItemStack> stacks = bundleContentsComponent.itemCopyStream().collect(Collectors.toList());
+        //? } else {
+        /*List<ItemStack> stacks = java.util.stream.StreamSupport.stream(bundleContentsComponent.items().spliterator(), false).map(ItemStack::copy).collect(Collectors.toList());
+        *///? }
         Random random = new Random();
 
         boolean modified = false;
@@ -189,29 +234,53 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             if (stacks.isEmpty()) {
                 rodStack.set(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
             } else {
+                //? if >=26.1 {
                 List<ItemStackTemplate> templates = stacks.stream()
                         .map(ItemStackTemplate::fromNonEmptyStack)
                         .collect(Collectors.toList());
                 rodStack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(templates));
+                //? } else {
+                /*rodStack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(stacks));
+                *///? }
             }
         }
     }
 
 
+    //? if >=26.1 {
     @Override
     public boolean isBarVisible(ItemStack stack) {
+    //? } else {
+    /*public boolean isBundleBarVisible(ItemStack stack) {
+    *///? }
         BundleContents bundleContents = (BundleContents)stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+        //? if >=26.1 {
         return bundleContents.weight().result().map(w -> w.compareTo(Fraction.ZERO) > 0).orElse(false);
+        //? } else {
+        /*return bundleContents.weight().compareTo(Fraction.ZERO) > 0;
+        *///? }
     }
 
+    //? if >=26.1 {
     @Override
     public int getBarWidth(ItemStack stack) {
+    //? } else {
+    /*public int getBundleBarWidth(ItemStack stack) {
+    *///? }
         BundleContents bundleContents = (BundleContents)stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+        //? if >=26.1 {
         return bundleContents.weight().result().map(w -> Math.min(1 + Mth.mulAndTruncate(w, 12), 13)).orElse(0);
+        //? } else {
+        /*return Math.min(1 + Mth.mulAndTruncate(bundleContents.weight(), 12), 13);
+        *///? }
     }
 
+    //? if >=26.1 {
     @Override
     public int getBarColor(ItemStack stack) {
+    //? } else {
+    /*public int getBundleBarColor() {
+    *///? }
         return BAR_COLOR;
     }
 
@@ -223,12 +292,25 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     }
 
     @Override
+    //? if >=26.1 {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> addLine, TooltipFlag tooltipFlag) {
+    //? } else {
+    /*public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+    *///? }
         BundleContents bundleContents = stack.get(DataComponents.BUNDLE_CONTENTS);
+        //? if >=26.1 {
         addLine.accept(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.hint").withStyle(ChatFormatting.DARK_GRAY));
+        //? } else {
+        /*tooltip.add(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.hint").withStyle(ChatFormatting.DARK_GRAY));
+        *///? }
         if (bundleContents != null) {
+            //? if >=26.1 {
             int used = bundleContents.weight().result().map(w -> Mth.mulAndTruncate(w, 64)).orElse(0);
             addLine.accept(Component.literal("Bait: " + used + "/64").withStyle(ChatFormatting.GRAY));
+            //? } else {
+            /*int used = Mth.mulAndTruncate(bundleContents.weight(), 64);
+            tooltip.add(Component.literal("Bait: " + used + "/64").withStyle(ChatFormatting.GRAY));
+            *///? }
         }
     }
 
@@ -237,7 +319,13 @@ public class DeluxeFishingRodItem extends FishingRodItem {
         if (bundleContents != null) {
             itemEntity.getItem().set(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
 //            ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemsCopy());
+            //? if >=26.3 {
+            /*ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemCopies());
+            *///? } else if >=26.1 {
             ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemCopyStream());
+            //? } else {
+            /*ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemsCopy());
+            *///? }
 
         }
     }

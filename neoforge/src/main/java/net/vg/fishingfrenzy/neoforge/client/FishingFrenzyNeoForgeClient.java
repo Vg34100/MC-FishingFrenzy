@@ -4,10 +4,21 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+//? if >=26.1 {
+//? } else {
+/*import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.minecraft.world.item.Item;
+import net.vg.fishingfrenzy.item.bait.targetbait.TargetBaitItem;
+import net.vg.fishingfrenzy.item.fish.FishManager;
+*///? }
 import net.vg.fishingfrenzy.Constants;
 import net.vg.fishingfrenzy.registry.DynamicFishSystem;
 
+//? if >=26.1 {
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
+//? } else {
+/*@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+*///? }
 public final class FishingFrenzyNeoForgeClient {
     private FishingFrenzyNeoForgeClient() {
     }
@@ -25,4 +36,22 @@ public final class FishingFrenzyNeoForgeClient {
                 event.registerEntityRenderer(definition.getEntityType(), definition::createRenderer)
         );
     }
+    //? if >=26.1 {
+    //? } else {
+/*
+    @SubscribeEvent
+    public static void registerLegacyItemColors(RegisterColorHandlersEvent.Item event) {
+        Item[] targetedBaits = FishManager.getItemsByType(FishManager.ItemType.BAIT).stream()
+                .map(supplier -> supplier.get())
+                .toArray(Item[]::new);
+        event.register((stack, tintIndex) -> stack.getItem() instanceof TargetBaitItem bait
+                ? 0xFF000000 | bait.getColor(tintIndex) : 0xFFFFFFFF, targetedBaits);
+
+        Item[] spawnEggs = FishManager.getItemsByType(FishManager.ItemType.SPAWN_EGG).stream()
+                .map(supplier -> supplier.get())
+                .toArray(Item[]::new);
+        // Fish-textured eggs must not inherit SpawnEggItem's egg-shell tint.
+        event.register((stack, tintIndex) -> 0xFFFFFFFF, spawnEggs);
+    }
+    *///? }
 }

@@ -1,6 +1,10 @@
 package net.vg.fishingfrenzy.entity;
 
+//? if >=26.2 {
+/*import net.minecraft.advancements.triggers.CriteriaTriggers;
+*///? } else {
 import net.minecraft.advancements.CriteriaTriggers;
+//? }
 import net.minecraft.server.TickTask;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
@@ -37,17 +41,44 @@ import java.util.Objects;
 public class DeluxeFishingHook extends FishingHook {
     private final ItemStack baitStack;
     private final int luckBonus;
+    //? if >=1.21 {
+    //? } else {
+    /*private final int fishingWaitReductionTicks;
+    *///? }
 
     public DeluxeFishingHook(EntityType<? extends FishingHook> type, Level level, int luckBonus, int waitTimeReductionTicks, ItemStack baitStack) {
         super(type, level);
         this.baitStack = baitStack.copyWithCount(1);
         this.luckBonus = luckBonus;
+        //? if >=1.21 {
+        //? } else {
+        /*this.fishingWaitReductionTicks = Math.max(0, waitTimeReductionTicks);
+        *///? }
     }
 
     public DeluxeFishingHook(Player player, Level level, int luckBonus, int waitTimeReductionTicks, ItemStack baitStack) {
+        //? if >=1.21 {
         super(player, level, luckBonus, waitTimeReductionTicks);
+        //? } else {
+        /*super(player, level, luckBonus, 0);
+        *///? }
         this.baitStack = baitStack.copyWithCount(1);
         this.luckBonus = luckBonus;
+    //? if >=1.21 {
+    //? } else {
+    /*    this.fishingWaitReductionTicks = Math.max(0, waitTimeReductionTicks);
+    }
+
+    @Override
+    public void tick() {
+        FishingHookAccessor timers = (FishingHookAccessor) this;
+        int previousWait = timers.fishingfrenzy$getTimeUntilLured();
+        super.tick();
+        int currentWait = timers.fishingfrenzy$getTimeUntilLured();
+        if (!this.level().isClientSide() && previousWait <= 0 && currentWait > 0) {
+            timers.fishingfrenzy$setTimeUntilLured(currentWait - this.fishingWaitReductionTicks);
+        }
+    *///? }
     }
 
     private boolean removeIfInvalid(Player player) {
@@ -90,9 +121,17 @@ public class DeluxeFishingHook extends FishingHook {
                     .create(LootContextParamSets.FISHING);
 
 
+            //? if >=1.21 {
             LootTable lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
+            //? } else {
+            /*LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(BuiltInLootTables.FISHING);
+            *///? }
             if (!baitStack.isEmpty() && baitStack.getItem() instanceof BaitItem baitProperties) {
+                //? if >=1.21 {
                 lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(baitProperties.getLootTable());
+                //? } else {
+                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(baitProperties.getLootTable());
+                *///? }
                 Constants.LOGGER.info("{}  {}", baitProperties.getMultiCatchAmount(), baitProperties.getMultiCatchChance());
             }
 
@@ -131,9 +170,17 @@ public class DeluxeFishingHook extends FishingHook {
                         }
 
                         // Schedule the spawn with increasing delay
+                        //? if >=26.1 {
                         this.level().getServer().schedule(new TickTask(l * 5, () -> {
+                        //? } else {
+                        /*this.level().getServer().execute(() -> {
+                        *///? }
                             spawnCaughtItem(spawnStack, player, d, e, f, index);
+                        //? if >=26.1 {
                         }));
+                        //? } else {
+                        /*});
+                        *///? }
 
                     }
                 }

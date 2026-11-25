@@ -1,6 +1,12 @@
 package net.vg.fishingfrenzy.util;
 
+//? if >=26.2 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+*///? } else if >=26.1 {
 import net.minecraft.advancements.criterion.MinMaxBounds;
+//? } else {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+*///? }
 
 public enum HeightRanges {
     SKY_LEVEL(MinMaxBounds.Doubles.atLeast(150.0)),
