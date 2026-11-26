@@ -32,6 +32,17 @@ import net.minecraft.world.level.gamerules.GameRules;
 *///? }
 import net.minecraft.world.level.Level;
 import net.vg.fishingfrenzy.entity.goal.BreedableSchoolFishMateGoal;
+import net.vg.fishingfrenzy.entity.goal.LavaSwimGoal;
+//? if >=26.2 {
+/*import net.minecraft.advancements.triggers.CriteriaTriggers;
+*///? } else {
+import net.minecraft.advancements.CriteriaTriggers;
+//? }
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemUtils;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
 
 import java.util.Optional;
@@ -59,10 +70,45 @@ public class CustomBreedableSchoolingFishEntity extends BreedableSchoolingFishEn
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 4f));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0, false));
+        if (fishRegistry.isLavaFish()) {
+            this.goalSelector.addGoal(3, new LavaSwimGoal(this));
+        }
 
         if (fishRegistry.shouldAttack()) {
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, false, false));
         }
+    }
+
+    private boolean livesInLava() {
+        return fishRegistry != null && fishRegistry.isLavaFish();
+    }
+
+    /** Lava fish treat lava the way other fish treat water: they swim, breathe and stay upright in it, and flop in water. */
+    @Override
+    public boolean isInWater() {
+        return livesInLava() ? this.isInLava() : super.isInWater();
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (livesInLava()) {
+            ItemStack held = player.getItemInHand(hand);
+            if (held.is(Items.WATER_BUCKET)) {
+                return InteractionResult.PASS;
+            }
+            if (held.is(Items.LAVA_BUCKET) && this.isAlive()) {
+                this.playSound(SoundEvents.BUCKET_FILL_LAVA, 1.0F, 1.0F);
+                ItemStack bucket = this.getBucketItemStack();
+                this.saveToBucketTag(bucket);
+                player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, bucket, false));
+                if (player instanceof ServerPlayer serverPlayer) {
+                    CriteriaTriggers.FILLED_BUCKET.trigger(serverPlayer, bucket);
+                }
+                this.discard();
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return super.mobInteract(player, hand);
     }
 
     public void setFishRegistry(FishRegistry fishRegistry) {

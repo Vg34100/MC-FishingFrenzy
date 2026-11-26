@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "fishingfrenzy:anchovy",
+    "fishingfrenzy:albacore",
+    "fishingfrenzy:blue_discus",
+    "fishingfrenzy:bream",
+    "fishingfrenzy:bullhead",
+    "fishingfrenzy:catfish",
+    "fishingfrenzy:woodskip",
+    "fishingfrenzy:bonefish",
+    "fishingfrenzy:carp",
+    "fishingfrenzy:dorado",
+    "fishingfrenzy:eel",
+    "fishingfrenzy:tuna",
+    "fishingfrenzy:void_salmon",
+    "fishingfrenzy:walleye",
+    "fishingfrenzy:sturgeon",
+    "fishingfrenzy:rainbow_trout",
+    "fishingfrenzy:ice_pip",
+    "fishingfrenzy:angler",
+    "fishingfrenzy:largemouth_bass",
+    "fishingfrenzy:slimejack",
+    "fishingfrenzy:lava_eel",
+    "fishingfrenzy:magma_slimejack"
+  ]
+}

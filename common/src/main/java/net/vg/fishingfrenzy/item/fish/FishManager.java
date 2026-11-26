@@ -3,6 +3,7 @@ package net.vg.fishingfrenzy.item.fish;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biomes;
 import net.vg.fishingfrenzy.util.BiomeCategories;
 import net.vg.fishingfrenzy.util.HeightRanges;
 
@@ -390,6 +391,42 @@ public class FishManager {
                         .setYRange(HeightRanges.SEA_LEVEL.getRange())
         );
         SLIMEJACK.postInit();
+        FishRegistry LAVA_EEL = new FishRegistry(
+                "lava_eel",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_RARE,
+                        FishPreset.FOOD_BALANCED,
+                        FishPreset.EFFECT_FIRE_RESISTANCE
+                )
+                        .setPrimaryColor(0xac3232)
+                        .setSecondaryColor(0xbe7324)
+                        .setEntitySize(0.7f, 0.25f)
+                        .setShadowRadius(0.24f)
+                        .setLavaFish(true)
+                        .setBiomes(BiomeCategories.NETHER.getBiomes())
+                        .setBreedingItem(Items.CRIMSON_FUNGUS)
+        );
+        LAVA_EEL.postInit();
+
+        FishRegistry MAGMA_SLIMEJACK = new FishRegistry(
+                "magma_slimejack",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_LEGENDARY,
+                        FishPreset.FOOD_BALANCED,
+                        FishPreset.EFFECT_JUMP_BOOST,
+                        FishPreset.EFFECT_FIRE_RESISTANCE
+                )
+                        .setPrimaryColor(0x4a0f04)
+                        .setSecondaryColor(0xff9a20)
+                        .setEntitySize(0.5f, 0.32f)
+                        .setShadowRadius(0.2f)
+                        .setLavaFish(true)
+                        .setBiomes(List.of(Biomes.BASALT_DELTAS))
+                        .setBreedingItem(Items.MAGMA_CREAM)
+        );
+        MAGMA_SLIMEJACK.postInit();
 
     }
 

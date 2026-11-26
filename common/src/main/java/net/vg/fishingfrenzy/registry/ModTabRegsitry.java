@@ -64,12 +64,16 @@ public class ModTabRegsitry {
         appendAll(FISHING_FRENZY_GROUP, ModItems.BAIT_ITEMS);
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.FISH));
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.COOKED_FISH));
+        CreativeTabRegistry.append(FISHING_FRENZY_GROUP, ModItems.RAW_FISH_FILLET);
+        CreativeTabRegistry.append(FISHING_FRENZY_GROUP, ModItems.COOKED_FISH_FILLET);
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.BUCKET));
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.SPAWN_EGG));
         appendAll(FISHING_FRENZY_GROUP, FishManager.getItemsByType(FishManager.ItemType.BAIT));
 
         appendAll(FISHES_GROUP, FishManager.getItemsByType(FishManager.ItemType.FISH));
         appendAll(FISHES_GROUP, FishManager.getItemsByType(FishManager.ItemType.COOKED_FISH));
+        CreativeTabRegistry.append(FISHES_GROUP, ModItems.RAW_FISH_FILLET);
+        CreativeTabRegistry.append(FISHES_GROUP, ModItems.COOKED_FISH_FILLET);
         appendAll(FISHES_GROUP, FishManager.getItemsByType(FishManager.ItemType.BUCKET));
 
         appendAll(BAIT_GROUP, ModItems.BAIT_ITEMS);

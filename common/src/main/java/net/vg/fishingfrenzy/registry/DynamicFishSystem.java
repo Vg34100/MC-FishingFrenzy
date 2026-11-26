@@ -39,6 +39,8 @@ import net.vg.fishingfrenzy.entity.client.IcePipModel;
 import net.vg.fishingfrenzy.entity.client.AnglerModel;
 import net.vg.fishingfrenzy.entity.client.LargemouthBassModel;
 import net.vg.fishingfrenzy.entity.client.SlimejackModel;
+import net.vg.fishingfrenzy.entity.client.LavaEelModel;
+import net.vg.fishingfrenzy.entity.client.MagmaSlimejackModel;
 import net.vg.fishingfrenzy.entity.client.CarpModel;
 import net.vg.fishingfrenzy.entity.client.CobblestoneFishModel;
 import net.vg.fishingfrenzy.entity.client.DoradoModel;
@@ -83,11 +85,13 @@ public class DynamicFishSystem {
             Map.entry("ice_pip", IcePipModel.class),
             Map.entry("angler", AnglerModel.class),
             Map.entry("largemouth_bass", LargemouthBassModel.class),
-            Map.entry("slimejack", SlimejackModel.class)
+            Map.entry("slimejack", SlimejackModel.class),
+            Map.entry("lava_eel", LavaEelModel.class),
+            Map.entry("magma_slimejack", MagmaSlimejackModel.class)
     );
 
     /** Fish with a textures/entity/<name>_glow.png drawn full-bright on top (like spider eyes). */
-    private static final Set<String> GLOWING_FISH = Set.of("angler");
+    private static final Set<String> GLOWING_FISH = Set.of("angler", "lava_eel", "magma_slimejack");
 
     public static void registerAllFish() {
         Constants.LOGGER.info("Registering dynamic fish");

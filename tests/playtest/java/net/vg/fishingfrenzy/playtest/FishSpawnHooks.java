@@ -82,7 +82,7 @@ public final class FishSpawnHooks {
             Map<String, Integer> reasons = new TreeMap<>();
             for (int x = x1; x <= x2; x += 3) for (int z = z1; z <= z2; z += 3) for (int y = y1; y <= y2; y++) {
                 BlockPos pos = new BlockPos(x, y, z);
-                if (!level.getFluidState(pos).is(FluidTags.WATER)) continue;
+                if (!level.getFluidState(pos).is(fish.isLavaFish() ? FluidTags.LAVA : FluidTags.WATER)) continue;
                 water++;
                 if (!listed(level, pos).contains(type)) { reasons.merge("biome", 1, Integer::sum); continue; }
                 inList++;
@@ -291,10 +291,12 @@ public final class FishSpawnHooks {
     public static void reel(ServerPlayer player, String args) throws ReflectiveOperationException {
         String[] a = args.trim().split("\\s+");
         ServerLevel level = (ServerLevel) player.level();
-        boolean deluxe = a[1].equals("deluxe");
+        boolean nether = a[1].equals("nether");
+        boolean deluxe = nether || a[1].equals("deluxe");
         double x = Double.parseDouble(a[2]), y = Double.parseDouble(a[3]), z = Double.parseDouble(a[4]);
         int n = Integer.parseInt(a[5]);
-        ItemStack rod = deluxe ? new ItemStack(ModItems.DELUXE_FISHING_ROD.get()) : new ItemStack(Items.FISHING_ROD);
+        ItemStack rod = nether ? new ItemStack(ModItems.NETHER_FISHING_ROD.get())
+                : deluxe ? new ItemStack(ModItems.DELUXE_FISHING_ROD.get()) : new ItemStack(Items.FISHING_ROD);
         player.setItemInHand(InteractionHand.MAIN_HAND, rod);
         for (int i = 0; i < n; i++) {
             FishingHook hook = deluxe ? new DeluxeFishingHook(player, level, 0, 0, ItemStack.EMPTY) : new FishingHook(player, level, 0, 0);

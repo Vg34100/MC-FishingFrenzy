@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "fish_fillet",
+  "ingredient": "fishingfrenzy:raw_fish_fillet",
+  "result": {
+    "id": "fishingfrenzy:cooked_fish_fillet"
+  }
+}

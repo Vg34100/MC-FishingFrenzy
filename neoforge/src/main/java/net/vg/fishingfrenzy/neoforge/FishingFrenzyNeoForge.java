@@ -41,7 +41,7 @@ public final class FishingFrenzyNeoForge {
                 (EntityType<CustomBreedableSchoolingFishEntity>) fishRegistry.getFishEntityType().get();
             event.register(
                 type,
-                SpawnPlacementTypes.IN_WATER,
+                fishRegistry.isLavaFish() ? SpawnPlacementTypes.IN_LAVA : SpawnPlacementTypes.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, level, reason, pos, random) ->
                     ModEntitySpawns.canSpawn(entityType, level, reason, pos, random, fishRegistry),

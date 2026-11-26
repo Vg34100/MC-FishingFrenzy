@@ -97,6 +97,11 @@ public interface FishProperties {
         return true;
     }
 
+    /** Lives in lava instead of water: spawns in Nether lava, is fire-proof, and is bucketed with lava. */
+    default boolean isLavaFish() {
+        return false;
+    }
+
     // Breeding Properties
     default Item getBreedingItem() {
         return Items.SEAGRASS;

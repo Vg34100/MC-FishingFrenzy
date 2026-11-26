@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "magma_slimejack",
+  "ingredient": "fishingfrenzy:magma_slimejack",
+  "result": {
+    "id": "fishingfrenzy:cooked_magma_slimejack"
+  }
+}

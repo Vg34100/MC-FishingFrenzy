@@ -70,9 +70,9 @@ public class ModEntitySpawns {
             SpawnPlacementsRegistry.register(
                     fishRegistry.getFishEntityType(),
                     //? if >=1.21 {
-                    SpawnPlacementTypes.IN_WATER,
+                    fishRegistry.isLavaFish() ? SpawnPlacementTypes.IN_LAVA : SpawnPlacementTypes.IN_WATER,
                     //? } else {
-                    /*SpawnPlacements.Type.IN_WATER,
+                    /*fishRegistry.isLavaFish() ? SpawnPlacements.Type.IN_LAVA : SpawnPlacements.Type.IN_WATER,
                     *///? }
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, serverLevelAccessor, mobSpawnType, blockPos, random) ->
@@ -115,9 +115,9 @@ public class ModEntitySpawns {
             SpawnPlacementsRegistry.register(
                     fishRegistry.getFishEntityType(),
                     //? if >=1.21 {
-                    SpawnPlacementTypes.IN_WATER,
+                    fishRegistry.isLavaFish() ? SpawnPlacementTypes.IN_LAVA : SpawnPlacementTypes.IN_WATER,
                     //? } else {
-                    /*SpawnPlacements.Type.IN_WATER,
+                    /*fishRegistry.isLavaFish() ? SpawnPlacements.Type.IN_LAVA : SpawnPlacements.Type.IN_WATER,
                     *///? }
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ((entityType, serverLevelAccessor, mobSpawnType, blockPos, randomSource) -> canSpawn(entityType, serverLevelAccessor, mobSpawnType, blockPos, randomSource, fishRegistry))
@@ -128,6 +128,11 @@ public class ModEntitySpawns {
 
 
     private static boolean shouldAddSpawn(BiomeModifications.BiomeContext context, FishRegistry fishRegistry) {
+        // Keep water fish out of the Nether's spawn lists, where they could never spawn and would
+        // only crowd out the lava fish.
+        if (!fishRegistry.isLavaFish() && context.hasTag(net.minecraft.tags.BiomeTags.IS_NETHER)) {
+            return false;
+        }
         if (ModConfigs.EASY_MODE) {
             return true;
         }
@@ -158,6 +163,18 @@ public class ModEntitySpawns {
     //? } else {
     /*public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
     *///? }
+        if (fishRegistry.isLavaFish()) {
+            if (!level.getFluidState(pos).is(FluidTags.LAVA)) {
+                return "lava";
+            }
+            if (level.getLevel().dimension() != net.minecraft.world.level.Level.NETHER) {
+                return "dimension";
+            }
+            if (countConnectedBlocks(level, pos, FluidTags.LAVA) < MINIMUM_CONNECTED_WATER_BLOCKS) {
+                return "connected_lava";
+            }
+            return null;
+        }
         // Cave fish (height range below sea level) skip the vanilla surface band check,
         // which only allows the 13 blocks under sea level.
         boolean caveFish = !fishRegistry.getYRange().matches(level.getSeaLevel());
@@ -210,7 +227,11 @@ public class ModEntitySpawns {
      * Breadth-first search capped at the threshold, so an ocean costs no more than 32 checks.
      */
     public static int countConnectedWaterBlocks(ServerLevelAccessor level, BlockPos origin) {
-        if (!level.getFluidState(origin).is(FluidTags.WATER)) {
+        return countConnectedBlocks(level, origin, FluidTags.WATER);
+    }
+
+    public static int countConnectedBlocks(ServerLevelAccessor level, BlockPos origin, net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> fluid) {
+        if (!level.getFluidState(origin).is(fluid)) {
             return 0;
         }
 
@@ -223,7 +244,7 @@ public class ModEntitySpawns {
             BlockPos current = toVisit.removeFirst();
             for (Direction direction : Direction.values()) {
                 BlockPos adjacent = current.relative(direction);
-                if (level.getFluidState(adjacent).is(FluidTags.WATER) && visited.add(adjacent)) {
+                if (level.getFluidState(adjacent).is(fluid) && visited.add(adjacent)) {
                     toVisit.addLast(adjacent);
                 }
             }

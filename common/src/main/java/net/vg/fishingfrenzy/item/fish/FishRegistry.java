@@ -77,6 +77,7 @@ public class FishRegistry {
     private final float entityHeight;
     private final float shadowRadius;
     private final boolean shouldBucket;
+    private final boolean lavaFish;
 
     private final List<ResourceKey<Biome>> biomes;
     private final MinMaxBounds.Doubles yRange;
@@ -108,6 +109,7 @@ public class FishRegistry {
         this.entityHeight = properties.getEntityHeight();
         this.shadowRadius = properties.getShadowRadius();
         this.shouldBucket = properties.shouldBucket();
+        this.lavaFish = properties.isLavaFish();
 
         this.biomes = properties.getBiomes();
         this.yRange = properties.getYRange();
@@ -125,8 +127,6 @@ public class FishRegistry {
         this.spawningWeight = properties.getSpawningWeight();
         this.groupSizes = properties.getGroupSizes();
 
-        FoodProperties foodProperties = createFoodComponent(properties.getFoodAttributes(), properties.isSnack(), properties.getStatusEffects());
-        FoodProperties cookedFoodProperties = createFoodComponent(properties.getCookedFoodAttributes(), properties.isSnack(), properties.getCookedStatusEffects());
 
         this.fishEntityType = DynamicFishEntityGenerator.generateFishEntity(this);
 
@@ -147,12 +147,12 @@ public class FishRegistry {
 //                                TypedEntityData.of(fishEntityType.get(), new CompoundTag())))
 //        );
         this.fish = ModItems.ITEMS.register(name, () ->
-                new FishItem(ModItems.itemProperties(name).food(foodProperties), properties)
+                new FishItem(withFood(ModItems.itemProperties(name), properties.getFoodAttributes(), properties.isSnack(), properties.getStatusEffects()), properties)
         );
 
         this.cookedFish = properties.shouldCook()
                 ? ModItems.ITEMS.register("cooked_" + name, () ->
-                        new Item(ModItems.itemProperties("cooked_" + name).food(cookedFoodProperties))
+                        new Item(withFood(ModItems.itemProperties("cooked_" + name), properties.getCookedFoodAttributes(), properties.isSnack(), properties.getCookedStatusEffects()))
                 )
                 : null;
 
@@ -196,16 +196,16 @@ public class FishRegistry {
                 new MobBucketItem(
                         //? if >=1.21 {
                         fishEntityType.get(),
-                        Fluids.WATER,
-                        SoundEvents.BUCKET_EMPTY_FISH,
+                        lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
                         //? } else if forge {
                         /*fishEntityType,
-                        () -> Fluids.WATER,
-                        () -> SoundEvents.BUCKET_EMPTY_FISH,
+                        () -> lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        () -> lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
                         *///? } else {
                         /*fishEntityType.get(),
-                        Fluids.WATER,
-                        SoundEvents.BUCKET_EMPTY_FISH,
+                        lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
                         *///? }
                         ModItems.itemProperties(fish_name + "_bucket")
                                 .stacksTo(1)
@@ -222,45 +222,39 @@ public class FishRegistry {
 
 
     // Handles ModFoodComponents
-    private FoodProperties createFoodComponent(Pair<Integer, Float> foodAttributes, boolean snack, List<StatusEffectEntry> statusEffects) {
+    /**
+     * Adds food (and its eat effects) to item properties. On 26.x the effects live on a separate
+     * Consumable component, which has to be passed alongside the food.
+     */
+    public static Item.Properties withFood(Item.Properties item, Pair<Integer, Float> foodAttributes, boolean snack, List<StatusEffectEntry> statusEffects) {
         //? if >=26.1 {
-        FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
-
-        Consumable.Builder consumable = Consumable.builder();
-
-        //? } else if >=1.21 {
-        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
-
-        *///? } else {
-        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationMod(foodAttributes.getSecond());
-
-        *///? }
+        FoodProperties food = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond()).build();
+        Consumable.Builder consumable = net.minecraft.world.item.component.Consumables.defaultFood();
         if (snack) {
-            //? if >=26.1 {
-            consumable.consumeSeconds(0.8F); // old fast food speed, likely half of default 1.6F
-            //? } else {
-            /*builder.fast();
-            *///? }
+            consumable.consumeSeconds(0.8F);
         }
-
         for (StatusEffectEntry entry : statusEffects) {
-            //? if >=26.1 {
             consumable.onConsume(new ApplyStatusEffectsConsumeEffect(
                     new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()),
                     entry.chance()
             ));
-            //? } else {
-            /*builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
-            *///? }
         }
-
-//        if (snack) {
-//            builder.fast();
-//        }
-//        for (StatusEffectEntry entry : statusEffects) {
-//            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
-//        }
-        return builder.build();
+        return item.food(food, consumable.build());
+        //? } else if >=1.21 {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
+        if (snack) builder.fast();
+        for (StatusEffectEntry entry : statusEffects) {
+            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
+        }
+        return item.food(builder.build());
+        *///? } else {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationMod(foodAttributes.getSecond());
+        if (snack) builder.fast();
+        for (StatusEffectEntry entry : statusEffects) {
+            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
+        }
+        return item.food(builder.build());
+        *///? }
     }
 
     public String getFishName() {
@@ -323,6 +317,10 @@ public class FishRegistry {
     public boolean shouldAttack() {
         return shouldAttack;
     }
+    public boolean isLavaFish() {
+        return lavaFish;
+    }
+
     public List<ResourceKey<Biome>> getBiomes() {
         return biomes;
     }

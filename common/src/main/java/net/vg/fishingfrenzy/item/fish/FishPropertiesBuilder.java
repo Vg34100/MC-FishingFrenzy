@@ -54,6 +54,7 @@ public class FishPropertiesBuilder implements FishProperties {
     private boolean snack = false;
     private boolean shouldCook = true;
     private boolean shouldBucket = true;
+    private boolean lavaFish = false;
 
     // Breeding Properties
     private Item breedingItem = Items.SEAGRASS;
@@ -97,6 +98,11 @@ public class FishPropertiesBuilder implements FishProperties {
 
     public FishPropertiesBuilder setShouldCook(boolean shouldCook) {
         this.shouldCook = shouldCook;
+        return this;
+    }
+
+    public FishPropertiesBuilder setLavaFish(boolean lavaFish) {
+        this.lavaFish = lavaFish;
         return this;
     }
 
@@ -335,6 +341,11 @@ public class FishPropertiesBuilder implements FishProperties {
     @Override
     public boolean shouldCook() {
         return shouldCook;
+    }
+
+    @Override
+    public boolean isLavaFish() {
+        return lavaFish;
     }
 
     @Override

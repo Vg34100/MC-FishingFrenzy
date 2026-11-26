@@ -92,6 +92,15 @@ public class ModItems {
     public static final RegistrySupplier<Item> FISH_JOURNAL = registerItem("fish_journal",
             () -> new net.vg.fishingfrenzy.item.FishJournalItem(itemProperties("fish_journal").stacksTo(1)));
 
+    /** Any fish slices into two fillets: they stack to 64 and are quick to eat. */
+    public static final RegistrySupplier<Item> RAW_FISH_FILLET = registerItem("raw_fish_fillet",
+            () -> new Item(net.vg.fishingfrenzy.item.fish.FishRegistry.withFood(itemProperties("raw_fish_fillet"),
+                    com.mojang.datafixers.util.Pair.of(1, 0.1F), true, java.util.List.of())));
+
+    public static final RegistrySupplier<Item> COOKED_FISH_FILLET = registerItem("cooked_fish_fillet",
+            () -> new Item(net.vg.fishingfrenzy.item.fish.FishRegistry.withFood(itemProperties("cooked_fish_fillet"),
+                    com.mojang.datafixers.util.Pair.of(3, 0.6F), true, java.util.List.of())));
+
 //    public static final RegistrySupplier<Item> WORM_BAIT = registerItem("worm_bait",
 //            () -> new BaitItem(new Item.Properties(), new BaitPropertiesBuilder()
 //                    .setLuckBonus(1)

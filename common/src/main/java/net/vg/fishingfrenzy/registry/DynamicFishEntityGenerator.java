@@ -34,30 +34,20 @@ public class DynamicFishEntityGenerator {
         Constants.LOGGER.info("Registering dynamic entity for: {}", fishRegistry.getFishName());
         String entityName = fishRegistry.getFishName();
 
-        RegistrySupplier<EntityType<CustomBreedableSchoolingFishEntity>> entityType = ENTITY_TYPES.register(entityName, () ->
-                EntityType.Builder.of(
-                                (EntityType<CustomBreedableSchoolingFishEntity> type, Level level) ->
-                                        new CustomBreedableSchoolingFishEntity(type, level, fishRegistry) {
-                                            @Override
-                                            public ItemStack getBucketItemStack() {
-                                                return super.getBucketItemStack();
-                                            }
-                                        },
-                                MobCategory.WATER_AMBIENT
-                        )
-                        .sized(fishRegistry.getEntityWidth(), fishRegistry.getEntityHeight())
-                        //? if >=26.1 {
-                        .build(
-                                ResourceKey.create(
-                                        Registries.ENTITY_TYPE,
-                                        Identifier.fromNamespaceAndPath(Constants.MOD_ID, entityName)
-                                )
-                        )
-                        //? } else {
-                        /*.build(entityName)
-                        *///? }
-//                        .build(Identifier.fromNamespaceAndPath(Constants.MOD_ID, entityName))
-        );
+        RegistrySupplier<EntityType<CustomBreedableSchoolingFishEntity>> entityType = ENTITY_TYPES.register(entityName, () -> {
+            EntityType.Builder<CustomBreedableSchoolingFishEntity> builder = EntityType.Builder.<CustomBreedableSchoolingFishEntity>of(
+                            (type, level) -> new CustomBreedableSchoolingFishEntity(type, level, fishRegistry),
+                            MobCategory.WATER_AMBIENT)
+                    .sized(fishRegistry.getEntityWidth(), fishRegistry.getEntityHeight());
+            if (fishRegistry.isLavaFish()) {
+                builder = builder.fireImmune();
+            }
+            //? if >=26.1 {
+            return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, entityName)));
+            //? } else {
+            /*return builder.build(entityName);
+            *///? }
+        });
 
         // Register the entity attributes
 //        EntityAttributeRegistry.register(entityType, () -> createFishAttributes(fishRegistry));
