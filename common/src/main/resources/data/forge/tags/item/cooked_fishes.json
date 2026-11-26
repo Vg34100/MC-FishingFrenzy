@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "fishingfrenzy:cooked_anchovy",
+    "fishingfrenzy:cooked_albacore",
+    "fishingfrenzy:cooked_blue_discus",
+    "fishingfrenzy:cooked_bream",
+    "fishingfrenzy:cooked_bullhead",
+    "fishingfrenzy:cooked_catfish",
+    "fishingfrenzy:cooked_woodskip",
+    "fishingfrenzy:cooked_carp",
+    "fishingfrenzy:cooked_dorado",
+    "fishingfrenzy:cooked_eel",
+    "fishingfrenzy:cooked_tuna",
+    "fishingfrenzy:cooked_void_salmon",
+    "fishingfrenzy:cooked_walleye",
+    "fishingfrenzy:cooked_sturgeon",
+    "fishingfrenzy:cooked_rainbow_trout",
+    "fishingfrenzy:cooked_ice_pip",
+    "fishingfrenzy:cooked_angler",
+    "fishingfrenzy:cooked_largemouth_bass",
+    "fishingfrenzy:cooked_slimejack",
+    "fishingfrenzy:cooked_lava_eel",
+    "fishingfrenzy:cooked_magma_slimejack",
+    "fishingfrenzy:cooked_fish_fillet"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "fishingfrenzy:journal/three_quarters",
+  "display": {
+    "icon": {
+      "id": "fishingfrenzy:fish_journal",
+      "item": "fishingfrenzy:fish_journal"
+    },
+    "title": {
+      "translate": "advancements.fishingfrenzy.journal.complete.title"
+    },
+    "description": {
+      "translate": "advancements.fishingfrenzy.journal.complete.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": [
+      "fishingfrenzy:rewards/journal_complete"
+    ]
+  }
+}

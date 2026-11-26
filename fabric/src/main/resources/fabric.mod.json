@@ -23,6 +23,15 @@
     "modmenu": [
       "net.vg.fishingfrenzy.fabric.client.FishingFrenzyModMenu"
     ],
+    "jei_mod_plugin": [
+      "net.vg.fishingfrenzy.compat.jei.FishingFrenzyJeiPlugin"
+    ],
+    "emi": [
+      "net.vg.fishingfrenzy.compat.emi.FishingFrenzyEmiPlugin"
+    ],
+    "rei_client": [
+      "net.vg.fishingfrenzy.compat.rei.FishingFrenzyReiPlugin"
+    ],
     "fabric-datagen": [
       "net.vg.fishingfrenzy.fabric.data.ModDataGenerator"
     ]

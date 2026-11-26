@@ -76,6 +76,9 @@ public class DeluxeFishingRodItem extends FishingRodItem {
                 // (five seconds each). Bait bonuses already use ticks.
                 int lure = EnchantmentHelper.getFishingSpeedBonus(rod) * 100;
                 int luck = EnchantmentHelper.getFishingLuckBonus(rod);
+                if (player instanceof net.minecraft.server.level.ServerPlayer angler && net.vg.fishingfrenzy.journal.FishJournal.complete(angler)) {
+                    luck++; // Master Angler reward
+                }
                 if (bait.getItem() instanceof BaitProperties properties) {
                     lure += properties.getLureBonus();
                     luck += properties.getLuckBonus();

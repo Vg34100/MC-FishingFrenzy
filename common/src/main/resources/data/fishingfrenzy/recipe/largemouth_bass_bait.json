@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:largemouth_bass"
+    "fishingfrenzy:largemouth_bass",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

@@ -79,7 +79,7 @@ public class LavaSwimGoal extends Goal {
                         top = top.above();
                     }
                     if (!this.fish.level().getFluidState(top.above()).is(FluidTags.LAVA)) {
-                        this.target = new Vec3(top.getX() + 0.5, top.getY() + 0.78, top.getZ() + 0.5);
+                        this.target = new Vec3(top.getX() + 0.5, top.getY() + 0.6, top.getZ() + 0.5);
                     }
                 }
                 this.timer = 80 + random.nextInt(60);

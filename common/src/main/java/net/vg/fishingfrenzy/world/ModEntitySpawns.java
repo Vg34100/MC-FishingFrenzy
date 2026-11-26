@@ -50,16 +50,16 @@ public class ModEntitySpawns {
                             /*        net.minecraft.util.valueproviders.UniformInt.of(fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond())
                             ),
-                            fishRegistry.getSpawningWeight()
+                            spawnWeight(fishRegistry)
                             )
                             *///? } else if >=26.1 {
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ),
-                            fishRegistry.getSpawningWeight()
+                            spawnWeight(fishRegistry)
                             )
                             //? } else {
-                            /*        fishRegistry.getSpawningWeight(),
+                            /*        spawnWeight(fishRegistry),
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ))
@@ -96,16 +96,16 @@ public class ModEntitySpawns {
                             /*        net.minecraft.util.valueproviders.UniformInt.of(fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond())
                             ),
-                            fishRegistry.getSpawningWeight()
+                            spawnWeight(fishRegistry)
                             )
                             *///? } else if >=26.1 {
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ),
-                            fishRegistry.getSpawningWeight()
+                            spawnWeight(fishRegistry)
                             )
                             //? } else {
-                            /*        fishRegistry.getSpawningWeight(),
+                            /*        spawnWeight(fishRegistry),
                                     fishRegistry.getGroupSizes().getFirst(),
                                     fishRegistry.getGroupSizes().getSecond()
                             ))
@@ -127,7 +127,15 @@ public class ModEntitySpawns {
     }
 
 
+    /** The fish's spawn weight scaled by the spawn multiplier setting (at least 1 while it spawns at all). */
+    public static int spawnWeight(FishRegistry fishRegistry) {
+        return Math.max(1, (int) Math.round(fishRegistry.getSpawningWeight() * ModConfigs.SPAWN_MULTIPLIER));
+    }
+
     private static boolean shouldAddSpawn(BiomeModifications.BiomeContext context, FishRegistry fishRegistry) {
+        if (!ModConfigs.fishEnabled(fishRegistry.getFishName()) || ModConfigs.SPAWN_MULTIPLIER <= 0) {
+            return false;
+        }
         // Keep water fish out of the Nether's spawn lists, where they could never spawn and would
         // only crowd out the lava fish.
         if (!fishRegistry.isLavaFish() && context.hasTag(net.minecraft.tags.BiomeTags.IS_NETHER)) {
@@ -163,6 +171,9 @@ public class ModEntitySpawns {
     //? } else {
     /*public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
     *///? }
+        if (!ModConfigs.fishEnabled(fishRegistry.getFishName())) {
+            return "disabled";
+        }
         if (fishRegistry.isLavaFish()) {
             if (!level.getFluidState(pos).is(FluidTags.LAVA)) {
                 return "lava";
@@ -172,6 +183,13 @@ public class ModEntitySpawns {
             }
             if (countConnectedBlocks(level, pos, FluidTags.LAVA) < MINIMUM_CONNECTED_WATER_BLOCKS) {
                 return "connected_lava";
+            }
+            // Lava seas are huge; keep lava fish to a few per area so the Nether isn't swarming with them.
+            int nearby = level.getEntitiesOfClass(net.vg.fishingfrenzy.entity.mob.CustomBreedableSchoolingFishEntity.class,
+                    net.minecraft.world.phys.AABB.ofSize(net.minecraft.world.phys.Vec3.atCenterOf(pos), 64, 64, 64),
+                    fish -> fish.isInLava()).size();
+            if (nearby >= ModConfigs.NETHER_FISH_CAP) {
+                return "nether_cap";
             }
             return null;
         }

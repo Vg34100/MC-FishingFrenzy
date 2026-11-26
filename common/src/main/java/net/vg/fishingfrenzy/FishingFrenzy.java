@@ -18,6 +18,7 @@ public final class FishingFrenzy {
 
         ModConfigs.registerConfigs();
         FishManager.registerAllFish();
+        ModConfigs.registerFishConfigs(FishManager.FISH_REGISTRIES.stream().map(net.vg.fishingfrenzy.item.fish.FishRegistry::getFishName).toList());
         net.vg.fishingfrenzy.journal.FishJournal.register();
         dev.architectury.event.events.common.LifecycleEvent.SETUP.register(net.vg.fishingfrenzy.journal.FishJournal::createStats);
         DynamicFishEntityGenerator.init();

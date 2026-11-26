@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:ice_pip"
+    "fishingfrenzy:ice_pip",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

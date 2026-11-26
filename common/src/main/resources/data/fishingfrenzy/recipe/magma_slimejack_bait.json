@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:magma_slimejack"
+    "fishingfrenzy:magma_slimejack",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

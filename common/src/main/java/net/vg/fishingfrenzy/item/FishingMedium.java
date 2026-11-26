@@ -74,7 +74,7 @@ public enum FishingMedium {
      * does. Everything else is unchanged, so vanilla's bobbing and bite logic just works.
      */
     public FluidState fluidFor(Level level, BlockPos pos, FluidState real, Player owner) {
-        if (this == LAVA && real.is(FluidTags.LAVA)) {
+        if (this == LAVA && real.is(FluidTags.LAVA) && (level.dimension() == Level.NETHER || net.vg.fishingfrenzy.config.ModConfigs.OVERWORLD_LAVA_FISHING)) {
             return Fluids.WATER.getSource(false);
         }
         if (this == VOID && real.isEmpty() && owner != null && level.dimension() == Level.END && pos.getY() <= owner.getBlockY() - VOID_DEPTH && overVoid(level, pos)) {

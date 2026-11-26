@@ -1,0 +1,246 @@
+# Settings: per-fish switches, catch rate, Overworld lava switch, Nether cap, journal milestones, bait and fillet recipes.
+world flat
+wait 40
+run effect give @s fire_resistance infinite 0 true
+run fill -9 56 -9 9 62 9 minecraft:stone
+run fill -8 57 -8 8 62 8 minecraft:water
+run fillbiome -16 50 -16 16 70 16 minecraft:river
+run fill -10 -62 -2 -6 -61 2 minecraft:lava
+run time set noon
+run weather clear
+run tp @s 0 64 14
+wait 10
+server net.vg.fishingfrenzy.playtest.SettingsHooks#weights
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel normal deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect normal 0 60 0 20
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set catch 0
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel catch0 deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect catch0 0 60 0 20
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set catch 3
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel catch3 deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect catch3 0 60 0 20
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set catch 1
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:sturgeon false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:bullhead false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:bream false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:carp false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:woodskip false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:largemouth_bass false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:rainbow_trout false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:dorado false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:walleye false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:eel false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:catfish false
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel no-river-fish deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect no-river-fish 0 60 0 20
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#gate disabled-check -8 57 -8 8 62 8
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:sturgeon true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:bullhead true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:bream true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:carp true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:woodskip true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:largemouth_bass true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:rainbow_trout true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:dorado true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:walleye true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:eel true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:catfish true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set lava true
+run tp @s -8 -60 5 180 40
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#cast nether -8 -59 0
+wait 30
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+server net.vg.fishingfrenzy.playtest.RodHooks#report overworld-lava-true
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set lava false
+run tp @s -8 -60 5 180 40
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#cast nether -8 -59 0
+wait 30
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+server net.vg.fishingfrenzy.playtest.RodHooks#report overworld-lava-false
+server net.vg.fishingfrenzy.playtest.SettingsHooks#craft fishingfrenzy:slimejack
+server net.vg.fishingfrenzy.playtest.SettingsHooks#craft fishingfrenzy:slimejack minecraft:bone_meal
+server net.vg.fishingfrenzy.playtest.SettingsHooks#craft minecraft:cod
+server net.vg.fishingfrenzy.playtest.SettingsHooks#craft fishingfrenzy:sturgeon minecraft:bone_meal
+server net.vg.fishingfrenzy.playtest.SettingsHooks#catchfirst 6
+server net.vg.fishingfrenzy.playtest.SettingsHooks#catchfirst 12
+server net.vg.fishingfrenzy.playtest.SettingsHooks#catchfirst 18
+server net.vg.fishingfrenzy.playtest.SettingsHooks#catchfirst 23
+run clear @s
+run give @s fishingfrenzy:deluxe_fishing_rod
+wait 2
+server net.vg.fishingfrenzy.playtest.NetherHooks#enchants master-angler
+run give @s fishingfrenzy:fish_journal
+hud off
+chat clear
+toasts clear
+client net.vg.fishingfrenzy.playtest.JournalHooks#open
+wait 30
+toasts clear
+wait 5
+screenshot journal_master
+screen close
+quit

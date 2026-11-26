@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "fishingfrenzy:deluxe_fishing_rod"
+    "fishingfrenzy:deluxe_fishing_rod",
+    "fishingfrenzy:nether_fishing_rod",
+    "fishingfrenzy:end_fishing_rod"
   ]
 }

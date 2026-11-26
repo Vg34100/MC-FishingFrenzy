@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:dorado"
+    "fishingfrenzy:dorado",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

@@ -1,0 +1,29 @@
+{
+  "parent": "fishingfrenzy:journal/half",
+  "display": {
+    "icon": {
+      "id": "fishingfrenzy:magic_bait",
+      "item": "fishingfrenzy:magic_bait"
+    },
+    "title": {
+      "translate": "advancements.fishingfrenzy.journal.three_quarters.title"
+    },
+    "description": {
+      "translate": "advancements.fishingfrenzy.journal.three_quarters.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": [
+      "fishingfrenzy:rewards/journal_three_quarters"
+    ]
+  }
+}

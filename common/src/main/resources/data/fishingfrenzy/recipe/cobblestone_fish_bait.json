@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:cobblestone_fish"
+    "fishingfrenzy:cobblestone_fish",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

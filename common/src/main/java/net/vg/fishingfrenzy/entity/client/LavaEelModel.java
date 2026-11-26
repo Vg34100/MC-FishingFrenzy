@@ -17,15 +17,13 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 //? if >=26.1 {
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 //? } else {
-/*import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.ResourceLocation;
 *///? }
 import net.minecraft.util.Mth;
 
-/** Lava eel: a three-segment eel that ripples from head to tail. Glowing parts are in textures/entity/lava_eel_glow.png. */
+/** Lava eel: the eel body, nether-ified (flame crest, flame tail, ember horns). Source: docs/fish/lava_eel.bbmodel; glow in textures/entity/lava_eel_glow.png. */
 //? if >=26.1 {
 public class LavaEelModel extends EntityModel<LivingEntityRenderState> {
 //? } else {
@@ -41,38 +39,42 @@ public class LavaEelModel extends EntityModel<LivingEntityRenderState> {
             *///? }
 
     private final ModelPart fish;
-    private final ModelPart mid;
     private final ModelPart tail;
 
     public LavaEelModel(ModelPart root) {
         //? if >=26.1 {
-        super(root.getChild("body"));
+        super(root.getChild("root"));
         //? } else {
         //? }
-        this.fish = root.getChild("body");
-        this.mid = this.fish.getChild("mid");
-        this.tail = this.mid.getChild("tail");
+        this.fish = root.getChild("root");
+        this.tail = this.fish.getChild("tail");
     }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-1.5F, -1.5F, -6.0F, 3.0F, 3.0F, 5.0F, new CubeDeformation(0.0F))
-                        .texOffs(0, 8).addBox(-1.0F, -0.5F, -8.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
-                        .texOffs(16, 0).addBox(-1.5F, -1.5F, -1.0F, 3.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-                        .texOffs(30, 0).addBox(0.0F, -3.5F, -1.0F, 0.0F, 2.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 22.5F, -2.0F));
-        body.addOrReplaceChild("left_fin", CubeListBuilder.create()
-                        .texOffs(8, 8).addBox(0.0F, 0.0F, 0.0F, 2.0F, 0.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.5F, 1.0F, -4.0F, 0.0F, 0.0F, 0.4F));
-        body.addOrReplaceChild("right_fin", CubeListBuilder.create()
-                        .texOffs(8, 10).addBox(-2.0F, 0.0F, 0.0F, 2.0F, 0.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.5F, 1.0F, -4.0F, 0.0F, 0.0F, -0.4F));
-        PartDefinition mid = body.addOrReplaceChild("mid", CubeListBuilder.create()
-                        .texOffs(0, 12).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 6.0F, new CubeDeformation(0.0F))
-                        .texOffs(16, 12).addBox(0.0F, -3.0F, 0.0F, 0.0F, 2.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 3.0F));
-        mid.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(0, 20).addBox(-0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 5.0F, new CubeDeformation(0.0F))
-                        .texOffs(12, 20).addBox(0.0F, -2.0F, 1.0F, 0.0F, 4.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 6.0F));
+        PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-1.5F, -1.75F, -8.5F, 3.0F, 2.5F, 3.5F, new CubeDeformation(0.0F))
+                        .texOffs(0, 7).addBox(-1.25F, 0.75F, -8.25F, 2.5F, 0.5F, 3.0F, new CubeDeformation(0.0F))
+                        .texOffs(14, 0).addBox(-1.0F, -1.0F, -5.0F, 2.0F, 2.0F, 7.0F, new CubeDeformation(0.0F))
+                        .texOffs(33, 0).addBox(0.0F, -4.0F, -4.5F, 0.0F, 3.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 19.0F, 0.0F));
+        PartDefinition left_horn = root.addOrReplaceChild("left_horn", CubeListBuilder.create()
+                        .texOffs(46, 0).addBox(-0.25F, -1.5F, 0.0F, 0.5F, 1.5F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.75F, -1.75F, -6.5F, -0.6F, 0.0F, -0.3F));
+        PartDefinition right_horn = root.addOrReplaceChild("right_horn", CubeListBuilder.create()
+                        .texOffs(51, 0).addBox(-0.25F, -1.5F, 0.0F, 0.5F, 1.5F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.75F, -1.75F, -6.5F, -0.6F, 0.0F, 0.3F));
+        PartDefinition left_pectoral = root.addOrReplaceChild("left_pectoral", CubeListBuilder.create()
+                        .texOffs(46, 4).addBox(0.0F, 0.0F, 0.0F, 1.5F, 0.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.0F, 0.5F, -5.0F, 0.0F, 0.0F, -0.4363F));
+        PartDefinition right_pectoral = root.addOrReplaceChild("right_pectoral", CubeListBuilder.create()
+                        .texOffs(46, 7).addBox(-1.5F, 0.0F, 0.0F, 1.5F, 0.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.0F, 0.5F, -5.0F, 0.0F, 0.0F, 0.4363F));
+        PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 3.0F));
+        PartDefinition hindbody = tail.addOrReplaceChild("hindbody", CubeListBuilder.create()
+                        .texOffs(0, 12).addBox(-0.75F, -1.0F, 0.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
+                        .texOffs(18, 12).addBox(0.0F, -3.0F, 0.0F, 0.0F, 2.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -1.0F, 0.0F, 0.2094F, 0.0F));
+        PartDefinition tip = tail.addOrReplaceChild("tip", CubeListBuilder.create()
+                        .texOffs(33, 12).addBox(-0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(44, 12).addBox(0.0F, -2.5F, 0.0F, 0.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(53, 12).addBox(0.0F, -1.5F, 3.5F, 0.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.4554F, 0.0F, 5.847F, 0.0F, 0.3491F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 32);
     }
@@ -87,8 +89,7 @@ public class LavaEelModel extends EntityModel<LivingEntityRenderState> {
         float swimScale = entity.isInWater() ? 1.0F : 1.4F;
     *///? }
         this.fish.yRot += -0.05F * swimWave * swimScale;
-        this.mid.yRot += -0.30F * swimWave * swimScale;
-        this.tail.yRot += 0.40F * swimWave * swimScale;
+        this.tail.yRot += -0.30F * swimWave * swimScale;
     }
 
     @Override

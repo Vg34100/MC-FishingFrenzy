@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:rainbow_trout"
+    "fishingfrenzy:rainbow_trout",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

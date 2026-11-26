@@ -136,4 +136,32 @@ public final class NetherHooks {
         //Playtest.note("PROBE120 " + c);
         //#endif
     }
+
+    private static Object field(Object o, String... names) {
+        for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass()) {
+            for (String n : names) {
+                try { var f = c.getDeclaredField(n); f.setAccessible(true); return f.get(o); } catch (ReflectiveOperationException ignored) {}
+            }
+        }
+        return "?";
+    }
+
+    /** server ...#enchants LABEL : the held rod's enchantments, whether the enchanting table accepts it, and the lure/luck a real cast gets. */
+    public static void enchants(ServerPlayer player, String args) {
+        ServerLevel level = (ServerLevel) player.level();
+        ItemStack rod = player.getMainHandItem();
+        //#if >=1.21
+        String ench = rod.getEnchantments().toString();
+        boolean table = rod.is(net.minecraft.tags.ItemTags.FISHING_ENCHANTABLE) && rod.isEnchantable();
+        //#else
+        //String ench = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(rod).toString();
+        //boolean table = net.minecraft.world.item.enchantment.EnchantmentCategory.FISHING_ROD.canEnchant(rod.getItem()) && rod.getItem().getEnchantmentValue() > 0;
+        //#endif
+        if (player.fishing != null) player.fishing.discard();
+        rod.use(level, player, InteractionHand.MAIN_HAND);
+        Object hook = player.fishing;
+        String cast = hook == null ? "no hook" : "luck=" + field(hook, "luckBonus", "luck") + " lureTicks=" + field(hook, "lureSpeed", "fishingWaitReductionTicks");
+        if (player.fishing != null) player.fishing.discard();
+        Playtest.note("ENCH " + args.trim() + " " + BuiltInRegistries.ITEM.getKey(rod.getItem()).getPath() + " table=" + table + " " + cast + " " + ench);
+    }
 }

@@ -25,6 +25,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
 import net.vg.fishingfrenzy.journal.FishJournal;
+import net.vg.fishingfrenzy.journal.FishHints;
 
 /**
  * The fish journal, drawn as an open green book: every fish on the left page, and the selected
@@ -32,13 +33,16 @@ import net.vg.fishingfrenzy.journal.FishJournal;
  */
 public final class FishJournalScreen extends Screen {
     private static final int W = 300, H = 204, COLUMNS = 5, SLOT = 22;
+    private static final int GOLD = 0xFFE3B341, GOLD_DARK = 0xFF9C6F14, GOLD_LIGHT = 0xFFFFE89A;
     private static final int COVER = 0xFF2F5230, COVER_DARK = 0xFF1C331D, COVER_LIGHT = 0xFF44703F;
     private static final int PAPER = 0xFFF3E8CF, PAPER_EDGE = 0xFFDCCBA6, PAPER_LINE = 0xFFC9B68D;
     private static final int INK = 0xFF3B2B1B, FADED = 0xFF9A8769, RED_INK = 0xFF9C2F27, RIBBON = 0xFFA8332B, RIBBON_DARK = 0xFF7A221C;
     private static final int GREEN_INK = 0xFF3F6B37;
     private static final int[] RARITY_COLORS = {0xFF6E6658, 0xFF2D6AA3, 0xFF7B3FA3, 0xFFB37514};
 
-    private final List<FishRegistry> fish = new ArrayList<>(FishManager.FISH_REGISTRIES);
+    /** Fish switched off in the settings don't exist in this game, so the journal leaves them out. */
+    private final List<FishRegistry> fish = new ArrayList<>(FishManager.FISH_REGISTRIES.stream()
+            .filter(f -> net.vg.fishingfrenzy.config.ModConfigs.fishEnabled(f.getFishName())).toList());
     private int selected;
     private int left, top;
 
@@ -151,15 +155,39 @@ public final class FishJournalScreen extends Screen {
     }
     *///? }
 
-    /** Cover, page stack, the two pages, spine shading and a ribbon bookmark. */
+    private int caughtKinds() {
+        int n = 0;
+        for (FishRegistry entry : fish) if (stat(entry, false) > 0) n++;
+        return n;
+    }
+
+    /** Milestones reached: 0 to 4 (a quarter, half, three quarters, every fish). */
+    private int milestones() {
+        if (fish.isEmpty()) return 0;
+        int caught = caughtKinds(), reached = 0;
+        for (int pct : FishJournal.MILESTONES) if (caught * 100 >= pct * fish.size()) reached++;
+        return reached;
+    }
+
+    /** Cover, page stack, the two pages, spine shading and ribbon bookmarks (one more per milestone, gold trim for a full journal). */
     private void drawBook(Canvas c) {
         int x = left, y = top, mid = left + W / 2;
+        int reached = milestones();
         c.fill(x + 3, y + 3, W, H, 0x55000000);
         c.fill(x + 2, y, W - 4, H, COVER_DARK);
         c.fill(x, y + 2, W, H - 4, COVER_DARK);
         c.fill(x + 1, y + 1, W - 2, H - 2, COVER);
         c.fill(x + 2, y + 2, W - 4, 1, COVER_LIGHT);
         c.fill(x + 2, y + 2, 1, H - 4, COVER_LIGHT);
+        if (reached >= 4) {
+            // Master Angler: gold trim and gold corners on the cover.
+            c.outline(x + 1, y + 1, W - 2, H - 2, GOLD);
+            for (int[] k : new int[][]{{x, y}, {x + W - 7, y}, {x, y + H - 7}, {x + W - 7, y + H - 7}}) {
+                c.fill(k[0], k[1], 7, 7, GOLD_DARK);
+                c.fill(k[0] + 1, k[1] + 1, 5, 5, GOLD);
+                c.fill(k[0] + 2, k[1] + 2, 2, 2, GOLD_LIGHT);
+            }
+        }
         // Page edges peeking out under each page.
         for (int i = 0; i < 3; i++) {
             c.fill(x + 6 + i, y + H - 9 + i * 2, mid - x - 7 - i, 1, PAPER_LINE);
@@ -176,12 +204,15 @@ public final class FishJournalScreen extends Screen {
             c.fill(mid + 1 + i, y + 5, 1, H - 15, shade[i]);
         }
         c.fill(mid - 1, y + 3, 2, H - 8, COVER_DARK);
-        // Ribbon hanging out of the bottom of the right page.
-        int rx = mid + 24;
-        c.fill(rx, y + H - 18, 6, 26, RIBBON);
-        c.fill(rx + 5, y + H - 18, 1, 26, RIBBON_DARK);
-        c.fill(rx, y + H + 8, 2, 2, RIBBON);
-        c.fill(rx + 4, y + H + 8, 2, 2, RIBBON);
+        // Ribbons hanging out of the bottom of the right page: red always, then blue, purple and gold as milestones are reached.
+        int[][] ribbons = {{RIBBON, RIBBON_DARK}, {0xFF3A64B8, 0xFF27468A}, {0xFF8A3FB0, 0xFF62287F}, {GOLD, GOLD_DARK}};
+        for (int i = 0; i < Math.max(1, reached); i++) {
+            int rx = mid + 24 + i * 9, len = 26 - i * 3;
+            c.fill(rx, y + H - 18, 6, len, ribbons[i][0]);
+            c.fill(rx + 5, y + H - 18, 1, len, ribbons[i][1]);
+            c.fill(rx, y + H - 18 + len, 2, 2, ribbons[i][0]);
+            c.fill(rx + 4, y + H - 18 + len, 2, 2, ribbons[i][0]);
+        }
     }
 
     private void centered(Canvas c, Component text, int centerX, int y, int color) {
@@ -219,7 +250,11 @@ public final class FishJournalScreen extends Screen {
         centered(c, Component.translatable("journal.fishingfrenzy.progress", caughtKinds, fish.size()), leftCenter, barY - 11, FADED);
         c.fill(leftCenter - 45, barY, 90, 4, 0x223B2B1B);
         c.outline(leftCenter - 46, barY - 1, 92, 6, 0x663B2B1B);
-        c.fill(leftCenter - 45, barY, fish.isEmpty() ? 0 : 90 * caughtKinds / fish.size(), 4, GREEN_INK);
+        c.fill(leftCenter - 45, barY, fish.isEmpty() ? 0 : 90 * caughtKinds / fish.size(), 4, caughtKinds == fish.size() && !fish.isEmpty() ? GOLD : GREEN_INK);
+        for (int pct : new int[]{25, 50, 75}) c.fill(leftCenter - 45 + 90 * pct / 100, barY - 1, 1, 6, 0x663B2B1B);
+        if (!fish.isEmpty() && caughtKinds == fish.size()) {
+            centered(c, Component.translatable("journal.fishingfrenzy.master"), leftCenter, barY + 8, 0xFFB8860B);
+        }
 
         // Right page: the selected fish.
         if (fish.isEmpty()) return;
@@ -277,50 +312,8 @@ public final class FishJournalScreen extends Screen {
         }
     }
 
-    private static Component hints(String key, Object... args) {
-        return Component.translatable("journal.fishingfrenzy.hint." + key, args);
-    }
-
     private List<Component> hints(FishRegistry entry) {
-        List<Component> out = new ArrayList<>();
-        List<ResourceKey<Biome>> biomes = entry.getBiomes();
-        if (biomes.isEmpty()) {
-            out.add(hints("anywhere"));
-        } else {
-            List<Component> names = new ArrayList<>();
-            for (int i = 0; i < Math.min(3, biomes.size()); i++) {
-                //? if >=26.1 {
-                var id = biomes.get(i).identifier();
-                //? } else {
-                /*var id = biomes.get(i).location();
-                *///? }
-                names.add(Component.translatable("biome." + id.getNamespace() + "." + id.getPath()));
-            }
-            Component list = names.get(0);
-            for (int i = 1; i < names.size(); i++) {
-                list = Component.translatable("journal.fishingfrenzy.list", list, names.get(i));
-            }
-            out.add(biomes.size() > names.size() ? hints("biomes_more", list, biomes.size() - names.size()) : hints("biomes", list));
-        }
-        int min = entry.getMinTime(), max = entry.getMaxTime();
-        if (!(min <= 0 && max >= 24000)) {
-            if (min > max) out.add(hints("dawn"));
-            else if (max <= 12500) out.add(hints("day"));
-            else if (min >= 11000 && min < 12500 && max <= 14500) out.add(hints("dusk"));
-            else if (min >= 12000) out.add(hints("night"));
-            else if (min >= 11000) out.add(hints("dusk_night"));
-        }
-        if (entry.isWeatherDependent()) {
-            out.add(hints(entry.isThundering() ? "thunder" : entry.isRaining() ? "rain" : "clear"));
-        }
-        if (!entry.getYRange().matches(63)) {
-            out.add(hints(entry.getYRange().matches(-50) && !entry.getYRange().matches(0) ? "deep" : "caves"));
-        }
-        String extra = "journal.fishingfrenzy.hint.extra." + entry.getFishName();
-        if (Language.getInstance().has(extra)) {
-            out.add(Component.translatable(extra));
-        }
-        return out;
+        return FishHints.lines(entry);
     }
 
     /** The few drawing calls the journal needs, on either side of 26.1's GUI rename. */

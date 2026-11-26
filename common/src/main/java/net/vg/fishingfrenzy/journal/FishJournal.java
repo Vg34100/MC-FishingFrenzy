@@ -38,6 +38,10 @@ public final class FishJournal {
 
     private FishJournal() {}
 
+    /** Journal milestones in percent of fish caught, and their advancements (fishingfrenzy:journal/...). */
+    public static final int[] MILESTONES = {25, 50, 75, 100};
+    private static final String[] MILESTONE_ADVANCEMENTS = {"quarter", "half", "three_quarters", "complete"};
+
     //? if >=26.1 {
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(Constants.MOD_ID, path);
@@ -130,6 +134,44 @@ public final class FishJournal {
             if (length > player.getStats().getValue(biggest)) {
                 player.getStats().setValue(player, biggest, length);
             }
+        }
+        awardMilestones(player);
+    }
+
+    /** Kinds of fish caught and kinds that exist (switched-off fish don't count). */
+    public static int[] progress(ServerPlayer player) {
+        int caught = 0, total = 0;
+        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+            if (!registered(fish) || !net.vg.fishingfrenzy.config.ModConfigs.fishEnabled(fish.getFishName())) continue;
+            total++;
+            if (player.getStats().getValue(caught(fish)) > 0) caught++;
+        }
+        return new int[]{caught, total};
+    }
+
+    /** Every fish caught: rods get +1 Luck of the Sea. */
+    public static boolean complete(ServerPlayer player) {
+        int[] p = progress(player);
+        return p[1] > 0 && p[0] >= p[1];
+    }
+
+    private static void awardMilestones(ServerPlayer player) {
+        int[] p = progress(player);
+        if (p[1] == 0) return;
+        for (int i = 0; i < MILESTONES.length; i++) {
+            if (p[0] * 100 >= MILESTONES[i] * p[1]) award(player, "journal/" + MILESTONE_ADVANCEMENTS[i]);
+        }
+    }
+
+    private static void award(ServerPlayer player, String path) {
+        var server = ((net.minecraft.server.level.ServerLevel) player.level()).getServer();
+        //? if >=1.21 {
+        var advancement = server.getAdvancements().get(id(path));
+        //? } else {
+        /*var advancement = server.getAdvancements().getAdvancement(id(path));
+        *///? }
+        if (advancement != null) {
+            player.getAdvancements().award(advancement, "caught");
         }
     }
 }

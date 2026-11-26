@@ -49,6 +49,8 @@ base {
 repositories {
     maven { url 'https://maven.terraformersmc.com/' }
     maven { url 'https://maven.neoforged.net/releases/' }
+    maven { url 'https://maven.blamejared.com/' }
+    maven { url 'https://maven.shedaniel.me/' }
 }
 
 if (!usesLegacyLoom) {
@@ -337,7 +339,7 @@ if (matrixValue('minecraft_version') == '26.3') {
 
             // 26.3 loot tables: a condition's id moved from `condition` to `type`,
             // entries take one `condition` (several become all_of), and
-            // `functions` became `modifier`. Unknown keys are ignored silently,
+            // `functions` became `modifier` (a function's id is its `type` too). Unknown keys are ignored silently,
             // so without this every biome/time/weather check is dropped.
             def convertLoot
             convertLoot = { node ->
@@ -345,13 +347,14 @@ if (matrixValue('minecraft_version') == '26.3') {
                 if (!(node instanceof Map)) return node
                 def out = [:]
                 node.each { key, value ->
-                    if (key == 'condition' && value instanceof String) {
+                    if ((key == 'condition' || key == 'function') && value instanceof String) {
                         out.type = value
                     } else if (key == 'conditions' && value instanceof List) {
                         def terms = value.collect { convertLoot(it) }
                         out.condition = terms.size() == 1 ? terms[0] : [type: 'minecraft:all_of', terms: terms]
                     } else if (key == 'functions' && value instanceof List) {
-                        out.modifier = value.collect { convertLoot(it) }
+                        def mods = value.collect { convertLoot(it) }
+                        out.modifier = mods.size() == 1 ? mods[0] : mods
                     } else {
                         out[key] = convertLoot(value)
                     }
@@ -371,6 +374,24 @@ dependencies {
     // Loom requires a declared Minecraft game dependency for every generated node. Its
     // NeoForge platform wiring replaces this with the matching merged runtime at launch.
     minecraft "net.minecraft:minecraft:${matrixValue('minecraft_version')}"
+    // Optional JEI information pages; JEI's common API is in Mojang names on every version.
+    compileOnly "mezz.jei:jei-${matrixValue('minecraft_version')}-common-api:${matrixValue('jei_version')}"
+    // Optional EMI information pages (EMI stops at 1.21.1).
+    if (matrix.getProperty('emi_version') != null) {
+        compileOnly "dev.emi:emi-xplat-mojmap:${matrixValue('emi_version')}:api"
+    }
+    // Optional REI information pages (no REI for NeoForge 26.1 / 26.1.1).
+    if (matrix.getProperty('rei_version') != null) {
+        def reiApi = "me.shedaniel:RoughlyEnoughItems-api-${loader}:${matrixValue('rei_version')}"
+        def reiPlugin = "me.shedaniel:RoughlyEnoughItems-default-plugin-${loader}:${matrixValue('rei_version')}"
+        if (usesLegacyLoom) {
+            modCompileOnly(reiApi) { transitive = false }
+            modCompileOnly(reiPlugin) { transitive = false }
+        } else {
+            compileOnly(reiApi) { transitive = false }
+            compileOnly(reiPlugin) { transitive = false }
+        }
+    }
     if (usesLegacyLoom) {
         mappings loom.officialMojangMappings()
     }

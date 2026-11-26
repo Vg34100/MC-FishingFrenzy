@@ -101,6 +101,9 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             if (pLevel instanceof ServerLevel serverlevel) {
                 int lureLevel = (int)(EnchantmentHelper.getFishingTimeReduction(serverlevel, rodStack, pPlayer) * 20.0F);
                 int luckLevel = EnchantmentHelper.getFishingLuckBonus(serverlevel, rodStack, pPlayer);
+                if (pPlayer instanceof net.minecraft.server.level.ServerPlayer angler && net.vg.fishingfrenzy.journal.FishJournal.complete(angler)) {
+                    luckLevel++; // Master Angler reward
+                }
 
                 if (!baitStack.isEmpty()) {
                     BaitProperties baitProperties = (BaitProperties) baitStack.getItem();
