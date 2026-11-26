@@ -26,7 +26,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
  */
 public enum FishingMedium {
     WATER(null),
+    /** Nether lava gives the full pool; lava anywhere else gives a poorer one. */
     LAVA("gameplay/lava_fishing"),
+    /** Only the End's void counts, so pearls can't be fished from a tall tower in the Overworld. */
     VOID("gameplay/void_fishing");
 
     /** The void "surface" sits this many blocks below the angler. */
@@ -49,29 +51,33 @@ public enum FishingMedium {
     }
 
     //? if >=26.1 {
-    public ResourceKey<LootTable> lootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("fishingfrenzy", lootTable));
+    public ResourceKey<LootTable> lootTable(Level level) {
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("fishingfrenzy", lootPath(level)));
     }
     //? } else if >=1.21 {
-    /*public ResourceKey<LootTable> lootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("fishingfrenzy", lootTable));
+    /*public ResourceKey<LootTable> lootTable(Level level) {
+        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("fishingfrenzy", lootPath(level)));
     }
     *///? } else {
-    /*public ResourceLocation lootTable() {
-        return new ResourceLocation("fishingfrenzy", lootTable);
+    /*public ResourceLocation lootTable(Level level) {
+        return new ResourceLocation("fishingfrenzy", lootPath(level));
     }
     *///? }
 
+    private String lootPath(Level level) {
+        return this == LAVA && level.dimension() != Level.NETHER ? lootTable + "_overworld" : lootTable;
+    }
+
     /**
      * The fluid a hook of this medium sees at a position. Lava counts as water for a Nether rod;
-     * for an End rod, open air above a bottomless void (from a few blocks under the angler down)
+     * for an End rod, open air in the End above a bottomless void (from a few blocks under the angler down)
      * does. Everything else is unchanged, so vanilla's bobbing and bite logic just works.
      */
     public FluidState fluidFor(Level level, BlockPos pos, FluidState real, Player owner) {
         if (this == LAVA && real.is(FluidTags.LAVA)) {
             return Fluids.WATER.getSource(false);
         }
-        if (this == VOID && real.isEmpty() && owner != null && pos.getY() <= owner.getBlockY() - VOID_DEPTH && overVoid(level, pos)) {
+        if (this == VOID && real.isEmpty() && owner != null && level.dimension() == Level.END && pos.getY() <= owner.getBlockY() - VOID_DEPTH && overVoid(level, pos)) {
             return Fluids.WATER.getSource(false);
         }
         return real;

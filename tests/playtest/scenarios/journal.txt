@@ -22,7 +22,7 @@ screenshot journal_first
 client net.vg.fishingfrenzy.playtest.JournalHooks#select 4
 wait 10
 screenshot journal_bullhead
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 13
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 20
 wait 10
 screenshot journal_uncaught
 quit

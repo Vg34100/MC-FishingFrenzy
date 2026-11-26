@@ -146,9 +146,9 @@ public class DeluxeFishingHook extends FishingHook {
             FishingMedium medium = FishingMedium.of(usedItem);
             if (medium != FishingMedium.WATER) {
                 //? if >=1.21 {
-                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable());
+                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable(this.level()));
                 //? } else {
-                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable());
+                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable(this.level()));
                 *///? }
             }
 

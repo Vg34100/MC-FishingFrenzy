@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:cobblestone", "weight": 30 },
+        { "type": "minecraft:item", "name": "minecraft:flint", "weight": 20 },
+        { "type": "minecraft:item", "name": "minecraft:coal", "weight": 20 },
+        { "type": "minecraft:item", "name": "minecraft:iron_nugget", "weight": 12 },
+        { "type": "minecraft:item", "name": "minecraft:gold_nugget", "weight": 8 },
+        { "type": "minecraft:item", "name": "minecraft:obsidian", "weight": 6 },
+        { "type": "minecraft:item", "name": "minecraft:magma_cream", "weight": 3 },
+        { "type": "minecraft:item", "name": "minecraft:blaze_powder", "weight": 1 }
+      ]
+    }
+  ]
+}

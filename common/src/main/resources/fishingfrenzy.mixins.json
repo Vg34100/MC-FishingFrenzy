@@ -9,7 +9,8 @@
     "FishingHookAccessor",
     "FishingRodHookedTriggerMixin",
     "FishingHookMediumMixin",
-    "FishingHookValidityMixin"
+    "FishingHookValidityMixin",
+    "RiverSpawnMixin"
   ],
   "injectors": {
     "defaultRequire": 1
