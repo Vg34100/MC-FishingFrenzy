@@ -32,35 +32,13 @@ run execute in minecraft:the_end run fill -1 69 299 1 69 301 minecraft:obsidian
 run fill -10 -62 -2 -6 -61 2 minecraft:lava
 run fill -2 -64 10 2 -60 14 minecraft:air
 run fill -1 -1 17 1 -1 19 minecraft:stone
-run give @s fishingfrenzy:fish_journal
-hud off
-wait 10
-client net.vg.fishingfrenzy.playtest.JournalHooks#open
-wait 30
-screenshot still_journal_1
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 4
-wait 10
-screenshot still_journal_2
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 10
-wait 10
-screenshot still_journal_3
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 2
-wait 10
-screenshot still_journal_4
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 20
-wait 10
-screenshot still_journal_5
-screen close
-wait 5
-client net.vg.fishingfrenzy.playtest.JournalHooks#settings
-wait 20
-screenshot still_settings
-screen close
-wait 5
 hud on
 run execute in minecraft:the_nether run tp @s 0 141 5 180 45
 wait 30
 server net.vg.fishingfrenzy.playtest.RodHooks#cast nether 0 141 0
+wait 20
+chat clear
+toasts clear
 record clip_1_nether_00 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_1_nether_01 14 1
@@ -101,6 +79,9 @@ server net.vg.fishingfrenzy.playtest.RodHooks#report 1_nether
 run execute in minecraft:overworld run tp @s -8 -60 5 180 45
 wait 30
 server net.vg.fishingfrenzy.playtest.RodHooks#cast nether -8 -59 0
+wait 20
+chat clear
+toasts clear
 record clip_2_overworld_lava_00 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_2_overworld_lava_01 14 1
@@ -125,6 +106,9 @@ server net.vg.fishingfrenzy.playtest.RodHooks#report 2_overworld_lava
 run execute in minecraft:overworld run tp @s 0 0 18 180 60
 wait 30
 server net.vg.fishingfrenzy.playtest.RodHooks#cast end 0 0 12
+wait 20
+chat clear
+toasts clear
 record clip_3_overworld_void_00 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_3_overworld_void_01 14 1
@@ -134,9 +118,12 @@ server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_3_overworld_void_03 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 server net.vg.fishingfrenzy.playtest.RodHooks#report 3_overworld_void
-run execute in minecraft:the_end run tp @s 0 70 300 180 60
+run execute in minecraft:the_end run tp @s 0 70 301 180 35
 wait 30
-server net.vg.fishingfrenzy.playtest.RodHooks#cast end 0 70 295
+server net.vg.fishingfrenzy.playtest.RodHooks#cast end 0 70 296
+wait 20
+chat clear
+toasts clear
 record clip_4_end_00 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_4_end_01 14 1
@@ -174,4 +161,34 @@ server net.vg.fishingfrenzy.playtest.RodHooks#poll
 record clip_4_end_17 14 1
 server net.vg.fishingfrenzy.playtest.RodHooks#poll
 server net.vg.fishingfrenzy.playtest.RodHooks#report 4_end
+run execute in minecraft:overworld run tp @s 0 -60 -20 180 20
+wait 30
+run clear @s
+chat clear
+run give @s fishingfrenzy:fish_journal
+hud off
+wait 10
+client net.vg.fishingfrenzy.playtest.JournalHooks#open
+wait 30
+screenshot still_journal_1
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 4
+wait 10
+screenshot still_journal_2
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 10
+wait 10
+screenshot still_journal_3
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 2
+wait 10
+screenshot still_journal_4
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 20
+wait 10
+screenshot still_journal_5
+screen close
+wait 5
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot still_settings
+screen close
+wait 5
+hud on
 quit
