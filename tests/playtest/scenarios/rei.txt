@@ -1,0 +1,20 @@
+# REI information pages (run with REI in --mods).
+world flat
+wait 80
+hud off
+client net.vg.fishingfrenzy.playtest.ViewerHooks#rei fishingfrenzy:lava_eel
+wait 30
+screenshot rei_lava_eel
+screen close
+wait 5
+client net.vg.fishingfrenzy.playtest.ViewerHooks#rei fishingfrenzy:sturgeon
+wait 30
+screenshot rei_sturgeon
+screen close
+wait 5
+client net.vg.fishingfrenzy.playtest.ViewerHooks#rei fishingfrenzy:raw_fish_fillet
+wait 30
+screenshot rei_raw_fish_fillet
+screen close
+wait 5
+quit

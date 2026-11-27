@@ -12,7 +12,6 @@ import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.vg.fishingfrenzy.compat.jei.FishingFrenzyJeiPlugin;
 import net.vg.fishingfrenzy.config.ModConfigs;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
@@ -32,11 +31,11 @@ public class FishingFrenzyEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
         for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
-            if (!ModConfigs.fishEnabled(fish.getFishName())) continue;
+            if (!net.vg.fishingfrenzy.journal.FishHints.shown(fish)) continue;
             List<EmiIngredient> stacks = new ArrayList<>();
             stacks.add(EmiStack.of(new ItemStack(fish.getFishRegistry().get())));
             if (fish.getBucketItemRegistry() != null) stacks.add(EmiStack.of(new ItemStack(fish.getBucketItemRegistry().get())));
-            registry.addRecipe(new EmiInfoRecipe(stacks, FishingFrenzyJeiPlugin.info(fish), id("/info/" + fish.getFishName())));
+            registry.addRecipe(new EmiInfoRecipe(stacks, net.vg.fishingfrenzy.journal.FishHints.viewerInfo(fish), id("/info/" + fish.getFishName())));
         }
         registry.addRecipe(new EmiInfoRecipe(List.of(EmiStack.of(ModItems.RAW_FISH_FILLET.get()), EmiStack.of(ModItems.COOKED_FISH_FILLET.get())),
                 List.of(Component.translatable("jei.fishingfrenzy.fillet")), id("/info/fish_fillet")));

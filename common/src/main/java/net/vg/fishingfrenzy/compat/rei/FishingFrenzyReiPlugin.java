@@ -9,7 +9,6 @@ import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.plugin.client.BuiltinClientPlugin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.vg.fishingfrenzy.compat.jei.FishingFrenzyJeiPlugin;
 import net.vg.fishingfrenzy.config.ModConfigs;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
@@ -23,11 +22,11 @@ public class FishingFrenzyReiPlugin implements REIClientPlugin {
     @Override
     public void registerDisplays(DisplayRegistry registry) {
         for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
-            if (!ModConfigs.fishEnabled(fish.getFishName())) continue;
+            if (!net.vg.fishingfrenzy.journal.FishHints.shown(fish)) continue;
             List<ItemStack> stacks = new ArrayList<>();
             stacks.add(new ItemStack(fish.getFishRegistry().get()));
             if (fish.getBucketItemRegistry() != null) stacks.add(new ItemStack(fish.getBucketItemRegistry().get()));
-            List<Component> lines = FishingFrenzyJeiPlugin.info(fish);
+            List<Component> lines = net.vg.fishingfrenzy.journal.FishHints.viewerInfo(fish);
             BuiltinClientPlugin.getInstance().registerInformation(EntryIngredients.ofItemStacks(stacks),
                     Component.translatable("item.fishingfrenzy." + fish.getFishName()), list -> { list.addAll(lines); return list; });
         }
