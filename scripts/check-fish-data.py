@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check that every fish registered in FishManager has the data files it needs.
 
-The fishing loot table and biome tags are written by hand, so a new fish can
-be registered without ever becoming catchable. Run this after adding a fish.
+Each fish needs a rules file (data/fishingfrenzy/fish_rules) and a biome tag
+(tags/worldgen/biome/fish) or it is never caught or spawned. Run this after
+adding a fish.
 """
 import json
 import pathlib
@@ -40,22 +41,26 @@ def loot_names(path):
 
 def main():
     fish = re.findall(r'new FishRegistry\(\s*"([a-z_]+)"', JAVA.read_text(encoding='utf-8'))
-    entries = {}
-    for path in LOOT:
-        entries.update(loot_names(path))
     lang = json.loads((RES / 'assets/fishingfrenzy/lang/en_us.json').read_text(encoding='utf-8'))
     problems = []
+    # Fish are picked by their rules through one "fish slot" entry per table (FishCatchFilter).
+    for path in LOOT[:2]:
+        text = path.read_text(encoding='utf-8')
+        if 'fishingfrenzy_slot' not in text:
+            problems.append(f'{path.name}: no fish slot entry')
     for name in fish:
-        entry = entries.get('fishingfrenzy:' + name)
-        if entry is None:
-            problems.append(f'{name}: not in any fishing loot table')
-            continue
-        for cond in entry.get('conditions', []):
-            biomes = cond.get('predicate', {}).get('biomes')
-            if isinstance(biomes, str) and biomes.startswith('#fishingfrenzy:'):
-                tag = RES / 'data/fishingfrenzy/tags/worldgen/biome' / (biomes.split(':', 1)[1] + '.json')
-                if not tag.is_file():
-                    problems.append(f'{name}: missing biome tag {tag.name}')
+        rules = RES / f'data/fishingfrenzy/fish_rules/{name}.json'
+        if not rules.is_file():
+            problems.append(f'{name}: missing fish_rules/{name}.json')
+        else:
+            data = json.loads(rules.read_text(encoding='utf-8'))
+            if data.get('weather', 'any') not in ('any', 'clear', 'rain', 'thunder'):
+                problems.append(f'{name}: unknown weather {data["weather"]}')
+        tag = RES / f'data/fishingfrenzy/tags/worldgen/biome/fish/{name}.json'
+        if not tag.is_file():
+            problems.append(f'{name}: missing biome tag fish/{name}.json')
+        elif not json.loads(tag.read_text(encoding='utf-8')).get('values'):
+            problems.append(f'{name}: biome tag fish/{name}.json is empty')
         for key in (f'item.fishingfrenzy.{name}', f'entity.fishingfrenzy.{name}'):
             if key not in lang:
                 problems.append(f'{name}: missing lang key {key}')

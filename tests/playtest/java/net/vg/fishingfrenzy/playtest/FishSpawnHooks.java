@@ -13,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -297,14 +299,20 @@ public final class FishSpawnHooks {
         int n = Integer.parseInt(a[5]);
         ItemStack rod = nether ? new ItemStack(ModItems.NETHER_FISHING_ROD.get())
                 : deluxe ? new ItemStack(ModItems.DELUXE_FISHING_ROD.get()) : new ItemStack(Items.FISHING_ROD);
+        player.getInventory().clearContent();   // #collect counts what the angler picks up
         player.setItemInHand(InteractionHand.MAIN_HAND, rod);
+        // A hook is cancelled once its angler is over 32 blocks away, so keep the angler standing
+        // right by the spot (they may have been left in the air and fallen away between batches).
+        player.teleportTo(x, y + 3, z + 4);
+        player.setDeltaMovement(0, 0, 0);
+        int lost = 0;
         for (int i = 0; i < n; i++) {
             FishingHook hook = deluxe ? new DeluxeFishingHook(player, level, 0, 0, ItemStack.EMPTY) : new FishingHook(player, level, 0, 0);
             hook.setPos(x, y, z);
             setNibble(hook, 20);
-            hook.retrieve(rod);
+            if (hook.retrieve(rod) == 0) lost++;
         }
-        Playtest.note("REELED " + a[0] + " " + n);
+        Playtest.note("REELED " + a[0] + " " + n + (lost > 0 ? " (" + lost + " not reeled)" : ""));
     }
 
     /** server ...#collect LABEL X Y Z R : tallies and removes caught item entities near the spot. */
@@ -319,6 +327,15 @@ public final class FishSpawnHooks {
             counts.merge(BuiltInRegistries.ITEM.getKey(s.getItem()).toString().replace("fishingfrenzy:", "ff:").replace("minecraft:", "mc:"), s.getCount(), Integer::sum);
             e.discard();
         }
+        // Catches that already reached the angler's inventory (the rod in hand is not a catch).
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack s = player.getInventory().getItem(i);
+            if (s.isEmpty() || s == player.getMainHandItem()) continue;
+            counts.merge(BuiltInRegistries.ITEM.getKey(s.getItem()).toString().replace("fishingfrenzy:", "ff:").replace("minecraft:", "mc:"), s.getCount(), Integer::sum);
+            player.getInventory().setItem(i, ItemStack.EMPTY);
+        }
+        // Every catch also drops an XP orb at the angler; clear them so hundreds don't pile up.
+        level.getEntitiesOfClass(ExperienceOrb.class, player.getBoundingBox().inflate(r)).forEach(Entity::discard);
         StringBuilder out = new StringBuilder("CAUGHT ").append(a[0]).append(':');
         counts.forEach((k, v) -> out.append(' ').append(k).append('=').append(v));
         Playtest.note(out.toString());

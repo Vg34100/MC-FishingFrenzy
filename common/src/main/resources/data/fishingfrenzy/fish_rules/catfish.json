@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "time": {
+    "min": 0,
+    "max": 24000
+  },
+  "weather": "rain",
+  "height": "any",
+  "catch_weight": 1,
+  "catch_quality": 3
+}

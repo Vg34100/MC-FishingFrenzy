@@ -154,7 +154,8 @@ public class DeluxeFishingHook extends FishingHook {
 
             final LootTable table = lootTable;
             List<ItemStack> list = net.vg.fishingfrenzy.item.fish.FishCatchFilter.filter(
-                    table.getRandomItems(lootParams), () -> table.getRandomItems(lootParams), this.random);
+                    table.getRandomItems(lootParams), () -> table.getRandomItems(lootParams), this.random,
+                    new net.vg.fishingfrenzy.item.fish.FishCatchFilter.Spot((ServerLevel) this.level(), this.position(), lootParams.getLuck()));
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)player, usedItem, this, list);
 
 

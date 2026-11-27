@@ -142,7 +142,7 @@ public final class FishJournal {
     public static int[] progress(ServerPlayer player) {
         int caught = 0, total = 0;
         for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
-            if (!registered(fish) || !net.vg.fishingfrenzy.config.ModConfigs.fishEnabled(fish.getFishName())) continue;
+            if (!registered(fish) || !net.vg.fishingfrenzy.item.fish.FishRules.of(fish, player.level().getServer()).active(fish)) continue;
             total++;
             if (player.getStats().getValue(caught(fish)) > 0) caught++;
         }

@@ -277,5 +277,10 @@
   "advancements.fishingfrenzy.journal.complete.title": "Master Angler",
   "advancements.fishingfrenzy.journal.complete.description": "Catch every fish in the Fish Journal. Your rods get +1 Luck of the Sea",
   "journal.fishingfrenzy.master": "Master Angler",
-  "jei.fishingfrenzy.fillet": "Craft any fish into 2 Raw Fish Fillets, then cook them. Fillets stack to 64 and are quick to eat."
+  "jei.fishingfrenzy.fillet": "Craft any fish into 2 Raw Fish Fillets, then cook them. Fillets stack to 64 and are quick to eat.",
+  "tag.item.c.raw_fishes": "Raw Fishes",
+  "tag.item.c.cooked_fishes": "Cooked Fishes",
+  "tag.item.forge.raw_fishes": "Raw Fishes",
+  "tag.item.forge.cooked_fishes": "Cooked Fishes",
+  "tag.item.fishingfrenzy.fillet_fish": "Fish That Make Fillets"
 }

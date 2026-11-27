@@ -1,0 +1,20 @@
+# EMI information pages (run with EMI in --mods).
+world flat
+wait 80
+hud off
+client net.vg.fishingfrenzy.playtest.ViewerHooks#emi fishingfrenzy:lava_eel
+wait 30
+screenshot emi_lava_eel
+screen close
+wait 5
+client net.vg.fishingfrenzy.playtest.ViewerHooks#emi fishingfrenzy:sturgeon
+wait 30
+screenshot emi_sturgeon
+screen close
+wait 5
+client net.vg.fishingfrenzy.playtest.ViewerHooks#emi fishingfrenzy:raw_fish_fillet
+wait 30
+screenshot emi_raw_fish_fillet
+screen close
+wait 5
+quit

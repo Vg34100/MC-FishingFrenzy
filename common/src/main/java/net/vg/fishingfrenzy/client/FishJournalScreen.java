@@ -42,7 +42,7 @@ public final class FishJournalScreen extends Screen {
 
     /** Fish switched off in the settings don't exist in this game, so the journal leaves them out. */
     private final List<FishRegistry> fish = new ArrayList<>(FishManager.FISH_REGISTRIES.stream()
-            .filter(f -> net.vg.fishingfrenzy.config.ModConfigs.fishEnabled(f.getFishName())).toList());
+            .filter(net.vg.fishingfrenzy.journal.FishHints::shown).toList());
     private int selected;
     private int left, top;
 

@@ -22,6 +22,7 @@ import net.vg.fishingfrenzy.Constants;
 import net.vg.fishingfrenzy.config.ModConfigs;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
+import net.vg.fishingfrenzy.item.fish.FishRules;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -144,17 +145,8 @@ public class ModEntitySpawns {
         if (ModConfigs.EASY_MODE) {
             return true;
         }
-        if (fishRegistry.getBiomes().isEmpty()) {
-            return true;
-        }
-        // Architectury gives ResourceLocation here; fish config stores ResourceKey<Biome>.
-        return context.getKey()
-                //? if >=26.1 {
-                .map(location -> fishRegistry.getBiomes().stream().anyMatch(biomeKey -> biomeKey.identifier().equals(location)))
-                //? } else {
-                /*.map(location -> fishRegistry.getBiomes().stream().anyMatch(biomeKey -> biomeKey.location().equals(location)))
-                *///? }
-                .orElse(true);
+        // The biome tag #fishingfrenzy:fish/<fish> says where it lives; data packs can change it.
+        return context.hasTag(FishRules.biomeTag(fishRegistry));
     }
 
     //? if >=26.1 {
@@ -171,7 +163,8 @@ public class ModEntitySpawns {
     //? } else {
     /*public static String getSpawnRuleFailure(EntityType<? extends Entity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, FishRegistry fishRegistry) {
     *///? }
-        if (!ModConfigs.fishEnabled(fishRegistry.getFishName())) {
+        FishRules rules = FishRules.of(fishRegistry, level.getLevel());
+        if (!rules.active(fishRegistry)) {
             return "disabled";
         }
         if (fishRegistry.isLavaFish()) {
@@ -184,6 +177,9 @@ public class ModEntitySpawns {
             if (countConnectedBlocks(level, pos, FluidTags.LAVA) < MINIMUM_CONNECTED_WATER_BLOCKS) {
                 return "connected_lava";
             }
+            if (!level.getBiome(pos).is(FishRules.biomeTag(fishRegistry))) {
+                return "biome";
+            }
             // Lava seas are huge; keep lava fish to a few per area so the Nether isn't swarming with them.
             int nearby = level.getEntitiesOfClass(net.vg.fishingfrenzy.entity.mob.CustomBreedableSchoolingFishEntity.class,
                     net.minecraft.world.phys.AABB.ofSize(net.minecraft.world.phys.Vec3.atCenterOf(pos), 64, 64, 64),
@@ -195,7 +191,7 @@ public class ModEntitySpawns {
         }
         // Cave fish (height range below sea level) skip the vanilla surface band check,
         // which only allows the 13 blocks under sea level.
-        boolean caveFish = !fishRegistry.getYRange().matches(level.getSeaLevel());
+        boolean caveFish = rules.caveOnly(level.getSeaLevel());
         if (caveFish) {
             if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos.below()).is(FluidTags.WATER)) {
                 return "cave_water";
@@ -209,32 +205,10 @@ public class ModEntitySpawns {
         if (ModConfigs.EASY_MODE) {
             return null;
         }
-        if (!fishRegistry.getYRange().matches(pos.getY())) {
-            return "height";
+        if (!level.getBiome(pos).is(FishRules.biomeTag(fishRegistry))) {
+            return "biome";
         }
-        //? if >=26.1 {
-        long timeOfDay = level.getLevel().getOverworldClockTime();
-        //? } else {
-        /*long timeOfDay = level.getLevel().getDayTime();
-        *///? }
-        if (!isWithinTimeRange(timeOfDay, fishRegistry.getMinTime(), fishRegistry.getMaxTime())) {
-            return "time";
-        }
-        if (fishRegistry.isWeatherDependent()) {
-            boolean isRaining = level.getLevel().isRaining();
-            boolean isThundering = level.getLevel().isThundering();
-
-            if (fishRegistry.isRaining() && !isRaining) {
-                return "rain";
-            }
-            if (fishRegistry.isThundering() && !isThundering) {
-                return "thunder";
-            }
-            if (!fishRegistry.isRaining() && !fishRegistry.isThundering() && (isRaining || isThundering)) {
-                return "clear_weather";
-            }
-        }
-        return null;
+        return rules.failure(level.getLevel(), pos.getY());
     }
 
     public static boolean hasMinimumConnectedWater(ServerLevelAccessor level, BlockPos origin) {
@@ -268,14 +242,5 @@ public class ModEntitySpawns {
             }
         }
         return visited.size();
-    }
-
-    private static boolean isWithinTimeRange(long currentTime, int minTime, int maxTime) {
-        currentTime = Math.floorMod(currentTime, 24000);
-        if (minTime <= maxTime) {
-            return currentTime >= minTime && currentTime <= maxTime;
-        } else {
-            return currentTime >= minTime || currentTime <= maxTime;
-        }
     }
 }

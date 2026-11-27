@@ -2,11 +2,14 @@ package net.vg.fishingfrenzy.journal;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
+import net.vg.fishingfrenzy.item.fish.FishRules;
 
 /** The "where and when" text for a fish, shared by the Fish Journal and recipe viewers. */
 public final class FishHints {
@@ -19,7 +22,8 @@ public final class FishHints {
     /** Where and when a fish bites, as shown in the Fish Journal and in JEI. */
     public static List<Component> lines(FishRegistry entry) {
         List<Component> out = new ArrayList<>();
-        List<ResourceKey<Biome>> biomes = entry.getBiomes();
+        FishRules rules = rules(entry);
+        List<ResourceKey<Biome>> biomes = biomes(entry);
         if (biomes.isEmpty()) {
             out.add(hint("anywhere"));
         } else {
@@ -38,7 +42,7 @@ public final class FishHints {
             }
             out.add(biomes.size() > names.size() ? hint("biomes_more", list, biomes.size() - names.size()) : hint("biomes", list));
         }
-        int min = entry.getMinTime(), max = entry.getMaxTime();
+        int min = rules.minTime, max = rules.maxTime;
         if (!(min <= 0 && max >= 24000)) {
             if (min > max) out.add(hint("dawn"));
             else if (max <= 12500) out.add(hint("day"));
@@ -46,16 +50,55 @@ public final class FishHints {
             else if (min >= 12000) out.add(hint("night"));
             else if (min >= 11000) out.add(hint("dusk_night"));
         }
-        if (entry.isWeatherDependent()) {
-            out.add(hint(entry.isThundering() ? "thunder" : entry.isRaining() ? "rain" : "clear"));
+        if (rules.weather != FishRules.Weather.ANY) {
+            out.add(hint(rules.weather == FishRules.Weather.THUNDER ? "thunder" : rules.weather == FishRules.Weather.RAIN ? "rain" : "clear"));
         }
-        if (!entry.getYRange().matches(63)) {
-            out.add(hint(entry.getYRange().matches(-50) && !entry.getYRange().matches(0) ? "deep" : "caves"));
+        if (!rules.heightMatches(63)) {
+            out.add(hint(rules.heightMatches(-50) && !rules.heightMatches(0) ? "deep" : "caves"));
         }
         String extra = "journal.fishingfrenzy.hint.extra." + entry.getFishName();
         if (Language.getInstance().has(extra)) {
             out.add(Component.translatable(extra));
         }
         return out;
+    }
+
+    /**
+     * The JEI/EMI/REI info text for one fish: rarity, then the where-and-when lines. Kept here,
+     * not in a viewer's plugin class, so each viewer works without the others installed.
+     */
+    public static List<Component> viewerInfo(FishRegistry fish) {
+        List<Component> out = new ArrayList<>();
+        int quality = Math.max(0, Math.min(3, fish.getQuality()));
+        out.add(Component.translatable("journal.fishingfrenzy.rarity." + quality).withStyle(net.minecraft.ChatFormatting.BOLD));
+        out.add(Component.translatable("journal.fishingfrenzy.where").withStyle(net.minecraft.ChatFormatting.DARK_RED));
+        for (Component line : lines(fish)) {
+            out.add(Component.literal("- ").append(line));
+        }
+        return out;
+    }
+
+    /** Shown in the journal and recipe viewers: not switched off in the settings or by a data pack. */
+    public static boolean shown(FishRegistry entry) {
+        return rules(entry).active(entry);
+    }
+
+    /** In single player the world's data pack rules; on a server the built-in ones. */
+    private static FishRules rules(FishRegistry entry) {
+        return FishRules.of(entry, net.minecraft.client.Minecraft.getInstance().getSingleplayerServer());
+    }
+
+    /** The biomes in the fish's biome tag as the server sent it, else the built-in list. */
+    private static List<ResourceKey<Biome>> biomes(FishRegistry entry) {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level != null) {
+            var tag = level.registryAccess().lookupOrThrow(Registries.BIOME).get(FishRules.biomeTag(entry));
+            if (tag.isPresent()) {
+                List<ResourceKey<Biome>> keys = new ArrayList<>();
+                for (Holder<Biome> holder : tag.get()) holder.unwrapKey().ifPresent(keys::add);
+                if (!keys.isEmpty()) return keys;
+            }
+        }
+        return entry.getBiomes();
     }
 }
