@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "time": {
+    "min": 12000,
+    "max": 24000
+  },
+  "weather": "thunder",
+  "height": {
+    "max": -40
+  },
+  "catch_weight": 1,
+  "catch_quality": 3
+}

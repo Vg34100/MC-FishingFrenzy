@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "time": {
+    "min": 0,
+    "max": 12000
+  },
+  "weather": "clear",
+  "height": {
+    "min": 0,
+    "max": 70
+  },
+  "catch_weight": 15,
+  "catch_quality": 1
+}

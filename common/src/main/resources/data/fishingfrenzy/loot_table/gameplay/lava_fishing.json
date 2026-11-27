@@ -57,19 +57,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "fishingfrenzy:lava_eel",
-          "weight": 14
-        },
-        {
-          "type": "minecraft:item",
-          "name": "fishingfrenzy:magma_slimejack",
-          "weight": 12,
-          "conditions": [
+          "name": "minecraft:magma_cream",
+          "weight": 500,
+          "functions": [
             {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "minecraft:basalt_deltas"
-              }
+              "function": "minecraft:set_custom_data",
+              "tag": "{fishingfrenzy_slot:1b}"
             }
           ]
         }

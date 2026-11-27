@@ -1,0 +1,32 @@
+# Data-driven fish rules: a world data pack changes who bites where and when, live on /reload.
+world flat
+wait 40
+run effect give @s fire_resistance infinite 0 true
+run fill -9 56 -9 9 62 9 minecraft:stone
+run fill -8 57 -8 8 62 8 minecraft:water
+run fillbiome -16 50 -16 16 70 16 minecraft:river
+run fill -10 -62 -2 -6 -61 2 minecraft:lava
+run time set noon
+run weather clear
+run tp @s 0 64 14
+wait 10
+server net.vg.fishingfrenzy.playtest.DataHooks#rules bullhead sturgeon walleye blue_discus
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel builtin deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect builtin 0 60 0 20
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#gate builtin-gate -8 57 -8 8 62 8
+server net.vg.fishingfrenzy.playtest.DataHooks#pack
+run reload
+wait 60
+server net.vg.fishingfrenzy.playtest.DataHooks#rules bullhead sturgeon walleye blue_discus
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel pack deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect pack 0 60 0 20
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#gate pack-gate -8 57 -8 8 62 8
+server net.vg.fishingfrenzy.playtest.DataHooks#unpack
+run reload
+wait 60
+server net.vg.fishingfrenzy.playtest.DataHooks#rules bullhead sturgeon walleye blue_discus
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel restored deluxe 0 60 0 300
+wait 6
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#collect restored 0 60 0 20

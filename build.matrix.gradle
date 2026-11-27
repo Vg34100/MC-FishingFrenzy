@@ -276,7 +276,8 @@ if (usesLegacyLoom) {
                     // dropped every biome check). 1.20.1.gradle expands the tags.
                     if (is120) {
                         fileTree(resourceRoot).matching { include 'data/**/loot_table/**/*.json' }.files.each { lootFile ->
-                            lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"'), 'UTF-8')
+                            // set_custom_data was set_nbt before item components.
+                            lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"').replace('"minecraft:set_custom_data"', '"minecraft:set_nbt"'), 'UTF-8')
                         }
                     }
 
