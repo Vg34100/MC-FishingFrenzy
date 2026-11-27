@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fishingfrenzy:item/anchovy"
+    "layer0": "fishingfrenzy:item/anchovy_spawn_egg"
   }
 }

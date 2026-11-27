@@ -1,65 +1,111 @@
 package net.vg.fishingfrenzy.entity.client;
 
 import net.minecraft.client.model.EntityModel;
+//? if >=26.1 {
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+//? } else {
+/*import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.vg.fishingfrenzy.entity.mob.CustomBreedableSchoolingFishEntity;
+*///? }
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+//? if >=26.1 {
+import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.util.Mth;
 
-// Made with Blockbench 5.1.3
-// Exported for Minecraft version 1.17 or later with Mojang mappings
-// Paste this class into your mod and generate all required imports
-
-
+/** Generated from tuna.bbmodel by fishgen.py; edit the Blockbench model and regenerate. */
+//? if >=26.1 {
 public class TunaModel extends EntityModel<LivingEntityRenderState> {
-	private final ModelPart tuna;
-	private final ModelPart main;
-	private final ModelPart head;
-	private final ModelPart torso;
-	private final ModelPart tail;
+//? } else {
+/*public class TunaModel extends EntityModel<CustomBreedableSchoolingFishEntity> {
+*///? }
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
+            //? if >=26.1 {
+            Identifier.fromNamespaceAndPath("fishingfrenzy", "tuna"), "main");
+            //? } else if >=1.21 {
+            /*ResourceLocation.fromNamespaceAndPath("fishingfrenzy", "tuna"), "main");
+            *///? } else {
+            /*new ResourceLocation("fishingfrenzy", "tuna"), "main");
+            *///? }
 
-	public TunaModel(ModelPart root) {
-        super(root.getChild("tuna"));
-		this.tuna = root.getChild("tuna");
-		this.main = this.tuna.getChild("main");
-		this.head = this.main.getChild("head");
-		this.torso = this.main.getChild("torso");
-		this.tail = this.main.getChild("tail");
-	}
+    private final ModelPart fish;
+    private final ModelPart tail;
 
-	public static LayerDefinition createBodyLayer() {
-		MeshDefinition meshdefinition = new MeshDefinition();
-		PartDefinition partdefinition = meshdefinition.getRoot();
+    public TunaModel(ModelPart root) {
+        //? if >=26.1 {
+        super(root.getChild("root"));
+        //? } else {
+        //? }
+        this.fish = root.getChild("root");
+        this.tail = this.fish.getChild("tail");
+    }
 
-		PartDefinition tuna = partdefinition.addOrReplaceChild("tuna", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition main = tuna.addOrReplaceChild("main", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, 0.0F));
+        PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create()
+                        .texOffs(36, 0).addBox(-1.5F, -2.0F, -8.0F, 3.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 0).addBox(-2.5F, -3.0F, -4.0F, 5.0F, 6.0F, 8.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 15).addBox(0.0F, -6.0F, -3.0F, 0.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+                        .texOffs(25, 15).addBox(0.0F, 3.0F, 1.0F, 0.0F, 1.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 18.0F, 0.0F));
+        root.addOrReplaceChild("left_pectoral", CubeListBuilder.create().texOffs(32, 15).addBox(0.0F, 0.0F, 0.0F, 2.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(2.5F, 0.5F, -3.0F, 0.0F, 0.0F, -0.4363F));
+        root.addOrReplaceChild("right_pectoral", CubeListBuilder.create().texOffs(43, 15).addBox(-2.0F, 0.0F, 0.0F, 2.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-2.5F, 0.5F, -3.0F, 0.0F, 0.0F, 0.4363F));
+        PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(51, 0).addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(27, 0).addBox(0.0F, -4.0F, 0.0F, 0.0F, 8.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(7, 15).addBox(0.0F, -2.0F, -4.0F, 0.0F, 1.0F, 4.0F, new CubeDeformation(0.0F))
+                        .texOffs(16, 15).addBox(0.0F, 1.0F, -4.0F, 0.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 8.0F));
 
-		PartDefinition head = main.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 11).addBox(-1.0F, -3.0F, -3.0F, 2.0F, 5.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(10, 16).addBox(-1.0F, 0.0F, -4.0F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(18, 11).addBox(-1.0F, -2.0F, -4.0F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -2.0F));
+        return LayerDefinition.create(meshdefinition, 64, 32);
+    }
 
-		PartDefinition torso = main.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -3.0F, -2.0F, 2.0F, 5.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(10, 11).addBox(-2.0F, -1.0F, -2.0F, 1.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 0).addBox(1.0F, -1.0F, -2.0F, 1.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 16).addBox(-0.5F, -2.5F, 4.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(18, 14).addBox(0.0F, -4.0F, -2.0F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 19).addBox(0.0F, -5.0F, -1.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(14, 19).addBox(0.0F, 2.0F, -2.0F, 0.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(4, 19).addBox(0.0F, 2.0F, 2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(20, 5).addBox(0.0F, 2.0F, -1.0F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+    //? if >=26.1 {
+    private void applySwimmingAnimation(LivingEntityRenderState state) {
+        float swimWave = Mth.sin(state.ageInTicks * 0.6F);
+        float swimScale = state.isInWater ? 1.0F : 1.4F;
+    //? } else {
+    /*private void applySwimmingAnimation(CustomBreedableSchoolingFishEntity entity, float ageInTicks) {
+        float swimWave = Mth.sin(ageInTicks * 0.6F);
+        float swimScale = entity.isInWater() ? 1.0F : 1.4F;
+    *///? }
+        this.fish.yRot += -0.05F * swimWave * swimScale;
+        this.tail.yRot += -0.30F * swimWave * swimScale;
+    }
 
-		PartDefinition tail = main.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(8, 19).addBox(0.0F, -1.0F, 0.0F, 0.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 5).addBox(0.0F, -2.0F, 1.0F, 0.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(10, 19).addBox(0.0F, -3.0F, 3.0F, 0.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(12, 19).addBox(0.0F, 1.0F, 3.0F, 0.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 5.0F));
+    @Override
+    //? if >=26.1 {
+    public void setupAnim(LivingEntityRenderState state) {
+        this.root().getAllParts().forEach(ModelPart::resetPose);
+        this.applySwimmingAnimation(state);
+    //? } else if >=1.21 {
+    /*public void setupAnim(CustomBreedableSchoolingFishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.fish.getAllParts().forEach(ModelPart::resetPose);
+        this.applySwimmingAnimation(entity, ageInTicks);
+    }
 
-		return LayerDefinition.create(meshdefinition, 32, 32);
-	}
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        this.fish.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    *///? } else {
+    /*public void setupAnim(CustomBreedableSchoolingFishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.fish.getAllParts().forEach(ModelPart::resetPose);
+        this.applySwimmingAnimation(entity, ageInTicks);
+    }
 
-	@Override
-	public void setupAnim(LivingEntityRenderState state) {
-		this.tail.yRot = Mth.sin(state.ageInTicks * (state.isInWater ? 0.75F : 1.4F)) * (state.isInWater ? 0.5F : 0.85F);
-	}
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+        this.fish.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    *///? }
+    }
 }

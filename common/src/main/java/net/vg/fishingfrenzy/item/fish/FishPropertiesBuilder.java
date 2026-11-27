@@ -1,7 +1,13 @@
 package net.vg.fishingfrenzy.item.fish;
 
 import com.mojang.datafixers.util.Pair;
+//? if >=26.2 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+*///? } else if >=26.1 {
 import net.minecraft.advancements.criterion.MinMaxBounds;
+//? } else {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+*///? }
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffect;
@@ -48,6 +54,7 @@ public class FishPropertiesBuilder implements FishProperties {
     private boolean snack = false;
     private boolean shouldCook = true;
     private boolean shouldBucket = true;
+    private boolean lavaFish = false;
 
     // Breeding Properties
     private Item breedingItem = Items.SEAGRASS;
@@ -91,6 +98,11 @@ public class FishPropertiesBuilder implements FishProperties {
 
     public FishPropertiesBuilder setShouldCook(boolean shouldCook) {
         this.shouldCook = shouldCook;
+        return this;
+    }
+
+    public FishPropertiesBuilder setLavaFish(boolean lavaFish) {
+        this.lavaFish = lavaFish;
         return this;
     }
 
@@ -162,12 +174,20 @@ public class FishPropertiesBuilder implements FishProperties {
         return this;
     }
 
+    //? if >=1.21 {
     public FishPropertiesBuilder addStatusEffect(Holder<MobEffect> effect, int duration, int amplifier, float chance) {
+    //? } else {
+    /*public FishPropertiesBuilder addStatusEffect(MobEffect effect, int duration, int amplifier, float chance) {
+    *///? }
         this.statusEffects.add(new StatusEffectEntry(effect, duration, amplifier, chance)); //* Add back the chance thing
         return this;
     }
 
+    //? if >=1.21 {
     public FishPropertiesBuilder addCookedStatusEffect(Holder<MobEffect> effect, int duration, int amplifier, float chance) {
+    //? } else {
+    /*public FishPropertiesBuilder addCookedStatusEffect(MobEffect effect, int duration, int amplifier, float chance) {
+    *///? }
         this.cookedStatusEffects.add(new StatusEffectEntry(effect, duration, amplifier, chance)); //* Add back the chance thing
         return this;
     }
@@ -321,6 +341,11 @@ public class FishPropertiesBuilder implements FishProperties {
     @Override
     public boolean shouldCook() {
         return shouldCook;
+    }
+
+    @Override
+    public boolean isLavaFish() {
+        return lavaFish;
     }
 
     @Override

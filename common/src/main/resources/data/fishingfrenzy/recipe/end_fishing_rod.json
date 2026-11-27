@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "r": "minecraft:end_rod",
+    "s": "minecraft:string"
+  },
+  "pattern": [
+    "  r",
+    " rs",
+    "r s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishingfrenzy:end_fishing_rod"
+  }
+}

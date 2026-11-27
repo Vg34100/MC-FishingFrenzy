@@ -1,7 +1,13 @@
 package net.vg.fishingfrenzy.item.fish;
 
 import com.mojang.datafixers.util.Pair;
+//? if >=26.2 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+*///? } else if >=26.1 {
 import net.minecraft.advancements.criterion.MinMaxBounds;
+//? } else {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -89,6 +95,11 @@ public interface FishProperties {
 
     default boolean shouldBucket() {
         return true;
+    }
+
+    /** Lives in lava instead of water: spawns in Nether lava, is fire-proof, and is bucketed with lava. */
+    default boolean isLavaFish() {
+        return false;
     }
 
     // Breeding Properties

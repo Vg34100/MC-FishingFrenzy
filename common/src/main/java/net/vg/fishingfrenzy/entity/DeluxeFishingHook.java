@@ -1,6 +1,10 @@
 package net.vg.fishingfrenzy.entity;
 
+//? if >=26.2 {
+/*import net.minecraft.advancements.triggers.CriteriaTriggers;
+*///? } else {
 import net.minecraft.advancements.CriteriaTriggers;
+//? }
 import net.minecraft.server.TickTask;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.vg.fishingfrenzy.Constants;
 import net.vg.fishingfrenzy.FishingFrenzy;
 import net.vg.fishingfrenzy.item.DeluxeFishingRodItem;
+import net.vg.fishingfrenzy.item.FishingMedium;
 import net.vg.fishingfrenzy.item.bait.BaitItem;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.mixin.FishingHookAccessor;
@@ -37,30 +42,63 @@ import java.util.Objects;
 public class DeluxeFishingHook extends FishingHook {
     private final ItemStack baitStack;
     private final int luckBonus;
+    //? if >=1.21 {
+    //? } else {
+    /*private final int fishingWaitReductionTicks;
+    *///? }
 
     public DeluxeFishingHook(EntityType<? extends FishingHook> type, Level level, int luckBonus, int waitTimeReductionTicks, ItemStack baitStack) {
         super(type, level);
         this.baitStack = baitStack.copyWithCount(1);
         this.luckBonus = luckBonus;
+        //? if >=1.21 {
+        //? } else {
+        /*this.fishingWaitReductionTicks = Math.max(0, waitTimeReductionTicks);
+        *///? }
     }
 
     public DeluxeFishingHook(Player player, Level level, int luckBonus, int waitTimeReductionTicks, ItemStack baitStack) {
+        //? if >=1.21 {
         super(player, level, luckBonus, waitTimeReductionTicks);
+        //? } else {
+        /*super(player, level, luckBonus, 0);
+        *///? }
         this.baitStack = baitStack.copyWithCount(1);
         this.luckBonus = luckBonus;
+    //? if >=1.21 {
+    //? } else {
+    /*    this.fishingWaitReductionTicks = Math.max(0, waitTimeReductionTicks);
+    }
+
+    @Override
+    public void tick() {
+        FishingHookAccessor timers = (FishingHookAccessor) this;
+        int previousWait = timers.fishingfrenzy$getTimeUntilLured();
+        super.tick();
+        int currentWait = timers.fishingfrenzy$getTimeUntilLured();
+        if (!this.level().isClientSide() && previousWait <= 0 && currentWait > 0) {
+            timers.fishingfrenzy$setTimeUntilLured(currentWait - this.fishingWaitReductionTicks);
+        }
+    *///? }
     }
 
     private boolean removeIfInvalid(Player player) {
         ItemStack itemStack = player.getMainHandItem();
         ItemStack itemStack2 = player.getOffhandItem();
-        boolean bl = itemStack.is(ModItems.DELUXE_FISHING_ROD.get());
-        boolean bl2 = itemStack2.is(ModItems.DELUXE_FISHING_ROD.get());
+        boolean bl = itemStack.getItem() instanceof DeluxeFishingRodItem;
+        boolean bl2 = itemStack2.getItem() instanceof DeluxeFishingRodItem;
         if (!player.isRemoved() && player.isAlive() && (bl || bl2) && !(this.distanceToSqr(player) > 1024.0)) {
             return false;
         } else {
             this.discard();
             return true;
         }
+    }
+
+    /** Nether rod hooks sit in lava. */
+    @Override
+    public boolean fireImmune() {
+        return true;
     }
 
     @Override
@@ -90,14 +128,33 @@ public class DeluxeFishingHook extends FishingHook {
                     .create(LootContextParamSets.FISHING);
 
 
+            //? if >=1.21 {
             LootTable lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
+            //? } else {
+            /*LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(BuiltInLootTables.FISHING);
+            *///? }
             if (!baitStack.isEmpty() && baitStack.getItem() instanceof BaitItem baitProperties) {
+                //? if >=1.21 {
                 lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(baitProperties.getLootTable());
+                //? } else {
+                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(baitProperties.getLootTable());
+                *///? }
                 Constants.LOGGER.info("{}  {}", baitProperties.getMultiCatchAmount(), baitProperties.getMultiCatchChance());
             }
 
 
-            List<ItemStack> list = lootTable.getRandomItems(lootParams);
+            FishingMedium medium = FishingMedium.of(usedItem);
+            if (medium != FishingMedium.WATER) {
+                //? if >=1.21 {
+                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable(this.level()));
+                //? } else {
+                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable(this.level()));
+                *///? }
+            }
+
+            final LootTable table = lootTable;
+            List<ItemStack> list = net.vg.fishingfrenzy.item.fish.FishCatchFilter.filter(
+                    table.getRandomItems(lootParams), () -> table.getRandomItems(lootParams), this.random);
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)player, usedItem, this, list);
 
 
@@ -131,9 +188,17 @@ public class DeluxeFishingHook extends FishingHook {
                         }
 
                         // Schedule the spawn with increasing delay
+                        //? if >=26.1 {
                         this.level().getServer().schedule(new TickTask(l * 5, () -> {
+                        //? } else {
+                        /*this.level().getServer().execute(() -> {
+                        *///? }
                             spawnCaughtItem(spawnStack, player, d, e, f, index);
+                        //? if >=26.1 {
                         }));
+                        //? } else {
+                        /*});
+                        *///? }
 
                     }
                 }
@@ -158,6 +223,16 @@ public class DeluxeFishingHook extends FishingHook {
         if (FishManager.FISH_REGISTRY_MAP.containsKey("cobblestone_fish")
                 && itemStack.is(FishManager.FISH_REGISTRY_MAP.get("cobblestone_fish").getFishRegistry().get())) {
             itemStack = new ItemStack(Items.COBBLESTONE);
+        }
+        if (FishingMedium.of(player) != FishingMedium.WATER) {
+            // A catch tossed out of lava would burn, and one tossed from the void falls back in:
+            // it lands at the angler's feet instead.
+            ItemEntity landed = new ItemEntity(this.level(), player.getX(), player.getY() + 0.5, player.getZ(), itemStack.copy());
+            landed.setDeltaMovement(0.0, 0.1, 0.0);
+            if (this.level() instanceof ServerLevel sl && sl.addFreshEntity(landed) && itemStack.is(ItemTags.FISHES)) {
+                player.awardStat(Stats.FISH_CAUGHT, itemStack.getCount());
+            }
+            return;
         }
         double v = Math.sqrt(Math.sqrt(d * d + e * e + f * f)) * 0.08;
 

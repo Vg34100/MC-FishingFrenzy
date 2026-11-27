@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fishingfrenzy:item/woodskip"
+    "layer0": "fishingfrenzy:item/woodskip_spawn_egg"
   }
 }

@@ -1,0 +1,17 @@
+# JEI information pages (run with JEI in --mods).
+world flat
+wait 60
+hud off
+client net.vg.fishingfrenzy.playtest.JeiHooks#show fishingfrenzy:lava_eel
+wait 30
+screenshot jei_lava_eel
+screen close
+client net.vg.fishingfrenzy.playtest.JeiHooks#show fishingfrenzy:sturgeon
+wait 30
+screenshot jei_sturgeon
+screen close
+client net.vg.fishingfrenzy.playtest.JeiHooks#show fishingfrenzy:raw_fish_fillet
+wait 30
+screenshot jei_fillet
+screen close
+quit

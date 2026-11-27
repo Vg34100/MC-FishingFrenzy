@@ -29,7 +29,7 @@ Legend:
 | herring | Art Ready | cold ocean schools / any / sea-level / any | Yes | Missing | Yes | Missing | Large schools |
 | ice_pip | Art Ready | frozen waters / any / sea-level / snow/rain | Yes | Missing | Yes | Missing | Cold-exclusive |
 | largemouth_bass | Art Ready | lakes+rivers / day / sea-level / any | Yes | Missing | Yes | Missing | Strong bite weight |
-| lava_eel | Art Ready | lava pools / any / below sea-level / any | No | N/A | Yes | Missing | Fire-themed catch |
+| lava_eel | Implemented | Nether lava (all Nether biomes) / any / any / any; Nether rod | Yes (lava) | Done | Yes | Done | Fire resistance; fins show at the lava surface |
 | lingcod | Art Ready | cold ocean+kelp / any / sea-level / any | Yes | Missing | Yes | Missing | Predator profile |
 | lionfish | Art Ready | warm reef / any / sea-level / any | Yes | Missing | No | N/A | Poison trait |
 | midnight_carp | Art Ready | lakes+rivers / night / sea-level / any | Yes | Missing | Yes | Missing | Strict night gate |
@@ -42,6 +42,7 @@ Legend:
 | sardine | Art Ready | warm ocean schools / any / sea-level / any | Yes | Missing | Yes | Missing | Big schools |
 | scorpion_carp | Art Ready | swamp+arid rivers / dusk+night / sea-level / any | Yes | Missing | No | N/A | Debuff fish |
 | shad | Art Ready | rivers / dawn+dusk / sea-level / any | Yes | Missing | Yes | Missing | Time-window fish |
+| magma_slimejack | Implemented | Basalt Deltas lava / any / any / any; Nether rod | Yes (lava) | Done | Yes | Done | Fire resistance + jump boost |
 | slimejack | Art Ready | swamp / night / sea-level / rain bias | Yes | Missing | No | N/A | Slime bonus effect |
 | smallmouth_bass | Art Ready | rocky rivers+lakes / day / sea-level / any | Yes | Done | Yes | Missing | Bass variant |
 | spook_fish | Art Ready | deep water+caves / night / below sea-level / thunder bias | Yes | Done | No | N/A | Fear/darkness fish |

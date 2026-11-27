@@ -1,0 +1,33 @@
+# Roll the fishing table in each biome/time/weather and log what comes out.
+world flat
+wait 40
+run fillbiome -24 48 -24 -9 79 -9 minecraft:river
+run fillbiome 8 48 -24 23 79 -9 minecraft:swamp
+run fillbiome -24 48 8 -9 79 23 minecraft:warm_ocean
+run fillbiome 8 48 8 23 79 23 minecraft:jungle
+run fillbiome -24 -63 -24 -9 -33 -9 minecraft:deep_dark
+run fillbiome 8 -16 8 23 15 23 minecraft:lush_caves
+wait 20
+run time set noon
+run weather clear
+wait 5
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#state -16 60 -16
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll river-day-clear minecraft:gameplay/fishing/fish -16 60 -16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll ocean-day-clear minecraft:gameplay/fishing/fish -16 60 16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll jungle-day-clear minecraft:gameplay/fishing/fish 16 60 16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll cave-day-clear minecraft:gameplay/fishing/fish 16 0 16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll vanilla-table-river-day minecraft:gameplay/fishing -16 60 -16 3000
+run time set 12500
+wait 5
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll river-dusk-clear minecraft:gameplay/fishing/fish -16 60 -16 3000
+run time set midnight
+run weather rain
+wait 120
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll river-night-rain minecraft:gameplay/fishing/fish -16 60 -16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#state -16 60 -16
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll ocean-night-rain minecraft:gameplay/fishing/fish -16 60 16 3000
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll swamp-night-rain minecraft:gameplay/fishing/fish 16 60 -16 3000
+run weather thunder
+wait 120
+server net.vg.fishingfrenzy.playtest.FishingFrenzyHooks#roll deepdark-thunder minecraft:gameplay/fishing/fish -16 -50 -16 3000
+quit

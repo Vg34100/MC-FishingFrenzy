@@ -3,11 +3,14 @@
   "package": "net.vg.fishingfrenzy.mixin",
   "compatibilityLevel": "JAVA_${java_version}",
   "minVersion": "0.8",
-  "client": [
-  ],
+  "client": [],
   "mixins": [
     "FishingHookAccessor",
-    "FishingHookValidityMixin"
+    "FishingRodHookedTriggerMixin",
+    "FishingHookMediumMixin",
+    "FishingHookValidityMixin",
+    "RiverSpawnMixin",
+    "FishingHookCatchMixin"
   ],
   "injectors": {
     "defaultRequire": 1

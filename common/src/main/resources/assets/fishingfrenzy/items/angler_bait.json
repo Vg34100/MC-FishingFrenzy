@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fishingfrenzy:item/angler_bait",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -12964036
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1518998
+      }
+    ]
+  }
+}

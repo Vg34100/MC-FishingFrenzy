@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "group": "largemouth_bass",
+  "ingredient": "fishingfrenzy:largemouth_bass",
+  "result": {
+    "id": "fishingfrenzy:cooked_largemouth_bass"
+  }
+}

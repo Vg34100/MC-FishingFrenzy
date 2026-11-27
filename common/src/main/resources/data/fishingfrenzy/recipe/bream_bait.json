@@ -3,7 +3,8 @@
   "category": "misc",
   "group": "fishingfrenzy:targeted_bait",
   "ingredients": [
-    "fishingfrenzy:bream"
+    "fishingfrenzy:bream",
+    "minecraft:bone_meal"
   ],
   "result": {
     "count": 2,

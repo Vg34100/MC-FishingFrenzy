@@ -3,6 +3,7 @@ package net.vg.fishingfrenzy.item.fish;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biomes;
 import net.vg.fishingfrenzy.util.BiomeCategories;
 import net.vg.fishingfrenzy.util.HeightRanges;
 
@@ -281,10 +282,151 @@ public class FishManager {
                         .setPrimaryColor(0x322c1c)
                         .setSecondaryColor(0x8a6f30)
                         .setEntitySize(0.58f, 0.34f)
+                        .setMinTime(11500)
+                        .setMaxTime(23000)
                         .setShadowRadius(0.23f)
                         .setYRange(HeightRanges.SEA_LEVEL.getRange())
         );
         WALLEYE.postInit();
+
+        FishRegistry STURGEON = new FishRegistry(
+                "sturgeon",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_RARE,
+                        FishPreset.FOOD_HEARTY
+                )
+                        .setPrimaryColor(0x5b5a4a)
+                        .setSecondaryColor(0xc9a86a)
+                        .setEntitySize(0.85f, 0.32f)
+                        .setShadowRadius(0.3f)
+                        .setBiomes(BiomeCategories.RIVERS.getBiomes())
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        STURGEON.postInit();
+
+        FishRegistry RAINBOW_TROUT = new FishRegistry(
+                "rainbow_trout",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_RARE,
+                        FishPreset.TIME_DAY,
+                        FishPreset.FOOD_BALANCED
+                )
+                        .setPrimaryColor(0x6f8a5a)
+                        .setSecondaryColor(0xd9768a)
+                        .setEntitySize(0.6f, 0.32f)
+                        .setShadowRadius(0.24f)
+                        .setBiomes(BiomeCategories.combine(BiomeCategories.RIVERS, BiomeCategories.MOUNTAINS, BiomeCategories.FORESTS))
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        RAINBOW_TROUT.postInit();
+
+        FishRegistry ICE_PIP = new FishRegistry(
+                "ice_pip",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_COMMON_SMALL,
+                        FishPreset.FOOD_LIGHT
+                )
+                        .setPrimaryColor(0xa9d8ee)
+                        .setSecondaryColor(0xeaf6fb)
+                        .setEntitySize(0.3f, 0.2f)
+                        .setShadowRadius(0.12f)
+                        .setBiomes(BiomeCategories.combine(BiomeCategories.COLD_WATERS, BiomeCategories.ICY_BIOMES, BiomeCategories.SNOWY_BIOMES))
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        ICE_PIP.postInit();
+
+        FishRegistry ANGLER = new FishRegistry(
+                "angler",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_LEGENDARY,
+                        FishPreset.TIME_NIGHT,
+                        FishPreset.FOOD_NUTRITIOUS,
+                        FishPreset.EFFECT_NIGHT_VISION
+                )
+                        .setPrimaryColor(0x3a2f3c)
+                        .setSecondaryColor(0xe8d26a)
+                        .setEntitySize(0.55f, 0.4f)
+                        .setShadowRadius(0.24f)
+                        .setBiomes(BiomeCategories.combine(BiomeCategories.WARM_WATERS, BiomeCategories.COLD_WATERS))
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        ANGLER.postInit();
+
+        FishRegistry LARGEMOUTH_BASS = new FishRegistry(
+                "largemouth_bass",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_COMMON,
+                        FishPreset.TIME_DAY,
+                        FishPreset.BIOME_FRESHWATER_FISH,
+                        FishPreset.FOOD_BALANCED
+                )
+                        .setPrimaryColor(0x5d7f3a)
+                        .setSecondaryColor(0xd9d6a0)
+                        .setEntitySize(0.6f, 0.36f)
+                        .setShadowRadius(0.24f)
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        LARGEMOUTH_BASS.postInit();
+
+        FishRegistry SLIMEJACK = new FishRegistry(
+                "slimejack",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_RARE,
+                        FishPreset.TIME_NIGHT,
+                        FishPreset.WEATHER_RAIN,
+                        FishPreset.FOOD_BALANCED,
+                        FishPreset.EFFECT_JUMP_BOOST
+                )
+                        .setPrimaryColor(0x5fae4a)
+                        .setSecondaryColor(0xa6e08a)
+                        .setEntitySize(0.5f, 0.32f)
+                        .setShadowRadius(0.2f)
+                        .setBiomes(BiomeCategories.SWAMPS.getBiomes())
+                        .setYRange(HeightRanges.SEA_LEVEL.getRange())
+        );
+        SLIMEJACK.postInit();
+        FishRegistry LAVA_EEL = new FishRegistry(
+                "lava_eel",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_RARE,
+                        FishPreset.FOOD_BALANCED,
+                        FishPreset.EFFECT_FIRE_RESISTANCE
+                )
+                        .setPrimaryColor(0xac3232)
+                        .setSecondaryColor(0xbe7324)
+                        .setEntitySize(0.7f, 0.25f)
+                        .setShadowRadius(0.24f)
+                        .setLavaFish(true)
+                        .setBiomes(BiomeCategories.NETHER.getBiomes())
+                        .setBreedingItem(Items.CRIMSON_FUNGUS)
+        );
+        LAVA_EEL.postInit();
+
+        FishRegistry MAGMA_SLIMEJACK = new FishRegistry(
+                "magma_slimejack",
+                FishPreset.applyPresets(
+                        new FishPropertiesBuilder(),
+                        FishPreset.RARITY_LEGENDARY,
+                        FishPreset.FOOD_BALANCED,
+                        FishPreset.EFFECT_JUMP_BOOST,
+                        FishPreset.EFFECT_FIRE_RESISTANCE
+                )
+                        .setPrimaryColor(0x4a0f04)
+                        .setSecondaryColor(0xff9a20)
+                        .setEntitySize(0.5f, 0.32f)
+                        .setShadowRadius(0.2f)
+                        .setLavaFish(true)
+                        .setBiomes(List.of(Biomes.BASALT_DELTAS))
+                        .setBreedingItem(Items.MAGMA_CREAM)
+        );
+        MAGMA_SLIMEJACK.postInit();
 
     }
 

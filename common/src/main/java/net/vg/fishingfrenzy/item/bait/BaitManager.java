@@ -3,15 +3,26 @@ package net.vg.fishingfrenzy.item.bait;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.vg.fishingfrenzy.registry.ModItems;
 
 public class BaitManager {
+    //? if >=26.1 {
     private static final ResourceKey<LootTable> MAGNET_FISHING_LOOT = ResourceKey.create(
             Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("fishingfrenzy", "gameplay/magnet_fishing"));
+    //? } else if >=1.21 {
+    /*private static final ResourceKey<LootTable> MAGNET_FISHING_LOOT = ResourceKey.create(
+            Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("fishingfrenzy", "gameplay/magnet_fishing"));
+    *///? } else {
+    /*private static final net.minecraft.resources.ResourceLocation MAGNET_FISHING_LOOT = new ResourceLocation("fishingfrenzy", "gameplay/magnet_fishing");
+    *///? }
     public static void registerBait() {
         RegistrySupplier<Item> WORM_BAIT = ModItems.registerItem("worm_bait",
                 () -> new BaitItem(ModItems.itemProperties("worm_bait"), new BaitPropertiesBuilder()

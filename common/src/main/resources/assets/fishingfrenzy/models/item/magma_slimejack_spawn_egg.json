@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fishingfrenzy:item/magma_slimejack_spawn_egg"
+  }
+}

@@ -21,7 +21,11 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
@@ -69,15 +73,32 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
         @Override
         protected void addTags(HolderLookup.Provider wrapperLookup) {
             ensureFishDataInitialized();
+            //? if >=26.2 {
+            /*builder(ItemTags.FISHING_ENCHANTABLE)
+                    .add(BuiltInRegistries.ITEM.getResourceKey(ModItems.DELUXE_FISHING_ROD.get()).orElseThrow());
+            *///? } else {
             valueLookupBuilder(ItemTags.FISHING_ENCHANTABLE)
                     .add(ModItems.DELUXE_FISHING_ROD.get());
+            //? }
             ModItems.BAIT_ITEMS.forEach(bait ->
+                    //? if >=26.2 {
+                    /*builder(ModTags.Items.BAIT).add(BuiltInRegistries.ITEM.getResourceKey(bait.get()).orElseThrow()));
+                    *///? } else {
                     valueLookupBuilder(ModTags.Items.BAIT).add(bait.get()));
+                    //? }
 
             FishManager.getItemsByType(FishManager.ItemType.FISH).forEach(fish ->
+                    //? if >=26.2 {
+                    /*builder(ItemTags.FISHES).add(BuiltInRegistries.ITEM.getResourceKey(fish.get()).orElseThrow()));
+                    *///? } else {
                     valueLookupBuilder(ItemTags.FISHES).add(fish.get()));
+                    //? }
             FishManager.getItemsByType(FishManager.ItemType.COOKED_FISH).forEach(cookedfish ->
+                    //? if >=26.2 {
+                    /*builder(ItemTags.FISHES).add(BuiltInRegistries.ITEM.getResourceKey(cookedfish.get()).orElseThrow()));
+                    *///? } else {
                     valueLookupBuilder(ItemTags.FISHES).add(cookedfish.get()));
+                    //? }
         }
     }
 
@@ -159,7 +180,13 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
             FishManager.getItemsByType(FishManager.ItemType.SPAWN_EGG).forEach(spawnEgg -> itemModelGenerator.generateFlatItem(spawnEgg.get(), ModelTemplates.FLAT_ITEM));
             FishManager.getItemsByType(FishManager.ItemType.BUCKET).forEach(bucket -> itemModelGenerator.generateFlatItem(bucket.get(), ModelTemplates.FLAT_ITEM));
 
+            //? if >=26.1 {
             ModelTemplate baitModel = new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/template_target_bait")), Optional.empty());
+            //? } else if >=1.21 {
+            /*ModelTemplate baitModel = new ModelTemplate(Optional.of(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "item/template_target_bait")), Optional.empty());
+            *///? } else {
+            /*ModelTemplate baitModel = new ModelTemplate(Optional.of(new ResourceLocation(Constants.MOD_ID, "item/template_target_bait")), Optional.empty());
+            *///? }
             FishManager.getItemsByType(FishManager.ItemType.BAIT).forEach(bait -> itemModelGenerator.generateFlatItem(bait.get(), baitModel));
         }
     }
@@ -171,8 +198,13 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
         }
 
         @Override
+        //? if >=26.3 {
+        /*protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.crafting.Recipe<?>> recipes, net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> advancements) {
+            return new RecipeProvider(recipes, advancements) {
+        *///? } else {
         protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
             return new RecipeProvider(registries, output) {
+        //? }
                 @Override
                 public void buildRecipes() {
                     ensureFishDataInitialized();
@@ -194,18 +226,34 @@ public class ModDataGenerator implements DataGeneratorEntrypoint {
                             .unlockedBy("has_dirt", this.has(Items.DIRT))
                             .save(this.output, ResourceKey.create(
                                     Registries.RECIPE,
+                                    //? if >=26.1 {
                                     Identifier.fromNamespaceAndPath(Constants.MOD_ID, "worm_bait")
+                                    //? } else if >=1.21 {
+                                    /*ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "worm_bait")
+                                    *///? } else {
+                                    /*new ResourceLocation(Constants.MOD_ID, "worm_bait")
+                                    *///? }
                             ));
 
                     this.shapeless(RecipeCategory.MISC, ModItems.BAIT_ITEMS.get(1).get(), 2)
                             .requires(ModItems.BAIT_ITEMS.get(0).get())
                             .requires(Items.GOLD_NUGGET)
                             .requires(Items.GOLD_NUGGET)
+                            //? if >=26.2 {
+                            /*.requires(net.minecraft.tags.BlockItemTags.FLOWERS.item())
+                            *///? } else {
                             .requires(ItemTags.FLOWERS)
+                            //? }
                             .unlockedBy("has_worm_bait", this.has(ModItems.BAIT_ITEMS.get(0).get()))
                             .save(this.output, ResourceKey.create(
                                     Registries.RECIPE,
+                                    //? if >=26.1 {
                                     Identifier.fromNamespaceAndPath(Constants.MOD_ID, "deluxe_bait")
+                                    //? } else if >=1.21 {
+                                    /*ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "deluxe_bait")
+                                    *///? } else {
+                                    /*new ResourceLocation(Constants.MOD_ID, "deluxe_bait")
+                                    *///? }
                             ));
 
                     FishManager.FISH_REGISTRIES.forEach(fishRegistry -> {

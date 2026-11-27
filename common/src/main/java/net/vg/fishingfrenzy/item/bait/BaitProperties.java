@@ -28,7 +28,11 @@ public interface BaitProperties {
         return 0.0f;
     }
 
+    //? if >=1.21 {
     default ResourceKey<LootTable> getLootTable() {
+    //? } else {
+    /*default net.minecraft.resources.ResourceLocation getLootTable() {
+    *///? }
         return BuiltInLootTables.FISHING;
     }
 

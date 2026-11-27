@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fishingfrenzy:item/lava_eel_bait",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5492174
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -4295900
+      }
+    ]
+  }
+}

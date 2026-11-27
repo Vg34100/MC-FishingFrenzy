@@ -49,6 +49,8 @@ base {
 repositories {
     maven { url 'https://maven.terraformersmc.com/' }
     maven { url 'https://maven.neoforged.net/releases/' }
+    maven { url 'https://maven.blamejared.com/' }
+    maven { url 'https://maven.shedaniel.me/' }
 }
 
 if (!usesLegacyLoom) {
@@ -57,12 +59,10 @@ if (!usesLegacyLoom) {
         // root Architectury configuration.  This must be set before selecting a
         // loader so Loom constructs the matching game/provider pipeline.
         minecraft = matrixValue('minecraft_version')
-        if (matrixValue('minecraft_version') == '26.3') {
-            // Standalone nodes contain native loader code and no @ExpectPlatform
-            // stubs. Avoid the unnecessary runtime transformer and its lingering
-            // non-daemon workers after a dedicated server has stopped.
-            compileOnly()
-        }
+        // Standalone nodes contain native loader code and no @ExpectPlatform
+        // stubs. Skip the runtime transformer: its non-daemon worker pools keep
+        // a dev server's JVM alive after /stop.
+        compileOnly()
         platformSetupLoomIde()
         if (isFabric) {
             fabric()
@@ -136,16 +136,16 @@ if (isNeoForge) {
 sourceSets {
     main {
         java {
-            if (matrixValue('minecraft_version') in ['26.2', '26.3'] || usesLegacyLoom) {
-                setSrcDirs([
-                        layout.buildDirectory.dir('matrix-sources/common').get().asFile,
-                        layout.buildDirectory.dir("matrix-sources/${loader}").get().asFile
-                ])
-            } else {
+            // Edit common/ and <loader>/ (Stonecutter comments); build/stonecutter is generated.
+            if (stonecutter.current.active) {
                 setSrcDirs([
                         rootProject.file('common/src/main/java'),
                         rootProject.file("${loader}/src/main/java")
                 ])
+            } else {
+                setSrcDirs(['common', loader].collect { tree ->
+                    layout.buildDirectory.dir("stonecutter/sources/${tree}/src/main/java").get().asFile
+                })
             }
             if (usesLegacyLoom) {
                 exclude 'net/vg/fishingfrenzy/fabric/data/**'
@@ -171,6 +171,57 @@ sourceSets {
         }
     }
 }
+
+// Version differences in Java are Stonecutter `//? if` comments in the canonical
+// trees. 1.20.1 still swaps a few whole files from gradle/compat/1.20.1/java.
+stonecutter.constants.match(loader, 'fabric', 'neoforge', 'forge')
+def processedJava = layout.buildDirectory.dir('stonecutter/changes')
+def compat120 = rootProject.file('gradle/compat/1.20.1/java')
+def overridden = [] as Set
+if (is120) {
+    fileTree(compat120).visit { if (!it.directory && it.path.endsWith('.java')) overridden.add(it.path) }
+}
+def prepareJava = stonecutter.tasks.prepare.get('main')
+prepareJava.configure {
+    root.set(rootProject.projectDir)
+    source.setFrom(['common', loader].collect { tree ->
+        rootProject.fileTree("${tree}/src/main/java") {
+            include '**/*.java'
+            if (tree == 'common') exclude overridden
+        }
+    })
+    destination.set(processedJava)
+}
+stonecutter.tasks.merge.get('main').configure {
+    into rootProject.projectDir
+}
+def generateJava = tasks.register('prepareTargetSources', Sync) {
+    dependsOn prepareJava
+    into layout.buildDirectory.dir('stonecutter/sources')
+    from(processedJava)
+    ['common', loader].each { tree ->
+        from(rootProject.file("${tree}/src/main/java")) {
+            into "${tree}/src/main/java"
+            if (tree == 'common') exclude overridden
+            exclude { element ->
+                new File(processedJava.get().asFile, "${tree}/src/main/java/${element.path}").isFile()
+            }
+        }
+    }
+    if (is120) from(compat120) { into 'common/src/main/java' }
+    doLast {
+        if (fileTree(destinationDir).matching { include '**/*.java' }.isEmpty()) {
+            throw new GradleException("No processed Java sources for ${project.path}")
+        }
+    }
+}
+tasks.named('compileJava') {
+    dependsOn generateJava
+    setSource(files(['common', loader].collect { tree ->
+        generateJava.map { new File(it.destinationDir, "${tree}/src/main/java") }
+    }).asFileTree.matching { if (usesLegacyLoom) exclude 'net/vg/fishingfrenzy/fabric/data/**' })
+}
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn generateJava }
 
 // The 1.21 renderer and entity APIs predate the render-state model introduced
 // later in the 26.x line. Generate a legacy view from the canonical sources so
@@ -220,17 +271,21 @@ if (usesLegacyLoom) {
                         }
                     }
 
-                    // Location predicates used a singular biome field in 1.21.
-                    fileTree(resourceRoot).matching { include 'data/**/loot_table/**/*.json' }.files.each { lootFile ->
-                        lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"'), 'UTF-8')
+                    // Location predicates used a singular biome field in 1.20.1
+                    // (1.21 already reads `biomes`; renaming it there silently
+                    // dropped every biome check). 1.20.1.gradle expands the tags.
+                    if (is120) {
+                        fileTree(resourceRoot).matching { include 'data/**/loot_table/**/*.json' }.files.each { lootFile ->
+                            lootFile.setText(lootFile.getText('UTF-8').replace('"biomes"', '"biome"'), 'UTF-8')
+                        }
                     }
 
                     // Before item definitions, the fishing-rod cast state lived in
                     // the old model override system.
-                    def rodModel = new File(resourceRoot, 'assets/fishingfrenzy/models/item/deluxe_fishing_rod.json')
-                    if (rodModel.isFile()) {
+                    fileTree(new File(resourceRoot, 'assets/fishingfrenzy/models/item')).matching { include '*_fishing_rod.json' }.files.each { rodModel ->
+                        def name = rodModel.name - '.json'
                         def model = new groovy.json.JsonSlurper().parse(rodModel)
-                        model.overrides = [[predicate: [cast: 1], model: 'fishingfrenzy:item/deluxe_fishing_rod_cast']]
+                        model.overrides = [[predicate: [cast: 1], model: "fishingfrenzy:item/${name}_cast"]]
                         rodModel.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + '\n', 'UTF-8')
                     }
                 }
@@ -257,430 +312,12 @@ if (usesLegacyLoom) {
         }
     }
 
-    ['common', loader].each { sourceName ->
-        tasks.register("prepare${sourceName.capitalize()}LegacySources", Sync) {
-            from(rootProject.file("${sourceName}/src/main/java")) {
-                if (is120 && sourceName == 'common') {
-                    exclude 'net/vg/fishingfrenzy/item/DeluxeFishingRodItem.java'
-                }
-            }
-            if (is120 && sourceName == 'common') {
-                from rootProject.file('gradle/compat/1.20.1/java')
-            }
-            into layout.buildDirectory.dir("matrix-sources/${sourceName}")
-            filteringCharset = 'UTF-8'
-            doLast {
-                def legacyReplacements = [
-                        '.getOverworldClockTime()': '.getDayTime()',
-                        'net.minecraft.resources.Identifier': 'net.minecraft.resources.ResourceLocation',
-                        'Identifier.fromNamespaceAndPath': 'ResourceLocation.fromNamespaceAndPath',
-                        'net.minecraft.advancements.criterion.MinMaxBounds': 'net.minecraft.advancements.critereon.MinMaxBounds',
-                        'net.minecraft.world.entity.EntitySpawnReason': 'net.minecraft.world.entity.MobSpawnType',
-                        'net.minecraft.world.entity.animal.fish.AbstractSchoolingFish': 'net.minecraft.world.entity.animal.AbstractSchoolingFish',
-                        'net.minecraft.world.entity.animal.fish.WaterAnimal': 'net.minecraft.world.entity.animal.WaterAnimal',
-                        'net.minecraft.world.level.gamerules.GameRules': 'net.minecraft.world.level.GameRules',
-                        'Identifier': 'ResourceLocation',
-                        'EntitySpawnReason': 'MobSpawnType',
-                        'AbstractSchoolingFish': 'AbstractSchoolingFish'
-                ]
-                fileTree(destinationDir).matching { include '**/*.java' }.files.each { sourceFile ->
-                    // NBT storage is an isolated implementation, not component text rewriting.
-                    if (is120 && sourceFile.name == 'DeluxeFishingRodItem.java') {
-                        return
-                    }
-                    def source = sourceFile.getText('UTF-8')
-                    legacyReplacements.each { from, to -> source = source.replace(from, to) }
-
-                    if (sourceFile.name == 'FishingFrenzyNeoForgeClient.java') {
-                        // NeoForge 1.21 requires client renderer events on the
-                        // MOD bus; the current annotation no longer exposes
-                        // that member and already selects the right bus.
-                        source = source.replace(
-                                '@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)',
-                                '@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)'
-                        )
-                        // Before 26.1 item tint data lived in the client item
-                        // color registry.  The canonical items/ JSON tint data
-                        // is deliberately removed for legacy resources, so
-                        // register the equivalent colors on NeoForge's MOD bus.
-                        source = source.replace(
-                                'import net.neoforged.neoforge.client.event.EntityRenderersEvent;',
-                                '''import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.minecraft.world.item.Item;
-import net.vg.fishingfrenzy.item.bait.targetbait.TargetBaitItem;
-import net.vg.fishingfrenzy.item.fish.FishManager;'''
-                        )
-                        source = source.replace(
-                                '\n}',
-                                '''
-
-    @SubscribeEvent
-    public static void registerLegacyItemColors(RegisterColorHandlersEvent.Item event) {
-        Item[] targetedBaits = FishManager.getItemsByType(FishManager.ItemType.BAIT).stream()
-                .map(supplier -> supplier.get())
-                .toArray(Item[]::new);
-        event.register((stack, tintIndex) -> stack.getItem() instanceof TargetBaitItem bait
-                ? 0xFF000000 | bait.getColor(tintIndex) : 0xFFFFFFFF, targetedBaits);
-
-        Item[] spawnEggs = FishManager.getItemsByType(FishManager.ItemType.SPAWN_EGG).stream()
-                .map(supplier -> supplier.get())
-                .toArray(Item[]::new);
-        // Fish-textured eggs must not inherit SpawnEggItem's egg-shell tint.
-        event.register((stack, tintIndex) -> 0xFFFFFFFF, spawnEggs);
-    }
-}'''
-                        )
-                    }
-
-                    if (sourceFile.name == 'FishingFrenzyFabricClient.java') {
-                        // See the matching legacy NeoForge registration above.
-                        // Fabric requires this at client initialization rather
-                        // than through a MOD-bus event.
-                        source = source.replace(
-                                'import net.fabricmc.api.ClientModInitializer;',
-                                '''import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.minecraft.world.item.Item;
-import net.vg.fishingfrenzy.item.bait.targetbait.TargetBaitItem;
-import net.vg.fishingfrenzy.item.fish.FishManager;'''
-                        )
-                        source = source.replace(
-                                'ModClientEvents.registerClient();',
-                                '''ModClientEvents.registerClient();
-        registerLegacyItemColors();'''
-                        )
-                        source = source.replace(
-                                '\n}',
-                                '''
-
-    private static void registerLegacyItemColors() {
-        Item[] targetedBaits = FishManager.getItemsByType(FishManager.ItemType.BAIT).stream()
-                .map(supplier -> supplier.get())
-                .toArray(Item[]::new);
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> stack.getItem() instanceof TargetBaitItem bait
-                ? 0xFF000000 | bait.getColor(tintIndex) : 0xFFFFFFFF, targetedBaits);
-
-        Item[] spawnEggs = FishManager.getItemsByType(FishManager.ItemType.SPAWN_EGG).stream()
-                .map(supplier -> supplier.get())
-                .toArray(Item[]::new);
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> 0xFFFFFFFF, spawnEggs);
-    }
-}'''
-                        )
-                    }
-
-                    if (sourceFile.path.replace('\\', '/').contains('/entity/client/') && source.contains('LivingEntityRenderState')) {
-                        source = source.replace(
-                                'import net.minecraft.client.model.EntityModel;',
-                                'import net.minecraft.client.model.EntityModel;\nimport com.mojang.blaze3d.vertex.PoseStack;\nimport com.mojang.blaze3d.vertex.VertexConsumer;\nimport net.vg.fishingfrenzy.entity.mob.CustomBreedableSchoolingFishEntity;'
-                        )
-                        source = source.replaceAll(/import net\.minecraft\.client\.renderer\.entity\.state\.LivingEntityRenderState;\s*/, '')
-                        source = source.replace('EntityModel<LivingEntityRenderState>', 'EntityModel<CustomBreedableSchoolingFishEntity>')
-                        source = source.replaceAll(/\s*super\(root\.getChild\("[^"]+"\)\);/, '')
-                        source = source.replace('private void applySwimmingAnimation(LivingEntityRenderState state)',
-                                'private void applySwimmingAnimation(CustomBreedableSchoolingFishEntity entity, float ageInTicks)')
-                        source = source.replace('state.ageInTicks', 'ageInTicks')
-                        source = source.replace('state.isInWater', 'entity.isInWater()')
-                        source = source.replace('public void setupAnim(LivingEntityRenderState state)',
-                                'public void setupAnim(CustomBreedableSchoolingFishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)')
-                        source = source.replace('this.setHeadAngles(state.yRot, state.xRot);', 'this.setHeadAngles(netHeadYaw, headPitch);')
-                        source = source.replace('this.applySwimmingAnimation(state);', 'this.applySwimmingAnimation(entity, ageInTicks);')
-                        def modelRootMatcher = source =~ /private final ModelPart (\w+);/
-                        if (modelRootMatcher.find()) {
-                            def modelRoot = modelRootMatcher.group(1)
-                            source = source.replace('this.root().getAllParts().forEach(ModelPart::resetPose);',
-                                    "this.${modelRoot}.getAllParts().forEach(ModelPart::resetPose);")
-                            source = source.replaceFirst(/\n}\s*$/, """
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-        this.${modelRoot}.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-    }
-}
-""")
-                        }
-                    }
-
-                    if (sourceFile.name == 'DynamicFishSystem.java') {
-                        source = source.replaceAll(/import net\.minecraft\.client\.renderer\.entity\.state\.LivingEntityRenderState;\s*/, '')
-                        source = source.replace('LivingEntityRenderState', 'CustomBreedableSchoolingFishEntity')
-                        source = source.replace('EntityRenderer<CustomBreedableSchoolingFishEntity, ?>', 'EntityRenderer<CustomBreedableSchoolingFishEntity>')
-                        source = source.replace('MobRenderer<CustomBreedableSchoolingFishEntity, CustomBreedableSchoolingFishEntity, EntityModel<CustomBreedableSchoolingFishEntity>>',
-                                'MobRenderer<CustomBreedableSchoolingFishEntity, EntityModel<CustomBreedableSchoolingFishEntity>>')
-                        source = source.replaceAll(/(?s)\n        @Override\n        public CustomBreedableSchoolingFishEntity createRenderState\(\) \{.*?\n        \}/, '')
-                        source = source.replaceAll(/(?s)\n        @Override\n        public void extractRenderState\(CustomBreedableSchoolingFishEntity entity, CustomBreedableSchoolingFishEntity state, float partialTick\) \{.*?\n        \}/, '')
-                        source = source.replace('getTextureLocation(CustomBreedableSchoolingFishEntity state)',
-                                'getTextureLocation(CustomBreedableSchoolingFishEntity entity)')
-                        source = source.replace('setupRotations(CustomBreedableSchoolingFishEntity state,',
-                                'setupRotations(CustomBreedableSchoolingFishEntity entity,')
-                        source = source.replace('state.isBaby', 'entity.isBaby()')
-                        source = source.replace('state.isInWater', 'entity.isInWater()')
-                    }
-
-                    if (sourceFile.name == 'BreedableSchoolingFishEntity.java') {
-                        source = source.replaceAll(/import net\.minecraft\.core\.UUIDUtil;\s*/, '')
-                        source = source.replaceAll(/import net\.minecraft\.world\.level\.storage\.ValueInput;\s*/, '')
-                        source = source.replaceAll(/import net\.minecraft\.world\.level\.storage\.ValueOutput;\s*/, '')
-                        source = source.replace(
-                                'public void addAdditionalSaveData(ValueOutput output)',
-                                'public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag)'
-                        )
-                        source = source.replace(
-                                'super.addAdditionalSaveData(output);',
-                                'super.addAdditionalSaveData(tag);'
-                        )
-                        source = source.replace('output.putInt(', 'tag.putInt(')
-                        source = source.replace('output.storeNullable("LoveCause", UUIDUtil.STRING_CODEC, this.lovingPlayer);',
-                                'if (this.lovingPlayer != null) tag.putUUID("LoveCause", this.lovingPlayer);')
-                        source = source.replace(
-                                'public void readAdditionalSaveData(ValueInput input)',
-                                'public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag)'
-                        )
-                        source = source.replace('super.readAdditionalSaveData(input);', 'super.readAdditionalSaveData(tag);')
-                        source = source.replace('input.getIntOr("Age", 0)', 'tag.getInt("Age")')
-                        source = source.replace('input.getIntOr("ForcedAge", 0)', 'tag.getInt("ForcedAge")')
-                        source = source.replace('input.getIntOr("InLove", 0)', 'tag.getInt("InLove")')
-                        source = source.replace('input.read("LoveCause", UUIDUtil.STRING_CODEC).orElse(null)',
-                                'tag.hasUUID("LoveCause") ? tag.getUUID("LoveCause") : null')
-                    }
-
-                    if (sourceFile.name == 'FishRegistry.java') {
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.component\.Consumable;\s*/, '')
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.component\.TypedEntityData;\s*/, '')
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.consume_effects\.ApplyStatusEffectsConsumeEffect;\s*/, '')
-                        source = source.replaceAll(/(?s)        Consumable\.Builder consumable = Consumable\.builder\(\);.*?        return builder\.build\(\);/, '''        if (snack) {
-            builder.fast();
-        }
-        for (StatusEffectEntry entry : statusEffects) {
-            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
-        }
-        return builder.build();''')
-                        source = source.replaceAll(/(?s)new SpawnEggItem\(ModItems\.itemProperties\(name \+ "_spawn_egg"\)\s*\.component\(DataComponents\.ENTITY_DATA,\s*TypedEntityData\.of\(fishEntityType\.get\(\), new CompoundTag\(\)\)\)\)/,
-                                'new SpawnEggItem(fishEntityType.get(), properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())')
-                    }
-
-                    if (sourceFile.name == 'ModItems.java') {
-                        source = source.replaceAll(/(?s)    public static Item\.Properties itemProperties\(String name\) \{.*?\n    \}/,
-                                '    public static Item.Properties itemProperties(String name) {\n        return new Item.Properties();\n    }')
-                    }
-
-                    if (sourceFile.name == 'BaitItem.java') {
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.component\.TooltipDisplay;\s*/, '')
-                        source = source.replaceAll(/import java\.util\.function\.Consumer;\s*/, '')
-                        source = source.replace('TooltipDisplay display, Consumer<Component> addLine', 'List<Component> tooltip')
-                        source = source.replace('super.appendHoverText(stack, context, display, addLine, tooltipFlag);',
-                                'super.appendHoverText(stack, context, tooltip, tooltipFlag);')
-                        source = source.replace('addLine.accept(', 'tooltip.add(')
-                    }
-
-                    if (sourceFile.name == 'DeluxeFishingRodItem.java') {
-                        source = source.replace('import net.minecraft.world.InteractionResult;', 'import net.minecraft.world.InteractionResultHolder;')
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.ItemStackTemplate;\s*/, '')
-                        source = source.replaceAll(/import net\.minecraft\.world\.item\.component\.TooltipDisplay;\s*/, '')
-                        source = source.replaceAll(/import java\.util\.function\.Consumer;\s*/, '')
-                        source = source.replace('public InteractionResult use(', 'public InteractionResultHolder<ItemStack> use(')
-                        source = source.replace('rodStack.hurtAndBreak(i, pPlayer, pHand);', 'rodStack.hurtAndBreak(i, pPlayer, LivingEntity.getSlotForHand(pHand));')
-                        source = source.replace('return InteractionResult.SUCCESS;', 'return InteractionResultHolder.sidedSuccess(rodStack, pLevel.isClientSide);')
-                        source = source.replaceAll(/for \(ItemStackTemplate template : bundleContentsComponent\.items\(\)\) \{\s*if \(template\.item\(\)\.value\(\) instanceof BaitItem\) \{\s*return template\.create\(\);/,
-                                'for (ItemStack itemStack : bundleContentsComponent.items()) {\n            if (itemStack.getItem() instanceof BaitItem) {\n                return itemStack.copy();')
-                        source = source.replaceAll(/List<ItemStack> stacks = bundleContentsComponent\.itemCopyStream\(\)\.collect\(Collectors\.toList\(\)\);/,
-                                'List<ItemStack> stacks = java.util.stream.StreamSupport.stream(bundleContentsComponent.items().spliterator(), false).map(ItemStack::copy).collect(Collectors.toList());')
-                        source = source.replaceAll(/(?s)List<ItemStackTemplate> templates = stacks\.stream\(\)\s*\.map\(ItemStackTemplate::fromNonEmptyStack\)\s*\.collect\(Collectors\.toList\(\)\);\s*rodStack\.set\(DataComponents\.BUNDLE_CONTENTS, new BundleContents\(templates\)\);/,
-                                'rodStack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(stacks));')
-                        source = source.replace('public boolean isBarVisible(ItemStack stack)', 'public boolean isBundleBarVisible(ItemStack stack)')
-                        source = source.replace('public int getBarWidth(ItemStack stack)', 'public int getBundleBarWidth(ItemStack stack)')
-                        source = source.replace('public int getBarColor(ItemStack stack)', 'public int getBundleBarColor()')
-                        source = source.replaceAll(/@Override\s*\n        public boolean isBundleBarVisible/, 'public boolean isBundleBarVisible')
-                        source = source.replaceAll(/@Override\s*\n        public int getBundleBarWidth/, 'public int getBundleBarWidth')
-                        source = source.replaceAll(/@Override\s*\n        public int getBundleBarColor/, 'public int getBundleBarColor')
-                        source = source.replaceAll(/@Override\s+public boolean isBundleBarVisible/, 'public boolean isBundleBarVisible')
-                        source = source.replaceAll(/@Override\s+public int getBundleBarWidth/, 'public int getBundleBarWidth')
-                        source = source.replaceAll(/@Override\s+public int getBundleBarColor/, 'public int getBundleBarColor')
-                        source = source.replaceAll(/public void appendHoverText\(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> addLine, TooltipFlag tooltipFlag\) \{\s*BundleContents bundleContents = stack\.get\(DataComponents\.BUNDLE_CONTENTS\);\s*addLine\.accept\(Component\.translatable\("item\.fishingfrenzy\.deluxe_fishing_rod\.hint"\)\.withStyle\(ChatFormatting\.DARK_GRAY\)\);\s*if \(bundleContents != null\) \{\s*int used = bundleContents\.weight\(\)\.result\(\)\.map\(w -> Mth\.mulAndTruncate\(w, 64\)\)\.orElse\(0\);\s*addLine\.accept\(Component\.literal\("Bait: " \+ used \+ "\/64"\)\.withStyle\(ChatFormatting\.GRAY\)\);/,
-                                'public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {\n        BundleContents bundleContents = stack.get(DataComponents.BUNDLE_CONTENTS);\n        tooltip.add(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.hint").withStyle(ChatFormatting.DARK_GRAY));\n        if (bundleContents != null) {\n            int used = Mth.mulAndTruncate(bundleContents.weight(), 64);\n            tooltip.add(Component.literal("Bait: " + used + "/64").withStyle(ChatFormatting.GRAY));')
-                        source = source.replace('ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemCopyStream());',
-                                'ItemUtils.onContainerDestroyed(itemEntity, bundleContents.itemsCopy());')
-                        source = source.replace('new ArrayList<>(bundleContentsComponent.items())',
-                                'new ArrayList<ItemStack>((List<ItemStack>) bundleContentsComponent.items())')
-                        source = source.replace('bundleContents.weight().result().map(w -> w.compareTo(Fraction.ZERO) > 0).orElse(false)',
-                                'bundleContents.weight().compareTo(Fraction.ZERO) > 0')
-                        source = source.replace('bundleContents.weight().result().map(w -> Math.min(1 + Mth.mulAndTruncate(w, 12), 13)).orElse(0)',
-                                'Math.min(1 + Mth.mulAndTruncate(bundleContents.weight(), 12), 13)')
-                    }
-
-                    if (sourceFile.name == 'TargetBaitItem.java') {
-                        source = source.replace('nbt.getIntOr("PrimaryColor", 0xFFFFFF)',
-                                'nbt.contains("PrimaryColor") ? nbt.getInt("PrimaryColor") : 0xFFFFFF')
-                        source = source.replace('nbt.getIntOr("SecondaryColor", 0xFFFFFF)',
-                                'nbt.contains("SecondaryColor") ? nbt.getInt("SecondaryColor") : 0xFFFFFF')
-                    }
-
-                    if (sourceFile.name == 'CustomBreedableSchoolingFishEntity.java') {
-                        source = source.replace('protected void dropFromLootTable(ServerLevel serverLevel, DamageSource damageSource, boolean bl)',
-                                'protected void dropFromLootTable(DamageSource damageSource, boolean bl)')
-                        source = source.replace('super.dropFromLootTable(serverLevel, damageSource, bl);',
-                                'super.dropFromLootTable(damageSource, bl);')
-                        source = source.replace('this.spawnAtLocation(serverLevel, ', 'this.spawnAtLocation(')
-                        source = source.replace('this.walkAnimation.update(f, 0.2f, 1.0f);', 'this.walkAnimation.update(f, 0.2f);')
-                        source = source.replace('.create(level, MobSpawnType.BREEDING)', '.create(level)')
-                        source = source.replace('.snapTo(', '.moveTo(')
-                        source = source.replace('GameRules.MOB_DROPS', 'GameRules.RULE_DOMOBLOOT')
-                        source = source.replace('level.getGameRules().get(GameRules.RULE_DOMOBLOOT)',
-                                'level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)')
-                    }
-
-                    if (sourceFile.name == 'BreedableSchoolingFishEntity.java') {
-                        source = source.replace('.snapTo(', '.moveTo(')
-                        source = source.replace('GameRules.MOB_DROPS', 'GameRules.RULE_DOMOBLOOT')
-                        source = source.replace('level.getGameRules().get(GameRules.RULE_DOMOBLOOT)',
-                                'level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)')
-                    }
-
-                    if (sourceFile.name == 'FishingFrenzyDebugCommands.java') {
-                        source = source.replace('Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)', 'source -> source.hasPermission(2)')
-                        source = source.replace('.create(level, MobSpawnType.NATURAL)', '.create(level)')
-                    }
-
-                    if (sourceFile.name == 'DeluxeFishingHook.java') {
-                        source = source.replace('this.level().getServer().schedule(new TickTask(l * 5, () -> {',
-                                'this.level().getServer().execute(() -> {')
-                        source = source.replace('                        }));', '                        });')
-                    }
-
-                    if (sourceFile.name == 'FishPreset.java') {
-                        source = source.replace('MobEffects.STRENGTH', 'MobEffects.DAMAGE_BOOST')
-                        source = source.replace('MobEffects.HASTE', 'MobEffects.DIG_SPEED')
-                        source = source.replace('MobEffects.SPEED', 'MobEffects.MOVEMENT_SPEED')
-                        source = source.replace('MobEffects.JUMP_BOOST', 'MobEffects.JUMP')
-                    }
-
-                    if (sourceFile.name == 'DynamicFishEntityGenerator.java') {
-                        source = source.replaceAll(/(?s)\.build\(\s*ResourceKey\.create\(\s*Registries\.ENTITY_TYPE,\s*ResourceLocation\.fromNamespaceAndPath\(Constants\.MOD_ID, entityName\)\s*\)\s*\)/,
-                                '.build(entityName)')
-                        source = source.replaceAll(/\.add\(Attributes\.ATTACK_DAMAGE, fishRegistry\.getAttackDamage\(\)\)\s*\.add\(Attributes\.TEMPT_RANGE, 10\.0\);/,
-                                '.add(Attributes.ATTACK_DAMAGE, fishRegistry.getAttackDamage());')
-                    }
-
-                    if (sourceFile.name == 'DynamicFishSystem.java') {
-                        source = source.replaceAll(/(?s)\s*@Override\s+public CustomBreedableSchoolingFishEntity createRenderState\(\) \{.*?\n\s*\}/, '')
-                        source = source.replaceAll(/(?s)\s*@Override\s+public void extractRenderState\(CustomBreedableSchoolingFishEntity entity, CustomBreedableSchoolingFishEntity state, float partialTick\) \{.*?\n\s*\}/, '')
-                        source = source.replace('protected void setupRotations(CustomBreedableSchoolingFishEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw)',
-                                'protected void setupRotations(CustomBreedableSchoolingFishEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick, float scale)')
-                        source = source.replace('super.setupRotations(state, poseStack, ageInTicks, rotationYaw);',
-                                'super.setupRotations(entity, poseStack, ageInTicks, rotationYaw, partialTick, scale);')
-                        source = source.replaceAll(/@Override\s+protected void setupRotations/, '@Override\n        protected void setupRotations')
-                    }
-
-                    if (sourceFile.name == 'ModItems.java') {
-                        source = source.replace('.enchantable(1)', '')
-                    }
-
-                    if (sourceFile.name == 'ModEntitySpawns.java') {
-                        source = source.replaceAll(/fishRegistry\.getFishEntityType\(\)\.get\(\),\s*fishRegistry\.getGroupSizes\(\)\.getFirst\(\),/,
-                                'fishRegistry.getFishEntityType().get(),\n                                    fishRegistry.getSpawningWeight(),\n                                    fishRegistry.getGroupSizes().getFirst(),')
-                        source = source.replace('biomeKey.identifier()', 'biomeKey.location()')
-                        source = source.replaceAll(/\),\s*fishRegistry\.getSpawningWeight\(\)\s*\)/, '))')
-                    }
-
-                    if (sourceFile.name == 'FishingHookRendererMixin.java') {
-                        // 26.1 renamed the renderer helper to getHoldingArm and
-                        // changed its ItemStack access.  1.21 still determines
-                        // the hand inside getPlayerHandPos via ItemStack#is.
-                        source = '''package net.vg.fishingfrenzy.mixin;
-
-import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.client.renderer.entity.FishingHookRenderer;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.vg.fishingfrenzy.registry.ModItems;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
-
-@Mixin(FishingHookRenderer.class)
-public class FishingHookRendererMixin {
-    @Redirect(
-            method = "getPlayerHandPos",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z")
-    )
-    private boolean fishingfrenzy$redirectFishingRodCheck(ItemStack stack, Item item) {
-        return fishingfrenzy$isValidFishingRod(stack);
-    }
-
-    @Unique
-    private static boolean fishingfrenzy$isValidFishingRod(ItemStack stack) {
-        for (RegistrySupplier<Item> supplier : ModItems.FISHING_RODS) {
-            if (stack.is(supplier.get())) {
-                return true;
-            }
-        }
-        return stack.is(Items.FISHING_ROD);
-    }
-}
-'''
-                    }
-
-                    sourceFile.setText(source, 'UTF-8')
-                }
-            }
-        }
-    }
-    tasks.named('compileJava') {
-        dependsOn tasks.named('prepareCommonLegacySources')
-        dependsOn tasks.named("prepare${loader.capitalize()}LegacySources")
-    }
     tasks.named('processResources') {
         dependsOn tasks.named('prepareCommonLegacyResources')
         dependsOn tasks.named("prepare${loader.capitalize()}LegacyResources")
     }
 }
 
-// 26.2 moved a small number of vanilla advancement classes. Keep the canonical
-// source on the 26.1.2 names and generate the mechanically adjusted 26.2 view.
-// This avoids duplicate source trees while making each matrix target explicit.
-if (matrixValue('minecraft_version') in ['26.2', '26.3']) {
-    def advancementPackageReplacements = [
-            'net.minecraft.advancements.criterion.MinMaxBounds': 'net.minecraft.advancements.predicates.MinMaxBounds',
-            'net.minecraft.advancements.CriteriaTriggers': 'net.minecraft.advancements.triggers.CriteriaTriggers',
-            'this.minecraft.setScreen(': 'this.minecraft.setScreenAndShow(',
-            'valueLookupBuilder(': 'builder(',
-            'ItemTags.FLOWERS': 'net.minecraft.tags.BlockItemTags.FLOWERS.item()',
-            '.add(ModItems.DELUXE_FISHING_ROD.get())': '.add(BuiltInRegistries.ITEM.getResourceKey(ModItems.DELUXE_FISHING_ROD.get()).orElseThrow())',
-            '.add(bait.get())': '.add(BuiltInRegistries.ITEM.getResourceKey(bait.get()).orElseThrow())',
-            '.add(fish.get())': '.add(BuiltInRegistries.ITEM.getResourceKey(fish.get()).orElseThrow())',
-            '.add(cookedfish.get())': '.add(BuiltInRegistries.ITEM.getResourceKey(cookedfish.get()).orElseThrow())'
-    ]
-    if (matrixValue('minecraft_version') == '26.3') {
-        // Verified against the 26.3 methods; these are mechanical API changes.
-        advancementPackageReplacements.putAll([
-                'new BundleContents.Mutable(bundleContents)': 'bundleContents.asMutable()',
-                '.itemCopyStream()': '.itemCopies()',
-                'poseStack.mulPose(': 'poseStack.rotate(',
-                'fishRegistry.getGroupSizes().getFirst(),': 'net.minecraft.util.valueproviders.UniformInt.of(fishRegistry.getGroupSizes().getFirst(),',
-                'fishRegistry.getGroupSizes().getSecond()': 'fishRegistry.getGroupSizes().getSecond())',
-                'createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output)': 'createRecipeProvider(HolderLookup.Provider registries, net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.crafting.Recipe<?>> recipes, net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> advancements)',
-                'new RecipeProvider(registries, output)': 'new RecipeProvider(recipes, advancements)'
-        ])
-    }
-    ['common', loader].each { sourceName ->
-        tasks.register("prepare${sourceName.capitalize()}26_2Sources", Sync) {
-            from rootProject.file("${sourceName}/src/main/java")
-            into layout.buildDirectory.dir("matrix-sources/${sourceName}")
-            filteringCharset = 'UTF-8'
-            inputs.property('compatibilityReplacements', advancementPackageReplacements)
-            filter { line ->
-                advancementPackageReplacements.inject(line) { adjusted, from, to -> adjusted.replace(from, to) }
-            }
-        }
-    }
-    tasks.named('compileJava') {
-        dependsOn tasks.named('prepareCommon26_2Sources')
-        dependsOn tasks.named("prepare${loader.capitalize()}26_2Sources")
-    }
-}
 
 if (matrixValue('minecraft_version') == '26.3') {
     def prepared = tasks.register('prepareCommon26_3Resources', Sync) {
@@ -699,6 +336,35 @@ if (matrixValue('minecraft_version') == '26.3') {
                 }
                 if (changed) file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(advancement)) + '\n', 'UTF-8')
             }
+
+            // 26.3 loot tables: a condition's id moved from `condition` to `type`,
+            // entries take one `condition` (several become all_of), and
+            // `functions` became `modifier` (a function's id is its `type` too). Unknown keys are ignored silently,
+            // so without this every biome/time/weather check is dropped.
+            def convertLoot
+            convertLoot = { node ->
+                if (node instanceof List) return node.collect { convertLoot(it) }
+                if (!(node instanceof Map)) return node
+                def out = [:]
+                node.each { key, value ->
+                    if ((key == 'condition' || key == 'function') && value instanceof String) {
+                        out.type = value
+                    } else if (key == 'conditions' && value instanceof List) {
+                        def terms = value.collect { convertLoot(it) }
+                        out.condition = terms.size() == 1 ? terms[0] : [type: 'minecraft:all_of', terms: terms]
+                    } else if (key == 'functions' && value instanceof List) {
+                        def mods = value.collect { convertLoot(it) }
+                        out.modifier = mods.size() == 1 ? mods[0] : mods
+                    } else {
+                        out[key] = convertLoot(value)
+                    }
+                }
+                return out
+            }
+            fileTree(destinationDir).matching { include 'data/**/loot_table/**/*.json' }.files.each { file ->
+                def loot = convertLoot(new groovy.json.JsonSlurper().parse(file))
+                file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(loot)) + '\n', 'UTF-8')
+            }
         }
     }
     tasks.named('processResources') { dependsOn prepared }
@@ -708,6 +374,24 @@ dependencies {
     // Loom requires a declared Minecraft game dependency for every generated node. Its
     // NeoForge platform wiring replaces this with the matching merged runtime at launch.
     minecraft "net.minecraft:minecraft:${matrixValue('minecraft_version')}"
+    // Optional JEI information pages; JEI's common API is in Mojang names on every version.
+    compileOnly "mezz.jei:jei-${matrixValue('minecraft_version')}-common-api:${matrixValue('jei_version')}"
+    // Optional EMI information pages (EMI stops at 1.21.1).
+    if (matrix.getProperty('emi_version') != null) {
+        compileOnly "dev.emi:emi-xplat-mojmap:${matrixValue('emi_version')}:api"
+    }
+    // Optional REI information pages (no REI for NeoForge 26.1 / 26.1.1).
+    if (matrix.getProperty('rei_version') != null) {
+        def reiApi = "me.shedaniel:RoughlyEnoughItems-api-${loader}:${matrixValue('rei_version')}"
+        def reiPlugin = "me.shedaniel:RoughlyEnoughItems-default-plugin-${loader}:${matrixValue('rei_version')}"
+        if (usesLegacyLoom) {
+            modCompileOnly(reiApi) { transitive = false }
+            modCompileOnly(reiPlugin) { transitive = false }
+        } else {
+            compileOnly(reiApi) { transitive = false }
+            compileOnly(reiPlugin) { transitive = false }
+        }
+    }
     if (usesLegacyLoom) {
         mappings loom.officialMojangMappings()
     }

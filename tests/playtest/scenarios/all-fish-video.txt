@@ -1,0 +1,283 @@
+# Every fish in Fishing Frenzy, held in place (NoAI, tail still swims): side view then three-quarter -> fish_NNa/b.mp4
+world flat
+wait 40
+run difficulty peaceful
+run time set noon
+run weather clear
+run gamemode spectator
+run effect give @s night_vision infinite 0 true
+run fill 0 -62 0 4 -57 6 prismarine
+run fill 1 -61 1 3 -61 5 sand
+run fill 1 -60 1 3 -57 5 water
+run fill 7 -62 0 11 -57 6 prismarine
+run fill 8 -61 1 10 -61 5 sand
+run fill 8 -60 1 10 -57 5 water
+run fill 14 -62 0 18 -57 6 prismarine
+run fill 15 -61 1 17 -61 5 sand
+run fill 15 -60 1 17 -57 5 water
+run fill 21 -62 0 25 -57 6 prismarine
+run fill 22 -61 1 24 -61 5 sand
+run fill 22 -60 1 24 -57 5 water
+run fill 28 -62 0 32 -57 6 prismarine
+run fill 29 -61 1 31 -61 5 sand
+run fill 29 -60 1 31 -57 5 water
+run fill 35 -62 0 39 -57 6 prismarine
+run fill 36 -61 1 38 -61 5 sand
+run fill 36 -60 1 38 -57 5 water
+run fill 42 -62 0 46 -57 6 prismarine
+run fill 43 -61 1 45 -61 5 sand
+run fill 43 -60 1 45 -57 5 water
+run fill 49 -62 0 53 -57 6 prismarine
+run fill 50 -61 1 52 -61 5 sand
+run fill 50 -60 1 52 -57 5 water
+run fill 56 -62 0 60 -57 6 prismarine
+run fill 57 -61 1 59 -61 5 sand
+run fill 57 -60 1 59 -57 5 water
+run fill 63 -62 0 67 -57 6 prismarine
+run fill 64 -61 1 66 -61 5 sand
+run fill 64 -60 1 66 -57 5 water
+run fill 70 -62 0 74 -57 6 prismarine
+run fill 71 -61 1 73 -61 5 sand
+run fill 71 -60 1 73 -57 5 water
+run fill 77 -62 0 81 -57 6 prismarine
+run fill 78 -61 1 80 -61 5 sand
+run fill 78 -60 1 80 -57 5 water
+run fill 84 -62 0 88 -57 6 prismarine
+run fill 85 -61 1 87 -61 5 sand
+run fill 85 -60 1 87 -57 5 water
+run fill 91 -62 0 95 -57 6 prismarine
+run fill 92 -61 1 94 -61 5 sand
+run fill 92 -60 1 94 -57 5 water
+run fill 98 -62 0 102 -57 6 prismarine
+run fill 99 -61 1 101 -61 5 sand
+run fill 99 -60 1 101 -57 5 water
+run fill 105 -62 0 109 -57 6 prismarine
+run fill 106 -61 1 108 -61 5 sand
+run fill 106 -60 1 108 -57 5 water
+run fill 112 -62 0 116 -57 6 prismarine
+run fill 113 -61 1 115 -61 5 sand
+run fill 113 -60 1 115 -57 5 water
+run fill 119 -62 0 123 -57 6 prismarine
+run fill 120 -61 1 122 -61 5 sand
+run fill 120 -60 1 122 -57 5 water
+run fill 126 -62 0 130 -57 6 prismarine
+run fill 127 -61 1 129 -61 5 sand
+run fill 127 -60 1 129 -57 5 water
+run fill 133 -62 0 137 -57 6 prismarine
+run fill 134 -61 1 136 -61 5 sand
+run fill 134 -60 1 136 -57 5 water
+run fill 140 -62 0 144 -57 6 prismarine
+run fill 141 -61 1 143 -61 5 sand
+run fill 141 -60 1 143 -57 5 water
+run summon fishingfrenzy:anchovy 2.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Anchovy",CustomNameVisible:1b}
+run summon fishingfrenzy:albacore 9.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Albacore",CustomNameVisible:1b}
+run summon fishingfrenzy:blue_discus 16.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Blue Discus",CustomNameVisible:1b}
+run summon fishingfrenzy:bream 23.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Bream",CustomNameVisible:1b}
+run summon fishingfrenzy:bullhead 30.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Bullhead",CustomNameVisible:1b}
+run summon fishingfrenzy:catfish 37.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Catfish",CustomNameVisible:1b}
+run summon fishingfrenzy:woodskip 44.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Woodskip",CustomNameVisible:1b}
+run summon fishingfrenzy:bonefish 51.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Bonefish",CustomNameVisible:1b}
+run summon fishingfrenzy:carp 58.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Carp",CustomNameVisible:1b}
+run summon fishingfrenzy:cobblestone_fish 65.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Cobblestone Fish",CustomNameVisible:1b}
+run summon fishingfrenzy:dorado 72.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Dorado",CustomNameVisible:1b}
+run summon fishingfrenzy:eel 79.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Eel",CustomNameVisible:1b}
+run summon fishingfrenzy:tuna 86.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Tuna",CustomNameVisible:1b}
+run summon fishingfrenzy:void_salmon 93.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Void Salmon",CustomNameVisible:1b}
+run summon fishingfrenzy:walleye 100.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Walleye",CustomNameVisible:1b}
+run summon fishingfrenzy:sturgeon 107.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Sturgeon",CustomNameVisible:1b}
+run summon fishingfrenzy:rainbow_trout 114.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Rainbow Trout",CustomNameVisible:1b}
+run summon fishingfrenzy:ice_pip 121.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Ice Pip",CustomNameVisible:1b}
+run summon fishingfrenzy:angler 128.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Angler",CustomNameVisible:1b}
+run summon fishingfrenzy:largemouth_bass 135.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Largemouth Bass",CustomNameVisible:1b}
+run summon fishingfrenzy:slimejack 142.5 -59.6 2.9 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:"Slimejack",CustomNameVisible:1b}
+wait 40
+run kill @e[type=item]
+run tp @s 2.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_01a 40 1
+run data merge entity @e[type=fishingfrenzy:anchovy,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_01b 40 1
+run tp @s 9.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_02a 40 1
+run data merge entity @e[type=fishingfrenzy:albacore,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_02b 40 1
+run tp @s 16.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_03a 40 1
+run data merge entity @e[type=fishingfrenzy:blue_discus,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_03b 40 1
+run tp @s 23.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_04a 40 1
+run data merge entity @e[type=fishingfrenzy:bream,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_04b 40 1
+run tp @s 30.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_05a 40 1
+run data merge entity @e[type=fishingfrenzy:bullhead,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_05b 40 1
+run tp @s 37.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_06a 40 1
+run data merge entity @e[type=fishingfrenzy:catfish,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_06b 40 1
+run tp @s 44.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_07a 40 1
+run data merge entity @e[type=fishingfrenzy:woodskip,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_07b 40 1
+run tp @s 51.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_08a 40 1
+run data merge entity @e[type=fishingfrenzy:bonefish,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_08b 40 1
+run tp @s 58.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_09a 40 1
+run data merge entity @e[type=fishingfrenzy:carp,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_09b 40 1
+run tp @s 65.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_10a 40 1
+run data merge entity @e[type=fishingfrenzy:cobblestone_fish,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_10b 40 1
+run tp @s 72.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_11a 40 1
+run data merge entity @e[type=fishingfrenzy:dorado,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_11b 40 1
+run tp @s 79.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_12a 40 1
+run data merge entity @e[type=fishingfrenzy:eel,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_12b 40 1
+run tp @s 86.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_13a 40 1
+run data merge entity @e[type=fishingfrenzy:tuna,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_13b 40 1
+run tp @s 93.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_14a 40 1
+run data merge entity @e[type=fishingfrenzy:void_salmon,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_14b 40 1
+run tp @s 100.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_15a 40 1
+run data merge entity @e[type=fishingfrenzy:walleye,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_15b 40 1
+run tp @s 107.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_16a 40 1
+run data merge entity @e[type=fishingfrenzy:sturgeon,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_16b 40 1
+run tp @s 114.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_17a 40 1
+run data merge entity @e[type=fishingfrenzy:rainbow_trout,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_17b 40 1
+run tp @s 121.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_18a 40 1
+run data merge entity @e[type=fishingfrenzy:ice_pip,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_18b 40 1
+run tp @s 128.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_19a 40 1
+run data merge entity @e[type=fishingfrenzy:angler,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_19b 40 1
+run tp @s 135.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_20a 40 1
+run data merge entity @e[type=fishingfrenzy:largemouth_bass,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_20b 40 1
+run tp @s 142.5 -60.95 1.25 0 0
+wait 5
+chat clear
+toasts clear
+record fish_21a 40 1
+run data merge entity @e[type=fishingfrenzy:slimejack,limit=1] {Rotation:[140f,0f]}
+wait 2
+chat clear
+record fish_21b 40 1

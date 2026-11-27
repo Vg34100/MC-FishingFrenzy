@@ -12,7 +12,11 @@ public class BaitPropertiesBuilder implements BaitProperties {
     private float useChance = 1.0f;
     private int multiCatchAmount = 0;
     private float multiCatchChance = 0.0f;
+    //? if >=1.21 {
     private ResourceKey<LootTable> lootTable = BuiltInLootTables.FISHING;
+    //? } else {
+    /*private net.minecraft.resources.ResourceLocation lootTable = BuiltInLootTables.FISHING;
+    *///? }
     private Supplier<Item> targetedFishSupplier = () -> null;
 
 
@@ -41,7 +45,11 @@ public class BaitPropertiesBuilder implements BaitProperties {
         return this;
     }
 
+    //? if >=1.21 {
     public BaitPropertiesBuilder setLootTable(ResourceKey<LootTable> lootTable) {
+    //? } else {
+    /*public BaitPropertiesBuilder setLootTable(net.minecraft.resources.ResourceLocation lootTable) {
+    *///? }
         this.lootTable = lootTable;
         return this;
     }
@@ -85,7 +93,11 @@ public class BaitPropertiesBuilder implements BaitProperties {
     }
 
     @Override
+    //? if >=1.21 {
     public ResourceKey<LootTable> getLootTable() {
+    //? } else {
+    /*public net.minecraft.resources.ResourceLocation getLootTable() {
+    *///? }
         return lootTable;
     }
 

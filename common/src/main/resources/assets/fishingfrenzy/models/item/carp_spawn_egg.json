@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"fishingfrenzy:item/carp"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fishingfrenzy:item/carp_spawn_egg"
+  }
+}

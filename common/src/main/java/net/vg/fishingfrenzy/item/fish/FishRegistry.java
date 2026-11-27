@@ -3,10 +3,25 @@ package net.vg.fishingfrenzy.item.fish;
 import com.mojang.datafixers.util.Pair;
 import dev.architectury.registry.level.biome.BiomeModifications;
 import dev.architectury.registry.registries.RegistrySupplier;
+//? if >=26.2 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.core.component.DataComponents;
+*///? } else if >=26.1 {
 import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.core.component.DataComponents;
+//? } else if >=1.21 {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+import net.minecraft.core.component.DataComponents;
+*///? } else {
+/*import net.minecraft.advancements.critereon.MinMaxBounds;
+
+*///? }
 import net.minecraft.nbt.CompoundTag;
+//? if >=26.1 {
 import net.minecraft.resources.Identifier;
+//? } else {
+/*import net.minecraft.resources.ResourceLocation;
+*///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,10 +30,16 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.SpawnEggItem;
+//? if >=26.1 {
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+//? } else if >=1.21 {
+/*import net.minecraft.world.item.component.CustomData;
+*///? } else {
+/*
+*///? }
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.material.Fluids;
 import net.vg.fishingfrenzy.Constants;
@@ -56,6 +77,7 @@ public class FishRegistry {
     private final float entityHeight;
     private final float shadowRadius;
     private final boolean shouldBucket;
+    private final boolean lavaFish;
 
     private final List<ResourceKey<Biome>> biomes;
     private final MinMaxBounds.Doubles yRange;
@@ -87,6 +109,7 @@ public class FishRegistry {
         this.entityHeight = properties.getEntityHeight();
         this.shadowRadius = properties.getShadowRadius();
         this.shouldBucket = properties.shouldBucket();
+        this.lavaFish = properties.isLavaFish();
 
         this.biomes = properties.getBiomes();
         this.yRange = properties.getYRange();
@@ -104,8 +127,6 @@ public class FishRegistry {
         this.spawningWeight = properties.getSpawningWeight();
         this.groupSizes = properties.getGroupSizes();
 
-        FoodProperties foodProperties = createFoodComponent(properties.getFoodAttributes(), properties.isSnack(), properties.getStatusEffects());
-        FoodProperties cookedFoodProperties = createFoodComponent(properties.getCookedFoodAttributes(), properties.isSnack(), properties.getCookedStatusEffects());
 
         this.fishEntityType = DynamicFishEntityGenerator.generateFishEntity(this);
 
@@ -126,12 +147,12 @@ public class FishRegistry {
 //                                TypedEntityData.of(fishEntityType.get(), new CompoundTag())))
 //        );
         this.fish = ModItems.ITEMS.register(name, () ->
-                new FishItem(ModItems.itemProperties(name).food(foodProperties), properties)
+                new FishItem(withFood(ModItems.itemProperties(name), properties.getFoodAttributes(), properties.isSnack(), properties.getStatusEffects()), properties)
         );
 
         this.cookedFish = properties.shouldCook()
                 ? ModItems.ITEMS.register("cooked_" + name, () ->
-                        new Item(ModItems.itemProperties("cooked_" + name).food(cookedFoodProperties))
+                        new Item(withFood(ModItems.itemProperties("cooked_" + name), properties.getCookedFoodAttributes(), properties.isSnack(), properties.getCookedStatusEffects()))
                 )
                 : null;
 
@@ -143,9 +164,17 @@ public class FishRegistry {
         ));
 
         this.spawnEgg = ModItems.ITEMS.register(name + "_spawn_egg", () ->
+                //? if >=26.1 {
                 new SpawnEggItem(ModItems.itemProperties(name + "_spawn_egg")
                         .component(DataComponents.ENTITY_DATA,
                                 TypedEntityData.of(fishEntityType.get(), new CompoundTag())))
+                //? } else if >=1.21 {
+                /*new SpawnEggItem(fishEntityType.get(), properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? } else if forge {
+                /*new net.minecraftforge.common.ForgeSpawnEggItem(fishEntityType, properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? } else {
+                /*new SpawnEggItem(fishEntityType.get(), properties.getPrimaryColor(), properties.getSecondaryColor(), new Item.Properties())
+                *///? }
         );
 
     }
@@ -165,12 +194,26 @@ public class FishRegistry {
         if (shouldBucket) {
             this.bucketItem = ModItems.ITEMS.register(fish_name + "_bucket", () ->
                 new MobBucketItem(
+                        //? if >=1.21 {
                         fishEntityType.get(),
-                        Fluids.WATER,
-                        SoundEvents.BUCKET_EMPTY_FISH,
+                        lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
+                        //? } else if forge {
+                        /*fishEntityType,
+                        () -> lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        () -> lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
+                        *///? } else {
+                        /*fishEntityType.get(),
+                        lavaFish ? Fluids.LAVA : Fluids.WATER,
+                        lavaFish ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY_FISH,
+                        *///? }
                         ModItems.itemProperties(fish_name + "_bucket")
                                 .stacksTo(1)
+                                //? if >=1.21 {
                                 .component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+                                //? } else {
+                                /*
+                                *///? }
                 )
             );
         }
@@ -179,29 +222,39 @@ public class FishRegistry {
 
 
     // Handles ModFoodComponents
-    private FoodProperties createFoodComponent(Pair<Integer, Float> foodAttributes, boolean snack, List<StatusEffectEntry> statusEffects) {
-        FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
-
-        Consumable.Builder consumable = Consumable.builder();
-
+    /**
+     * Adds food (and its eat effects) to item properties. On 26.x the effects live on a separate
+     * Consumable component, which has to be passed alongside the food.
+     */
+    public static Item.Properties withFood(Item.Properties item, Pair<Integer, Float> foodAttributes, boolean snack, List<StatusEffectEntry> statusEffects) {
+        //? if >=26.1 {
+        FoodProperties food = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond()).build();
+        Consumable.Builder consumable = net.minecraft.world.item.component.Consumables.defaultFood();
         if (snack) {
-            consumable.consumeSeconds(0.8F); // old fast food speed, likely half of default 1.6F
+            consumable.consumeSeconds(0.8F);
         }
-
         for (StatusEffectEntry entry : statusEffects) {
             consumable.onConsume(new ApplyStatusEffectsConsumeEffect(
                     new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()),
                     entry.chance()
             ));
         }
-
-//        if (snack) {
-//            builder.fast();
-//        }
-//        for (StatusEffectEntry entry : statusEffects) {
-//            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
-//        }
-        return builder.build();
+        return item.food(food, consumable.build());
+        //? } else if >=1.21 {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationModifier(foodAttributes.getSecond());
+        if (snack) builder.fast();
+        for (StatusEffectEntry entry : statusEffects) {
+            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
+        }
+        return item.food(builder.build());
+        *///? } else {
+        /*FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(foodAttributes.getFirst()).saturationMod(foodAttributes.getSecond());
+        if (snack) builder.fast();
+        for (StatusEffectEntry entry : statusEffects) {
+            builder.effect(new MobEffectInstance(entry.effect(), entry.duration(), entry.amplifier()), entry.chance());
+        }
+        return item.food(builder.build());
+        *///? }
     }
 
     public String getFishName() {
@@ -264,6 +317,10 @@ public class FishRegistry {
     public boolean shouldAttack() {
         return shouldAttack;
     }
+    public boolean isLavaFish() {
+        return lavaFish;
+    }
+
     public List<ResourceKey<Biome>> getBiomes() {
         return biomes;
     }

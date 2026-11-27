@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:husbandry/fishy_business",
+  "display": {
+    "icon": {
+      "id": "fishingfrenzy:worm_bait",
+      "item": "fishingfrenzy:worm_bait"
+    },
+    "title": {
+      "translate": "advancements.fishingfrenzy.journal.quarter.title"
+    },
+    "description": {
+      "translate": "advancements.fishingfrenzy.journal.quarter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": [
+      "fishingfrenzy:rewards/journal_quarter"
+    ]
+  }
+}

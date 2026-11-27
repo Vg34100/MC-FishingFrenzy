@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "lava_eel",
+  "ingredient": "fishingfrenzy:lava_eel",
+  "result": {
+    "id": "fishingfrenzy:cooked_lava_eel"
+  }
+}

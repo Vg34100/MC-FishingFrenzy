@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fishingfrenzy:item/blue_discus"
+    "layer0": "fishingfrenzy:item/blue_discus_spawn_egg"
   }
 }

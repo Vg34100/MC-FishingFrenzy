@@ -32,7 +32,7 @@ public final class FishingFrenzyForge {
     private void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
         FishManager.FISH_REGISTRIES.forEach(fish -> {
             EntityType<CustomBreedableSchoolingFishEntity> type = fish.getFishEntityType().get();
-            event.register(type, SpawnPlacements.Type.IN_WATER,
+            event.register(type, fish.isLavaFish() ? SpawnPlacements.Type.IN_LAVA : SpawnPlacements.Type.IN_WATER,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, level, reason, pos, random) ->
                             ModEntitySpawns.canSpawn(entityType, level, reason, pos, random, fish),

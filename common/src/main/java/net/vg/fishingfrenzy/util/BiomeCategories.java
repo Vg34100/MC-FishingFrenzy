@@ -50,6 +50,13 @@ public enum BiomeCategories {
             Biomes.BAMBOO_JUNGLE,
             Biomes.SPARSE_JUNGLE
     )),
+    NETHER(List.of(
+            Biomes.NETHER_WASTES,
+            Biomes.CRIMSON_FOREST,
+            Biomes.WARPED_FOREST,
+            Biomes.SOUL_SAND_VALLEY,
+            Biomes.BASALT_DELTAS
+    )),
     SWAMPS(List.of(
             Biomes.SWAMP,
             Biomes.MANGROVE_SWAMP

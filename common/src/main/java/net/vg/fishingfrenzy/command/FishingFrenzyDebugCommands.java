@@ -11,7 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+//? if >=26.1 {
 import net.minecraft.world.entity.EntitySpawnReason;
+//? } else {
+/*import net.minecraft.world.entity.MobSpawnType;
+*///? }
 import net.minecraft.world.entity.SpawnPlacements;
 import net.vg.fishingfrenzy.entity.mob.CustomBreedableSchoolingFishEntity;
 import net.vg.fishingfrenzy.item.fish.FishManager;
@@ -29,7 +33,11 @@ public final class FishingFrenzyDebugCommands {
     public static void register() {
         CommandRegistrationEvent.EVENT.register((dispatcher, context, selection) -> {
             LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("fishingfrenzy")
+                    //? if >=26.1 {
                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                    //? } else {
+                    /*.requires(source -> source.hasPermission(2));
+                    *///? }
             root.then(Commands.literal("debug")
                     .then(Commands.literal("test_spawn")
                             .then(Commands.argument("fish", StringArgumentType.word())
@@ -49,10 +57,18 @@ public final class FishingFrenzyDebugCommands {
 
         BlockPos pos = BlockPosArgument.getBlockPos(context, "position");
         ServerLevel level = context.getSource().getLevel();
+        //? if >=1.21 {
         boolean placementOk = SpawnPlacements.isSpawnPositionOk(fish.getFishEntityTypeDirectly(), level, pos);
+        //? } else {
+        /*boolean placementOk = net.minecraft.world.level.NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(fish.getFishEntityTypeDirectly()), level, pos, fish.getFishEntityTypeDirectly());
+        *///? }
         int connectedWater = ModEntitySpawns.countConnectedWaterBlocks(level, pos);
         String failedRule = ModEntitySpawns.getSpawnRuleFailure(
+                //? if >=26.1 {
                 fish.getFishEntityTypeDirectly(), level, EntitySpawnReason.NATURAL, pos, RandomSource.create(), fish);
+                //? } else {
+                /*fish.getFishEntityTypeDirectly(), level, MobSpawnType.NATURAL, pos, RandomSource.create(), fish);
+                *///? }
         boolean rulesOk = failedRule == null;
 
         String result = fishName + " natural-spawn test at " + pos.toShortString()
@@ -67,7 +83,11 @@ public final class FishingFrenzyDebugCommands {
             return 0;
         }
 
+        //? if >=26.1 {
         CustomBreedableSchoolingFishEntity entity = fish.getFishEntityTypeDirectly().create(level, EntitySpawnReason.NATURAL);
+        //? } else {
+        /*CustomBreedableSchoolingFishEntity entity = fish.getFishEntityTypeDirectly().create(level);
+        *///? }
         if (entity == null) {
             context.getSource().sendFailure(Component.literal(result + "; entity creation unexpectedly failed."));
             return 0;
