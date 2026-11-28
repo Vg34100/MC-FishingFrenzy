@@ -41,6 +41,7 @@ public final class FishingFrenzyForgeClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         DynamicFishSystem.getFishRenderDefinitions().forEach(definition ->
                 event.registerEntityRenderer(definition.getEntityType(), definition::createRenderer));
+        event.registerBlockEntityRenderer(net.vg.fishingfrenzy.registry.ModBlocks.TROPHY_PLAQUE_ENTITY.get(), net.vg.fishingfrenzy.client.TrophyPlaqueRenderer::new);
     }
 
     @SubscribeEvent

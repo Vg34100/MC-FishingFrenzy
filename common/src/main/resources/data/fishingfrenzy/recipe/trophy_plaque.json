@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": "minecraft:stick",
+    "n": "minecraft:gold_nugget",
+    "p": "#minecraft:planks"
+  },
+  "pattern": [
+    "sns",
+    "ppp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishingfrenzy:trophy_plaque"
+  }
+}

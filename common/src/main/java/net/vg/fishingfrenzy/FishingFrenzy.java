@@ -22,6 +22,7 @@ public final class FishingFrenzy {
         net.vg.fishingfrenzy.journal.FishJournal.register();
         dev.architectury.event.events.common.LifecycleEvent.SETUP.register(net.vg.fishingfrenzy.journal.FishJournal::createStats);
         DynamicFishEntityGenerator.init();
+        net.vg.fishingfrenzy.registry.ModBlocks.register();
         ModItems.register();
         DynamicFishEntityGenerator.registerEntityAttributes();
         ModTabRegsitry.register();

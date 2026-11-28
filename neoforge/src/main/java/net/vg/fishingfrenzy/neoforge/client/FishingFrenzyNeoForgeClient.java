@@ -46,6 +46,7 @@ public final class FishingFrenzyNeoForgeClient {
         DynamicFishSystem.getFishRenderDefinitions().forEach(definition ->
                 event.registerEntityRenderer(definition.getEntityType(), definition::createRenderer)
         );
+        event.registerBlockEntityRenderer(net.vg.fishingfrenzy.registry.ModBlocks.TROPHY_PLAQUE_ENTITY.get(), net.vg.fishingfrenzy.client.TrophyPlaqueRenderer::new);
     }
     //? if >=26.1 {
     //? } else {
