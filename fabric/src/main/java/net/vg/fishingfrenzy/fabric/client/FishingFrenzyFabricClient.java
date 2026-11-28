@@ -24,6 +24,8 @@ public final class FishingFrenzyFabricClient implements ClientModInitializer {
         registerLegacyItemColors();
         *///? }
         DynamicFishSystem.registerAllFish();
+        dev.architectury.registry.client.rendering.BlockEntityRendererRegistry.register(
+                net.vg.fishingfrenzy.registry.ModBlocks.TROPHY_PLAQUE_ENTITY.get(), net.vg.fishingfrenzy.client.TrophyPlaqueRenderer::new);
 
     }
     //? if >=26.1 {

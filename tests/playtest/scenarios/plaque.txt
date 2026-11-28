@@ -1,0 +1,57 @@
+# Trophy plaques: hang them, mount fish through the real block use path, take one down.
+world flat
+wait 80
+run time set noon
+run weather clear
+run fill -5 -60 -4 5 -56 -4 minecraft:stripped_spruce_log[axis=x]
+run fill 5 -60 -3 5 -56 0 minecraft:stripped_spruce_log[axis=z]
+run fill -5 -61 -3 4 -61 3 minecraft:spruce_planks
+run setblock -3 -58 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -1 -58 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 1 -58 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 3 -58 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -2 -59 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 0 -59 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 2 -59 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 4 -58 -1 fishingfrenzy:trophy_plaque[facing=west]
+wait 5
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -3 -58 -3 sturgeon
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -1 -58 -3 largemouth_bass
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 1 -58 -3 angler
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 3 -58 -3 rainbow_trout
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -2 -59 -3 lava_eel
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 0 -59 -3 blue_discus
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 2 -59 -3 anchovy
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 4 -58 -1 catfish
+run item replace entity @s weapon.mainhand with fishingfrenzy:trophy_plaque
+wait 20
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -3 -58 -3 sturgeon
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 4 -58 -1 catfish
+hud off
+run tp @s 0.5 -60 2.8 180 8
+wait 30
+screenshot wall
+run tp @s -2.5 -59.4 -1.2 180 -8
+wait 20
+screenshot close_sturgeon
+run tp @s 1.5 -59.4 -1.2 180 -8
+wait 20
+screenshot close_angler
+run tp @s 0.5 -60 -1.4 180 25
+wait 20
+screenshot close_lower_row
+run tp @s 1.6 -59.4 -0.6 -90 -6
+wait 20
+screenshot side_wall
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#take 0 -59 -3
+wait 10
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 0 -59 -3 empty
+run tp @s 0.5 -60 -1.4 180 25
+wait 20
+screenshot taken_down
+hud on
+run item replace entity @s weapon.mainhand with fishingfrenzy:trophy_plaque
+run tp @s 0.5 -60 2.8 180 8
+wait 20
+screenshot hotbar
+quit

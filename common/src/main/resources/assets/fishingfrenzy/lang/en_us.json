@@ -282,5 +282,7 @@
   "tag.item.c.cooked_fishes": "Cooked Fishes",
   "tag.item.forge.raw_fishes": "Raw Fishes",
   "tag.item.forge.cooked_fishes": "Cooked Fishes",
-  "tag.item.fishingfrenzy.fillet_fish": "Fish That Make Fillets"
+  "tag.item.fishingfrenzy.fillet_fish": "Fish That Make Fillets",
+  "block.fishingfrenzy.trophy_plaque": "Trophy Plaque",
+  "item.fishingfrenzy.trophy_plaque": "Trophy Plaque"
 }

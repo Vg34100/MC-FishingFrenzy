@@ -91,7 +91,7 @@ public class DynamicFishSystem {
     );
 
     /** Fish with a textures/entity/<name>_glow.png drawn full-bright on top (like spider eyes). */
-    private static final Set<String> GLOWING_FISH = Set.of("angler", "lava_eel", "magma_slimejack");
+    public static final Set<String> GLOWING_FISH = Set.of("angler", "lava_eel", "magma_slimejack");
 
     public static void registerAllFish() {
         Constants.LOGGER.info("Registering dynamic fish");

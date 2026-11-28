@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": { "model": "fishingfrenzy:block/trophy_plaque" },
+    "facing=west": { "model": "fishingfrenzy:block/trophy_plaque", "y": 90 },
+    "facing=north": { "model": "fishingfrenzy:block/trophy_plaque", "y": 180 },
+    "facing=east": { "model": "fishingfrenzy:block/trophy_plaque", "y": 270 }
+  }
+}
