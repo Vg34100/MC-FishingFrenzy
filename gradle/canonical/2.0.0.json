@@ -1,0 +1,184 @@
+{
+  "origin": "build",
+  "mod_version": "2.0.0",
+  "modrinth_project_id": "nyk5Yv39",
+  "legacy_json_resources": [],
+  "artifacts": [
+    {
+      "target": "1.20.1-fabric",
+      "minecraft_version": "1.20.1",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-1.20.1-2.0.0.jar",
+      "size": 513688,
+      "legacy_json_count": 0,
+      "sha256": "97fc3facaa68b1af246676894a27b4974ad38709ee4ccac428abe7da116621b4",
+      "sha512": "082613a95ed494808a9b4abdbb7cc46ad7e5055f31edf82021a2fff714855e7a41cda96243ce39830a8cf0c5d2f2bf27eb710851cef3de7482952256decc6b0c",
+      "sha1": "b753a3076a9e816637d0c8a0757f1c326f6d09c9"
+    },
+    {
+      "target": "1.20.1-forge",
+      "minecraft_version": "1.20.1",
+      "loader": "forge",
+      "filename": "fishingfrenzy-forge-1.20.1-2.0.0.jar",
+      "size": 523658,
+      "legacy_json_count": 0,
+      "sha256": "2ac303bcdb645d3eb9e01e4301c6eabb0b1c160534038c8a066801bc24d236dc",
+      "sha512": "a99645d498bac075a080ed6182c60692d6a0b89a3482b6ce9de9f8bfe46ef4ffba34b896f81ccfdb150073991e934266913cf733413a2b7a26abc0c1a658abfc",
+      "sha1": "cb0bab60c33e3effceaec53f054f0141b52c244b"
+    },
+    {
+      "target": "1.21-fabric",
+      "minecraft_version": "1.21",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-1.21-2.0.0.jar",
+      "size": 511255,
+      "legacy_json_count": 0,
+      "sha256": "a6e2def36259b4e5e055674e71ac3949cf72a8b4683880d1084f3655b8856326",
+      "sha512": "d756a0109552aa0703372552f7742fd4178e98c466c3c28b7a97d020fc76ae7e1712d0495543ac4dc54bbab634f3c61fa91c7b598288ed435a68c8ded939648c",
+      "sha1": "f9286f8089a7eb4fa526d33e0ce5d35a416c9ef5"
+    },
+    {
+      "target": "1.21-neoforge",
+      "minecraft_version": "1.21",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-1.21-2.0.0.jar",
+      "size": 562318,
+      "legacy_json_count": 0,
+      "sha256": "69913a023d96fdb8c1880fe88bf24238829a34522cb11a40d70b845c10027d91",
+      "sha512": "0ce09f3147b3c76f30581444a53f277cb82fdf9b29891722e5c55366e210a1f5f1481c8925bcb0718c207ae7da3e8480dce207874a8a6a9885dd88b8470f259a",
+      "sha1": "aa155754524fa38085a92d8f06b3225699810f0c"
+    },
+    {
+      "target": "1.21.1-fabric",
+      "minecraft_version": "1.21.1",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-1.21.1-2.0.0.jar",
+      "size": 511258,
+      "legacy_json_count": 0,
+      "sha256": "5febe3f1975f281cfd392656201b1eff00b5f797f829a134fd1333ebdae1f64c",
+      "sha512": "82e67eddba629986206b9a4afebabc5ec4754abb867a0d885a6c45331d1151de8a7142fa964d33678b1aaf02c1215388abc2cf71caa6052e9b7d181942bb8d05",
+      "sha1": "ed42f8154e3414328859df568b7a908517008e6d"
+    },
+    {
+      "target": "1.21.1-neoforge",
+      "minecraft_version": "1.21.1",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-1.21.1-2.0.0.jar",
+      "size": 562322,
+      "legacy_json_count": 0,
+      "sha256": "d7ccb76b5f14d62a453c2075cf1e107f7ee36403d429c349f1aca68df779f54e",
+      "sha512": "489ee1ee89001e79ee83236f4015884a4b9445f8c47da6bd870b702fc4536c15e2ddf0c3046ec91f9efe6ecab9ac381097aa4853ec68dd0d4f71b7479a570942",
+      "sha1": "a341239aef72298785762400bbee3431f27e8373"
+    },
+    {
+      "target": "26.1-fabric",
+      "minecraft_version": "26.1",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-26.1-2.0.0.jar",
+      "size": 555591,
+      "legacy_json_count": 0,
+      "sha256": "74186827c2149318529e696ad74991fd7b8f4ef40c82a27ba0a746ea6752c03e",
+      "sha512": "d7affce6108c32aefd09126e27ee75f1de29dcef7e8ce8637ef6b07a8b4aee91997437728b9d9b04630e7cbedf6e340f7925eb4b4da01e46d03c1714c400e9b9",
+      "sha1": "1c9ec7584f13b6a1f4dc7d67003489b3208abb8c"
+    },
+    {
+      "target": "26.1-neoforge",
+      "minecraft_version": "26.1",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-26.1-2.0.0.jar",
+      "size": 585502,
+      "legacy_json_count": 0,
+      "sha256": "c5a314aa8a262900ff675f27858d797623e9712e6fd8df409b97c089f5346fed",
+      "sha512": "69457c3ea9b2bd08a892bb3a9bd9171b255e6bcdb7f71440b26d03de8e157b5745b165995df4a87cd078e3e9d88515c325e9a0eae4c841dca3b707fb49975615",
+      "sha1": "606bd4954d7e9853745224bbbab186a4ed94079c"
+    },
+    {
+      "target": "26.1.1-fabric",
+      "minecraft_version": "26.1.1",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-26.1.1-2.0.0.jar",
+      "size": 555594,
+      "legacy_json_count": 0,
+      "sha256": "aaba426437d454409ec7585bc3e8343b15e2717c71bba801c61a454ce03a2f23",
+      "sha512": "f48ddc357a3f9713802d77cf84ee4afef9d377fcae163f2ac199517a7216331c06235e592105d5f5d5d766c6d2e6bec9d90fdfd21b4e6a2893d49e0b70a4d253",
+      "sha1": "7f05f5bcd4404e8574977ea9fe605e6ae927a5aa"
+    },
+    {
+      "target": "26.1.1-neoforge",
+      "minecraft_version": "26.1.1",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-26.1.1-2.0.0.jar",
+      "size": 585502,
+      "legacy_json_count": 0,
+      "sha256": "07ca0712ab8cbd411cdd9b8ef23befa8b7982b5077e452cbcd786e36dbd53f51",
+      "sha512": "4d4fe55f06cf48300416468e593265631af3c1981cd0086e90ae8166945fb0dfa7d92f815b5c4ffbc75c83e620e2213b587a7f562b2029ae41caddb7b146b9d9",
+      "sha1": "997fa3d3651ef4ba2609930ab0d49b6e7edddf91"
+    },
+    {
+      "target": "26.1.2-fabric",
+      "minecraft_version": "26.1.2",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-26.1.2-2.0.0.jar",
+      "size": 555594,
+      "legacy_json_count": 0,
+      "sha256": "013caffaa430202a104964e64819deee372229a12389793c913d25ed853e97fc",
+      "sha512": "cb3246c5d794a0f225c54ed78931486e9dae29015fbd2c8aaaa722e84e4a40f86c558dc40d5f24e42fc23b5d9089aa582ed62f0e664992173b492e8aff8e4985",
+      "sha1": "c050981fbda5e43910db6e968e37b81c712386ae"
+    },
+    {
+      "target": "26.1.2-neoforge",
+      "minecraft_version": "26.1.2",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-26.1.2-2.0.0.jar",
+      "size": 587130,
+      "legacy_json_count": 0,
+      "sha256": "045e739840bbec389893f521273b3affb62037989c52fa176e17b021c1380af9",
+      "sha512": "b3e6b4d923bb5394257ee192121ae6df08e044597b59d807460e92fc4f8b7d521060e9dcba38a33c1fba24e477491dec9518b7333cd5b6c4c980ce8087ba7291",
+      "sha1": "a54e24bfa69564f3f49853e54ccb294580608b87"
+    },
+    {
+      "target": "26.2-fabric",
+      "minecraft_version": "26.2",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-26.2-2.0.0.jar",
+      "size": 555831,
+      "legacy_json_count": 0,
+      "sha256": "31c3068c1a8eecb4566a5de69269a347aaf693c23e83607c4bee2a16a55a7c81",
+      "sha512": "535dad51a245beafeb3acdbba1b2454d5a230fee8d82ac7df47b7a46755a099d336c658ffbf5cd08ccbff0317fa01188b690bde137a877e7dabd1743e0071cfb",
+      "sha1": "be45c5ed6b84967869659bd2bdde7e23119e0d35"
+    },
+    {
+      "target": "26.2-neoforge",
+      "minecraft_version": "26.2",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-26.2-2.0.0.jar",
+      "size": 587170,
+      "legacy_json_count": 0,
+      "sha256": "eda947ffc9ff6c615f140b1f6f57c22dbbf37b6bf50f020988181413fd7e5d9f",
+      "sha512": "1f53c26b10b3e48063af4f02835b40e0cbfb9ed69c5601aecfc2b2b4dec8e689eac048daddafca6daad2f05c8f62878f7aa18f9c025f3149445157a67703c606",
+      "sha1": "7c6beef6aa2c84c220120c8945e783ac893ead63"
+    },
+    {
+      "target": "26.3-fabric",
+      "minecraft_version": "26.3",
+      "loader": "fabric",
+      "filename": "fishingfrenzy-fabric-26.3-2.0.0.jar",
+      "size": 556015,
+      "legacy_json_count": 0,
+      "sha256": "74a26f729b03bea1a50c584aa41602dc3774c86409e7f2c1852042c8254057c1",
+      "sha512": "1cf59093c42479ba670c2520f19c9ab66e0b2e29246560e52c79815d699a41be715fa2218f12f16c73fb1db1089ddb74dcda5c16cc8cd451e4b2cf0c0d9c781c",
+      "sha1": "59d898992970b871e4f078a53c25b965d6b8fe4f"
+    },
+    {
+      "target": "26.3-neoforge",
+      "minecraft_version": "26.3",
+      "loader": "neoforge",
+      "filename": "fishingfrenzy-neoforge-26.3-2.0.0.jar",
+      "size": 587184,
+      "legacy_json_count": 0,
+      "sha256": "cbe652d8e5a00391f7c620663510f89e8dfe93ffae2d7217980fbe5b6bcbad34",
+      "sha512": "3866941efdbb6830a5676b8cb2ac4179c9f664e4ab95cdd945badde91ca09c6325fea139a0b5e5cfb88e78c34aeeac6f17c6806f49a62bf757d07899d284038d",
+      "sha1": "6732e492351c4b3d623de56264b380959029873b"
+    }
+  ]
+}

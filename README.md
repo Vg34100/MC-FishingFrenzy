@@ -1,79 +1,75 @@
-Minecraft-FishingFrenzy
-===============
----------------	
+# Fishing Frenzy
 
-## Overview
+A fishing mod with 23 new fish, special rods and baits, a fish journal and trophy plaques. Every fish has its own place, time and weather, so finding them all takes some exploring.
 
-The **FishingFrenzy** Mod for Minecraft introduces a dynamic fishing experience inspired by Stardew Valley and Terraria. This mod adds new fishing rods, baits, and a variety of new fish with unique spawning conditions and fishing loot requirements.
+Works on Minecraft 1.20.1 (Fabric, Forge), 1.21, 1.21.1, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (Fabric, NeoForge). Client and dedicated server.
 
-Works in Minecraft 1.21
+Requires Architectury API, plus Fabric API on Fabric. Mod Menu is optional.
 
-Requires FabricAPI
-Testing compatibility with Fishing Real!?
+## Fish
 
----------------	
+All fish can be caught, spawn naturally, can be bucketed and bred, and drop a matching bait recipe. Most can be cooked and give a small effect when eaten.
 
-## Features
+| Fish | Where | When |
+|---|---|---|
+| Anchovy | oceans, beaches, deserts, badlands | any time |
+| Albacore | warm and cold oceans, beaches | any time |
+| Tuna | warm and cold oceans | any time |
+| Angler | warm and cold oceans | night |
+| Bonefish | warm oceans | day, clear weather |
+| Blue Discus | jungles | any time |
+| Dorado | jungles, rivers | day, clear weather |
+| Bream | freshwater | night |
+| Bullhead | freshwater | any time |
+| Woodskip | freshwater | any time |
+| Walleye | freshwater | dusk to night |
+| Largemouth Bass | freshwater | day |
+| Catfish | freshwater | rain |
+| Carp | rivers, swamps, plains, forests | any time |
+| Sturgeon | rivers | any time |
+| Rainbow Trout | rivers, mountains, forests | day |
+| Eel | swamps, rivers | night, rain |
+| Slimejack | swamps | night, rain |
+| Ice Pip | cold water, icy and snowy biomes | any time |
+| Cobblestone Fish | caves, y -10 to 30 | any time |
+| Void Salmon | deep caves, below y -40 | night, thunder |
+| Lava Eel | nether lava | any time |
+| Magma Slimejack | basalt delta lava | any time |
 
-### Advanced Fishing Mechanics
+The fish journal shows hints for anything you haven't caught yet.
 
-- **Custom Fishing Rods**: New types of fishing rods can be given bait to increase the chances of catching specific fish or change the types of fish you can catch.
-- **Diverse Baits**: Introduces many baits that can increase your lure, luck, or even help you catch multiple fish at once.
-- **Variety of Fish**: Adds a variety of new fish with custom spawning conditions based on y-ranges, biomes, and weather.
+## Rods
 
-### New Fish Class
+- **Deluxe Fishing Rod**: holds bait. Click bait onto it in your inventory, like a bundle.
+- **Nether Fishing Rod**: fishes in lava.
+- **End Fishing Rod**: fishes in the End void.
 
-- **Breedable Fish**: All new fish are a unique kind of fish that can be bred and taunted.
+## Bait
 
-### Configurable Options
+- **General baits**: worm, deluxe, wild, magic, magnet and challenge. They add lure, luck or a chance at extra catches.
+- **Fish bait**: every fish crafts into bait (fish + bone meal) that makes that fish much more likely to bite.
 
-- **Easy Mode**: An easy mode configuration option allows all fish to be found anywhere regardless of their custom conditions.
+## Fish journal
 
-### Note on Early Development
+Tracks every fish you've caught, how many, and your biggest. Uncaught fish show hints on where to look. Filling it unlocks advancements at a quarter, half, three quarters and all of it.
 
-- **Development Status**: This mod is still in early development.
-- **Error Message**: The error `[Render thread/ERROR] (Minecraft) No data fixer registered for bullhead` isn't a problem. It occurs due to the dynamic creation of entities, and I can't figure out how to remove it.
+## Trophy plaque
 
-### Currently Implemented Fish
-- Albacore, Anchovy, Blue Discus, Bream, Bullhead, and Catfish.
+Craft with a stick, a gold nugget and three planks. Hang it on a wall and right-click with a fish to mount it. It shows the fish, its size and who caught it. Right-click with an empty hand to take the fish back.
 
----------------	
+## Settings
 
-## Installation
+There's a settings screen on every loader (Mod Menu on Fabric, the mods list on Forge/NeoForge):
 
-1. Download the **FishingFrenzy** Mod file.
-2. Ensure you have Minecraft Fabric Loader installed.
-3. Place the mod file into your Minecraft `mods` folder.
-4. Start Minecraft using the Fabric profile.
+- turn single fish on or off
+- catch rate and spawn rate
+- lava fishing in the Overworld
+- nether fish cap
 
----------------	
+## Data packs
 
-## Configuration
+Each fish's time, weather, height, catch weight and on/off state lives in `data/fishingfrenzy/fish_rules/<fish>.json` and can be changed with a data pack. Biomes can be changed with biome tags. See [docs/DATAPACKS.md](docs/DATAPACKS.md).
 
-### Mod Configuration File
+## Recipe viewers
 
-- Located in the config folder, the configuration file allows you to customize various aspects of the mod, such as fishing rod properties and bait effects (To be implemented).
-- Easy mode can be enabled through this file to simplify fish spawning conditions.
-
----------------	
-
-## Usage
-
-### Fishing Mechanics
-
-- **Use a Fishing Rod**: Interact with water while holding a fishing rod to start fishing. Equip baits to enhance your fishing experience.
-- **Catching Fish**: Depending on the bait used and the conditions, you may catch different types of fish.
-- **Breeding Fish**: All new fish can be bred, adding a new dimension to the fishing experience.
-
-### Advancements and Statistics
-
-- *To Be Implemented*
-- **Track Your Progress**: Custom advancements and statistics will help you track your fishing achievements and habits.
-
----------------	
-
-## Contributions
-
-Contributions are welcome!
-If you have ideas for new features, optimizations, or bug fixes,
-please feel free to open an issue or submit a pull request in the mod's GitHub repository.
+JEI, EMI and REI show info pages for the fish and items.
