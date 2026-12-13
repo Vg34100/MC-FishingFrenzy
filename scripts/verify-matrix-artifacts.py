@@ -94,7 +94,8 @@ def inspect(matrix, require_canonical=False):
         assert classes and all(name.startswith(PACKAGE) for name in classes), 'Bundled dependency classes'
         assert not any(name.startswith(PACKAGE + 'validation/') for name in classes), 'Bundled gameplay test classes'
         vanilla = {p.relative_to(ROOT / 'common/src/main/resources').as_posix()
-                   for p in (ROOT / 'common/src/main/resources/data/minecraft').rglob('*') if p.is_file()}
+                   for p in (ROOT / 'common/src/main/resources/data').rglob('*')
+                   if p.is_file() and p.relative_to(ROOT / 'common/src/main/resources/data').parts[0] != MOD_ID}
         if nbt:
             renamed = {'recipe': 'recipes', 'advancement': 'advancements', 'loot_table': 'loot_tables',
                        'tags/item': 'tags/items', 'tags/block': 'tags/blocks', 'tags/entity_type': 'tags/entity_types'}
@@ -144,6 +145,9 @@ def inspect(matrix, require_canonical=False):
                 'main': ['net.vg.fishingfrenzy.fabric.FishingFrenzyFabric'],
                 'client': ['net.vg.fishingfrenzy.fabric.client.FishingFrenzyFabricClient'],
                 'modmenu': ['net.vg.fishingfrenzy.fabric.client.FishingFrenzyModMenu'],
+                'jei_mod_plugin': ['net.vg.fishingfrenzy.compat.jei.FishingFrenzyJeiPlugin'],
+                'emi': ['net.vg.fishingfrenzy.compat.emi.FishingFrenzyEmiPlugin'],
+                'rei_client': ['net.vg.fishingfrenzy.compat.rei.FishingFrenzyReiPlugin'],
                 'fabric-datagen': ['net.vg.fishingfrenzy.fabric.data.ModDataGenerator'],
             }
             for key, names in meta['entrypoints'].items():
@@ -226,7 +230,7 @@ def inspect(matrix, require_canonical=False):
                 recipe_id = MOD_ID + ':' + fish + '_bait'
                 recipe = read_json(f'data/{MOD_ID}/{"recipes" if nbt else "recipe"}/{fish}_bait.json')
                 assert recipe['type'] == 'minecraft:crafting_shapeless'
-                assert recipe['ingredients'] == ([{'item': MOD_ID + ':' + fish}] if legacy else [MOD_ID + ':' + fish]), f'Wrong bait ingredient: {fish}'
+                assert recipe['ingredients'] == ([{'item': MOD_ID + ':' + fish}, {'item': 'minecraft:bone_meal'}] if legacy else [MOD_ID + ':' + fish, 'minecraft:bone_meal']), f'Wrong bait ingredient: {fish}'
                 assert recipe['result'] == {('item' if nbt else 'id'): recipe_id, 'count': 2}, f'Wrong bait yield: {fish}'
                 unlock = read_json(f'data/{MOD_ID}/{"advancements" if nbt else "advancement"}/recipes/misc/{fish}_bait.json')
                 assert unlock['rewards']['recipes'] == [recipe_id], f'Wrong bait unlock: {fish}'

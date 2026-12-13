@@ -1,102 +1,35 @@
-# Fishing Frenzy Mod—Fish Details
+# Fishing Frenzy fish
 
-## Defaults
+23 fish. Default rules come from `common/src/main/resources/data/fishingfrenzy/fish_rules/<fish>.json` (time, weather, height, catch weight) and the biomes set in `FishManager.java`. "Freshwater" is the `fishingfrenzy:freshwater_fishing_biomes` tag (rivers, plains, forests, meadows, savannas, cherry groves, oceans and beaches).
 
-- **Breeding item:** Seagrass
-- **Drops:** Itself
+Every fish has an item, a bucket, a spawn egg and a bait (fish + bone meal = 2 bait). Breeding item is seagrass. All can be cooked except Bonefish and Cobblestone Fish.
 
-## Anchovy
+| Fish | Biomes | Time | Weather | Height |
+|---|---|---|---|---|
+| Anchovy | oceans, beaches, deserts, badlands | any | any | any |
+| Albacore | warm and cold oceans, beaches | any | any | any |
+| Tuna | warm and cold oceans | any | any | 0 to 70 |
+| Angler | warm and cold oceans | night | any | 0 to 70 |
+| Bonefish | warm oceans | day | clear | 0 to 70 |
+| Blue Discus | jungles | any | any | any |
+| Dorado | jungles, rivers | day | clear | 0 to 70 |
+| Bream | freshwater | night | any | 0 to 70 |
+| Bullhead | freshwater | any | any | 0 to 70 |
+| Woodskip | freshwater | any | any | 0 to 70 |
+| Walleye | freshwater | 11500 to 23000 | any | 0 to 70 |
+| Largemouth Bass | freshwater | day | any | 0 to 70 |
+| Catfish | freshwater | any | rain | any |
+| Carp | rivers, swamps, plains, forests | any | any | 0 to 70 |
+| Sturgeon | rivers | any | any | 0 to 70 |
+| Rainbow Trout | rivers, mountains, forests | day | any | 0 to 70 |
+| Eel | swamps, rivers | night | rain | 0 to 70 |
+| Slimejack | swamps | night | rain | 0 to 70 |
+| Ice Pip | cold water, icy and snowy biomes | any | any | 0 to 70 |
+| Cobblestone Fish | underground | any | any | -10 to 30 |
+| Void Salmon | underground | night | thunder | below -40 |
+| Lava Eel | nether (lava, Nether rod) | any | any | any |
+| Magma Slimejack | basalt deltas (lava, Nether rod) | any | any | any |
 
-- **Name:** Anchovy
-- **Colors:**
-    - Primary: `#28ccf0`
-    - Secondary: `#93ffb6`
-- **Rarity:** Common (Small)
-- **Biomes:**
-    - Warm Climate
-- **Food Attributes:** Light
-- **Spawn Conditions:**
-    - Y-Range: Any
-    - Weather: Any
-    - Time: Any
+Day is 0 to 12000, night is 12000 to 24000.
 
-## Albacore
-
-- **Name:** Albacore
-- **Colors:**
-    - Primary: `#4391ba`
-    - Secondary: `#296fa2`
-- **Rarity:** Common
-- **Biomes:**
-    - Warm Climate
-- **Food Attributes:** Balanced
-- **Breeding Item:** Anchovy
-- **Spawn Conditions:**
-    - Y-Range: Any
-    - Weather: Any
-    - Time: Any
-
-## Blue Discus
-
-- **Name:** Blue Discus
-- **Colors:**
-    - Primary: `#8bf4c5`
-    - Secondary: `#12e474`
-- **Rarity:** Common
-- **Biomes:**
-    - Jungles
-- **Food Attributes:** Balanced
-- **Spawn Conditions:**
-    - Y-Range: Any
-    - Weather: Any
-    - Time: Any
-
-## Bream
-
-- **Name:** Bream
-- **Colors:**
-    - Primary: `#72b6cd`
-    - Secondary: `#7f80eb`
-- **Rarity:** Common
-- **Biomes:**
-    - Freshwater
-- **Food Attributes:** Balanced
-- **Spawn Conditions:**
-    - Y-Range: Sea Level
-    - Weather: Any
-    - Time: Night
-
-## Bullhead
-
-- **Name:** Bullhead
-- **Colors:**
-    - Primary: `#733d1f`
-    - Secondary: `#8b4828`
-- **Rarity:** Common
-- **Biomes:**
-    - Freshwater
-- **Food Attributes:** Balanced
-- **Spawn Conditions:**
-    - Y-Range: Sea Level
-    - Weather: Any
-    - Time: Any
-
-## Catfish
-
-- **Name:** Catfish
-- **Colors:**
-    - Primary: `#54473c`
-    - Secondary: `#494a4b`
-- **Rarity:** Legendary
-- **Biomes:**
-    - Freshwater
-- **Food Attributes:** Hearty
-- **Status Effects:** 
-  - Regeneration (20% | 50% chance, 150 ticks)
-- **Additional Drops:** String
-- **Behavior:**
-    - Aggressive
-- **Spawn Conditions:**
-    - Y-Range: Any
-    - Weather: Rain
-    - Time: Any4, 
+The End rod fishes the End void and catches End loot rather than these fish.

@@ -1,5 +1,19 @@
 # Release notes
 
+## 2.0.0
+
+- all the fish redrawn, plus 8 new ones: sturgeon, rainbow trout, ice pip, angler, largemouth bass, slimejack, lava eel and magma slimejack
+- every fish has its own biome, time and weather, and they spawn naturally, including cave fish
+- nether rod fishes lava, end rod fishes the void
+- fish journal: tracks what you've caught and your biggest, with hints for the rest
+- trophy plaques to hang your best catch on the wall
+- fish fillets, fish give eat effects again on 26.x
+- settings screen on every loader: turn fish on or off, catch rate and more
+- fish rules can be changed with data packs
+- JEI, EMI and REI info pages
+- bait recipes now need bone meal
+- works on all 16 versions
+
 ## 1.2.3
 
 - Adds Minecraft 1.20.1 support on Fabric and Forge, and Minecraft 26.3 support on Fabric and NeoForge.
