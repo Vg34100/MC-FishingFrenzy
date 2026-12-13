@@ -130,7 +130,6 @@ public final class NetherHooks {
         //    mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
         //    if (!mob.checkSpawnRules(level, net.minecraft.world.entity.MobSpawnType.NATURAL)) { c.merge(k + ":mobrules", 1, Integer::sum); continue; }
         //    if (!mob.checkSpawnObstruction(level)) { c.merge(k + ":obstructed", 1, Integer::sum); continue; }
-        //    if (!net.minecraftforge.event.ForgeEventFactory.checkSpawnPosition(mob, level, net.minecraft.world.entity.MobSpawnType.NATURAL)) { c.merge(k + ":forgeevent", 1, Integer::sum); continue; }
         //    c.merge(k + ":SPAWN", 1, Integer::sum);
         //}
         //Playtest.note("PROBE120 " + c);
