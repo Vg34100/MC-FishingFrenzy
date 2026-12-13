@@ -1,0 +1,524 @@
+# Fishing Frenzy release check: catch, spawn, journal, Nether/End rods, data packs, food, buckets, recipes, plaque.
+world normal 4242
+wait 60
+run gamemode creative
+run tp @s 0 120 0
+wait 60
+run effect give @s fire_resistance infinite 0 true
+run effect give @s night_vision infinite 0 true
+run fill 40 49 -12 63 49 11 minecraft:stone
+run fill 40 50 -12 63 62 11 minecraft:water
+run fill 40 63 -12 63 90 11 minecraft:air
+run fillbiome 40 46 -12 63 72 11 minecraft:river
+run fill -63 49 -12 -40 49 11 minecraft:stone
+run fill -63 50 -12 -40 62 11 minecraft:water
+run fill -63 63 -12 -40 90 11 minecraft:air
+run fillbiome -63 46 -12 -40 72 11 minecraft:swamp
+run fill -12 49 40 11 49 63 minecraft:stone
+run fill -12 50 40 11 62 63 minecraft:water
+run fill -12 63 40 11 90 63 minecraft:air
+run fillbiome -12 46 40 11 72 63 minecraft:warm_ocean
+run fill -12 49 -63 11 49 -40 minecraft:stone
+run fill -12 50 -63 11 62 -40 minecraft:water
+run fill -12 63 -63 11 90 -40 minecraft:air
+run fillbiome -12 46 -63 11 72 -40 minecraft:jungle
+run fill 40 49 40 63 49 63 minecraft:stone
+run fill 40 50 40 63 62 63 minecraft:water
+run fill 40 63 40 63 90 63 minecraft:air
+run fillbiome 40 46 40 63 72 63 minecraft:frozen_river
+run fill -63 49 -63 -40 49 -40 minecraft:stone
+run fill -63 50 -63 -40 62 -40 minecraft:water
+run fill -63 63 -63 -40 90 -40 minecraft:air
+run fillbiome -63 46 -63 -40 72 -40 minecraft:cold_ocean
+run fill 40 -1 -63 63 -1 -40 minecraft:stone
+run fill 40 0 -63 63 12 -40 minecraft:water
+run fillbiome 40 -4 -63 63 22 -40 minecraft:lush_caves
+run fill -63 -59 40 -40 -59 63 minecraft:stone
+run fill -63 -58 40 -40 -46 63 minecraft:water
+run fillbiome -63 -62 40 -40 -36 63 minecraft:deep_dark
+wait 40
+run tp @s 0 120 0
+echo === day-clear
+run time set noon
+run weather clear
+wait 120
+run time set noon
+run kill @e[type=minecraft:cod]
+run kill @e[type=minecraft:salmon]
+run kill @e[type=minecraft:tropical_fish]
+run kill @e[type=minecraft:pufferfish]
+run kill @e[type=minecraft:squid]
+run kill @e[type=minecraft:glow_squid]
+run tp @s 52 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/river 40 50 -12 63 62 11 600
+run tp @s -51 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/swamp -63 50 -12 -40 62 11 600
+run tp @s 0 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/warm_ocean -12 50 40 11 62 63 600
+run tp @s 0 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/jungle -12 50 -63 11 62 -40 600
+run tp @s 52 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/frozen_river 40 50 40 63 62 63 600
+run tp @s -51 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/cold_ocean -63 50 -63 -40 62 -40 600
+run tp @s 52 6 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/lush_cave 40 0 -63 63 12 -40 600
+run tp @s -51 -52 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn day-clear/deep_dark -63 -58 40 -40 -46 63 600
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/river/vanilla vanilla 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/river/vanilla 52 60 0 16
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/river/deluxe deluxe 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/river/deluxe 52 60 0 16
+run tp @s 0 62 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/jungle/vanilla vanilla 0 60 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/jungle/vanilla 0 60 -51 16
+run tp @s 0 62 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/jungle/deluxe deluxe 0 60 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/jungle/deluxe 0 60 -51 16
+run tp @s 0 62 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/warm_ocean/vanilla vanilla 0 60 52 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/warm_ocean/vanilla 0 60 52 16
+run tp @s 0 62 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/warm_ocean/deluxe deluxe 0 60 52 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/warm_ocean/deluxe 0 60 52 16
+run tp @s 52 12 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/lush_cave/vanilla vanilla 52 10 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/lush_cave/vanilla 52 10 -51 16
+run tp @s 52 12 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel day-clear/lush_cave/deluxe deluxe 52 10 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather day-clear/lush_cave/deluxe 52 10 -51 16
+run tp @s 0 120 0
+echo === dusk-clear
+run time set 12000
+run weather clear
+wait 120
+run time set 12000
+run kill @e[type=minecraft:cod]
+run kill @e[type=minecraft:salmon]
+run kill @e[type=minecraft:tropical_fish]
+run kill @e[type=minecraft:pufferfish]
+run kill @e[type=minecraft:squid]
+run kill @e[type=minecraft:glow_squid]
+run tp @s 52 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/river 40 50 -12 63 62 11 600
+run tp @s -51 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/swamp -63 50 -12 -40 62 11 600
+run tp @s 0 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/warm_ocean -12 50 40 11 62 63 600
+run tp @s 0 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/jungle -12 50 -63 11 62 -40 600
+run tp @s 52 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/frozen_river 40 50 40 63 62 63 600
+run tp @s -51 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/cold_ocean -63 50 -63 -40 62 -40 600
+run tp @s 52 6 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/lush_cave 40 0 -63 63 12 -40 600
+run tp @s -51 -52 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn dusk-clear/deep_dark -63 -58 40 -40 -46 63 600
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel dusk-clear/river/vanilla vanilla 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather dusk-clear/river/vanilla 52 60 0 16
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel dusk-clear/river/deluxe deluxe 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather dusk-clear/river/deluxe 52 60 0 16
+run tp @s 0 120 0
+echo === night-rain
+run time set midnight
+run weather rain
+wait 120
+run time set midnight
+run kill @e[type=minecraft:cod]
+run kill @e[type=minecraft:salmon]
+run kill @e[type=minecraft:tropical_fish]
+run kill @e[type=minecraft:pufferfish]
+run kill @e[type=minecraft:squid]
+run kill @e[type=minecraft:glow_squid]
+run tp @s 52 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/river 40 50 -12 63 62 11 600
+run tp @s -51 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/swamp -63 50 -12 -40 62 11 600
+run tp @s 0 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/warm_ocean -12 50 40 11 62 63 600
+run tp @s 0 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/jungle -12 50 -63 11 62 -40 600
+run tp @s 52 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/frozen_river 40 50 40 63 62 63 600
+run tp @s -51 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/cold_ocean -63 50 -63 -40 62 -40 600
+run tp @s 52 6 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/lush_cave 40 0 -63 63 12 -40 600
+run tp @s -51 -52 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-rain/deep_dark -63 -58 40 -40 -46 63 600
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/river/vanilla vanilla 52 60 0 1500
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/river/vanilla 52 60 0 16
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/river/deluxe deluxe 52 60 0 1500
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/river/deluxe 52 60 0 16
+run tp @s -51 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/swamp/vanilla vanilla -51 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/swamp/vanilla -51 60 0 16
+run tp @s -51 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/swamp/deluxe deluxe -51 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/swamp/deluxe -51 60 0 16
+run tp @s -51 62 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/cold_ocean/vanilla vanilla -51 60 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/cold_ocean/vanilla -51 60 -51 16
+run tp @s -51 62 -37
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/cold_ocean/deluxe deluxe -51 60 -51 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/cold_ocean/deluxe -51 60 -51 16
+run tp @s 52 62 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/frozen_river/vanilla vanilla 52 60 52 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/frozen_river/vanilla 52 60 52 16
+run tp @s 52 62 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-rain/frozen_river/deluxe deluxe 52 60 52 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-rain/frozen_river/deluxe 52 60 52 16
+run tp @s 0 120 0
+echo === night-thunder
+run time set midnight
+run weather thunder
+wait 120
+run time set midnight
+run kill @e[type=minecraft:cod]
+run kill @e[type=minecraft:salmon]
+run kill @e[type=minecraft:tropical_fish]
+run kill @e[type=minecraft:pufferfish]
+run kill @e[type=minecraft:squid]
+run kill @e[type=minecraft:glow_squid]
+run tp @s 52 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/river 40 50 -12 63 62 11 600
+run tp @s -51 56 30
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/swamp -63 50 -12 -40 62 11 600
+run tp @s 0 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/warm_ocean -12 50 40 11 62 63 600
+run tp @s 0 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/jungle -12 50 -63 11 62 -40 600
+run tp @s 52 56 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/frozen_river 40 50 40 63 62 63 600
+run tp @s -51 56 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/cold_ocean -63 50 -63 -40 62 -40 600
+run tp @s 52 6 -21
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/lush_cave 40 0 -63 63 12 -40 600
+run tp @s -51 -52 82
+wait 2
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn night-thunder/deep_dark -63 -58 40 -40 -46 63 600
+run tp @s -51 -46 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-thunder/deep_dark/vanilla vanilla -51 -48 52 600
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-thunder/deep_dark/vanilla -51 -48 52 16
+run tp @s -51 -46 66
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-thunder/deep_dark/deluxe deluxe -51 -48 52 600
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-thunder/deep_dark/deluxe -51 -48 52 16
+run tp @s -51 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-thunder/swamp/vanilla vanilla -51 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-thunder/swamp/vanilla -51 60 0 16
+run tp @s -51 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel night-thunder/swamp/deluxe deluxe -51 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather night-thunder/swamp/deluxe -51 60 0 16
+run tp @s 0 120 0
+run time set noon
+run weather clear
+run execute in minecraft:the_nether run forceload add -16 -40 80 40
+run execute in minecraft:the_nether run tp @s 30 120 12
+wait 40
+run execute in minecraft:the_nether run fill -1 99 -1 24 106 24 minecraft:polished_blackstone
+run execute in minecraft:the_nether run fill -1 104 -9 24 118 -2 minecraft:air
+run execute in minecraft:the_nether run fill 0 100 0 23 106 23 minecraft:lava
+run execute in minecraft:the_nether run fill -1 107 -1 24 118 24 minecraft:air
+run execute in minecraft:the_nether run fillbiome -1 96 -1 24 118 24 minecraft:nether_wastes
+run execute in minecraft:the_nether run fill 39 99 -1 64 106 24 minecraft:polished_blackstone
+run execute in minecraft:the_nether run fill 39 104 -9 64 118 -2 minecraft:air
+run execute in minecraft:the_nether run fill 40 100 0 63 106 23 minecraft:lava
+run execute in minecraft:the_nether run fill 39 107 -1 64 118 24 minecraft:air
+run execute in minecraft:the_nether run fillbiome 39 96 -1 64 118 24 minecraft:basalt_deltas
+wait 20
+run execute in minecraft:the_nether run tp @s 12 110 -20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn wastes 0 100 0 23 106 23 600
+run execute in minecraft:the_nether run tp @s 52 110 -20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#spawn deltas 40 100 0 63 106 23 3000 magma_slimejack
+run execute in minecraft:the_nether run summon fishingfrenzy:lava_eel 12 106 12
+run execute in minecraft:the_nether run summon fishingfrenzy:lava_eel 52 106 12
+run execute in minecraft:the_nether run summon fishingfrenzy:magma_slimejack 52 106 10
+run execute in minecraft:the_nether run summon fishingfrenzy:magma_slimejack 55 106 14
+run execute in minecraft:the_nether run fill 50 109 -6 54 109 -3 minecraft:glass
+run execute in minecraft:the_nether run tp @s 52 110 -4 0 38
+hud off
+wait 100
+screenshot lava_fish
+hud on
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#alive lava_fish_live 52 106 12 16 2
+run gamemode survival
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#bucket lava_bucket minecraft:lava_bucket fishingfrenzy:magma_slimejack_bucket 52 106 12 20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#bucket lava_bucket_eel minecraft:lava_bucket fishingfrenzy:lava_eel_bucket 12 106 12 20
+run gamemode creative
+run execute in minecraft:the_nether run fill 10 109 -6 14 109 -3 minecraft:glass
+run execute in minecraft:the_nether run tp @s 12 110 -4 0 30
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel wastes nether 12 106.9 1 200
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather wastes 12 107 1 16
+run execute in minecraft:the_nether run tp @s 52 110 -4 0 30
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel deltas nether 52 106.9 1 200
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather deltas 52 107 1 16
+run execute in minecraft:the_end run forceload add -16 290 16 310
+wait 20
+run execute in minecraft:the_end run fill -1 69 299 1 69 301 minecraft:obsidian
+run execute in minecraft:the_end run tp @s 0 70 300 180 50
+wait 40
+server net.vg.fishingfrenzy.playtest.RodHooks#cast end 0 70 295
+wait 30
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+hud off
+screenshot end_void
+hud on
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+wait 10
+server net.vg.fishingfrenzy.playtest.RodHooks#poll
+server net.vg.fishingfrenzy.playtest.RodHooks#report end-void
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather end 0 70 300 16
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch end_catch end ANY -
+run execute in minecraft:overworld run tp @s 52 62 30
+wait 40
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#verdict
+wait 5
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok catch
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok spawn
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok journal
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok end_catch
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel builtin deluxe 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather builtin 52 60 0 16
+server net.vg.fishingfrenzy.playtest.DataHooks#pack
+run reload
+wait 60
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel pack deluxe 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather pack 52 60 0 16
+server net.vg.fishingfrenzy.playtest.DataHooks#unpack
+run reload
+wait 60
+run tp @s 52 62 14
+wait 5
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel restored deluxe 52 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather restored 52 60 0 16
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch dp_builtin_bullhead builtin HAS fishingfrenzy:bullhead
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch dp_pack_no_bullhead pack LACKS fishingfrenzy:bullhead
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch dp_pack_discus pack HAS fishingfrenzy:blue_discus
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch dp_restored_bullhead restored HAS fishingfrenzy:bullhead
+wait 5
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_builtin_bullhead
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_pack_no_bullhead
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_pack_discus
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_restored_bullhead
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_fish fishingfrenzy:dorado
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_lava_eel_fx fishingfrenzy:lava_eel
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_fillet fishingfrenzy:cooked_fish_fillet
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#recipes nether_fishing_rod end_fishing_rod deluxe_fishing_rod fish_journal trophy_plaque raw_fish_fillet cooked_fish_fillet_from_smelting magnet
+wait 5
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_fish
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_lava_eel_fx
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_fillet
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok recipes
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_fish_live
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_bucket
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_bucket_eel
+run fill -5 150 -4 5 154 -4 minecraft:stripped_spruce_log[axis=x]
+run fill -5 149 -3 5 149 3 minecraft:spruce_planks
+run fill -5 150 -3 5 156 3 minecraft:air
+run setblock -3 152 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -1 152 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 1 152 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 3 152 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -2 151 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 0 151 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 2 151 -3 fishingfrenzy:trophy_plaque[facing=south]
+wait 5
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -3 152 -3 sturgeon
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -1 152 -3 largemouth_bass
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 1 152 -3 angler
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 3 152 -3 rainbow_trout
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -2 151 -3 lava_eel
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 0 151 -3 blue_discus
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 2 151 -3 void_salmon
+wait 20
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -3 152 -3 sturgeon
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 2 151 -3 void_salmon
+run time set noon
+hud off
+run tp @s 0.5 150 2.8 180 8
+wait 40
+screenshot plaques
+server net.vg.fishingfrenzy.playtest.PlaqueHooks#take 0 151 -3
+wait 10
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 0 151 -3 empty
+run clear @s
+run give @s fishingfrenzy:fish_journal
+client net.vg.fishingfrenzy.playtest.JournalHooks#open
+wait 40
+screenshot journal
+client net.vg.fishingfrenzy.playtest.JournalHooks#select 20
+wait 10
+screenshot journal_lava
+screen close
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot settings
+screen close
+quit

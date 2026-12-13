@@ -1,0 +1,45 @@
+# Fishing Frenzy release extras: rod enchanting, per-fish switches, catch rate, journal milestones.
+world flat
+wait 60
+run gamerule doMobSpawning false
+run fill -9 56 -9 9 62 9 minecraft:stone
+run fill -8 57 -8 8 62 8 minecraft:water
+run fillbiome -16 50 -16 16 70 16 minecraft:river
+run time set noon
+run weather clear
+run tp @s 0 64 14
+wait 40
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#enchantable rods fishingfrenzy:deluxe_fishing_rod fishingfrenzy:nether_fishing_rod fishingfrenzy:end_fishing_rod minecraft:fishing_rod
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel normal deluxe 0 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather normal 0 60 0 20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch catch_normal normal ANYFISH -
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set catch 0
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel catch0 deluxe 0 60 0 300
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather catch0 0 60 0 20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch catch_rate_0 catch0 NOFISH -
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set catch 1
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:sturgeon false
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel nosturgeon deluxe 0 60 0 400
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather nosturgeon 0 60 0 20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch fish_switch_off nosturgeon LACKS fishingfrenzy:sturgeon
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set fish:sturgeon true
+server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel sturgeonback deluxe 0 60 0 400
+wait 4
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#gather sturgeonback 0 60 0 20
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#batch fish_switch_on sturgeonback HAS fishingfrenzy:sturgeon
+server net.vg.fishingfrenzy.playtest.ReleaseHooks#milestones
+wait 10
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok rods
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok catch_normal
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok catch_rate_0
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok fish_switch_off
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok fish_switch_on
+expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok milestones
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#open
+wait 30
+screenshot journal_full
+quit
