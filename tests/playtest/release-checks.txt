@@ -1,0 +1,3 @@
+# Release playtests run by publish:preflight (real clicks and keys).
+release-check.txt
+journal-click.txt

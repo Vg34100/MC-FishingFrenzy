@@ -49,7 +49,7 @@ public final class NetherHooks {
         var list = level.getEntitiesOfClass(CustomBreedableSchoolingFishEntity.class, new AABB(x - r, y - r, z - r, x + r, y + r, z + r), e -> true);
         if (list.isEmpty()) { Playtest.note("BUCKET " + a[0] + " no fish"); return; }
         CustomBreedableSchoolingFishEntity f = list.get(0);
-        var result = f.mobInteract(player, InteractionHand.MAIN_HAND);
+        var result = f.mobInteract(player, InteractionHand.MAIN_HAND); // playtest-allow: not in a release check (nether.txt dev scenario); the release check buckets lava fish with real clicks
         Playtest.note("BUCKET " + a[0] + " on " + BuiltInRegistries.ENTITY_TYPE.getKey(f.getType()).getPath() + " -> " + result
                 + " hand=" + BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()) + " fishRemoved=" + f.isRemoved());
     }
@@ -63,7 +63,7 @@ public final class NetherHooks {
         int food = 0;
         for (int i = 0; i < n; i++) {
             player.getFoodData().setFoodLevel(0);
-            new ItemStack(item(a[0])).finishUsingItem(level, player);
+            new ItemStack(item(a[0])).finishUsingItem(level, player); // playtest-allow: not in a release check (nether.txt dev scenario); the release check eats with real clicks
             food = player.getFoodData().getFoodLevel();
         }
         Map<String, Integer> effects = new TreeMap<>();

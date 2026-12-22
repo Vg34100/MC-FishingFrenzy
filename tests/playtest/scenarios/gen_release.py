@@ -3,6 +3,7 @@ H = "server net.vg.fishingfrenzy.playtest.FishSpawnHooks#"
 R = "server net.vg.fishingfrenzy.playtest.ReleaseHooks#"
 E = "expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok "
 P = "net.vg.fishingfrenzy.playtest.PlaqueHooks#"
+F = "net.vg.fishingfrenzy.playtest.RealHooks#"
 N = "run execute in minecraft:the_nether run "
 pools = {  # name: biome, x1, z1, y1, y2
     "river": ("river", 40, -12, 50, 62),
@@ -67,10 +68,7 @@ L += [N + "forceload add -16 -40 80 40", N + "tp @s 30 120 12", "wait 40",
       N + "summon fishingfrenzy:magma_slimejack 52 106 10", N + "summon fishingfrenzy:magma_slimejack 55 106 14",
       N + "fill 50 109 -6 54 109 -3 minecraft:glass", N + "tp @s 52 110 -4 0 38", "hud off", "wait 100",
       "screenshot lava_fish", "hud on",
-      R + "alive lava_fish_live 52 106 12 16 2", "run gamemode survival",
-      R + "bucket lava_bucket minecraft:lava_bucket fishingfrenzy:magma_slimejack_bucket 52 106 12 20",
-      R + "bucket lava_bucket_eel minecraft:lava_bucket fishingfrenzy:lava_eel_bucket 12 106 12 20",
-      "run gamemode creative",
+      R + "alive lava_fish_live 52 106 12 16 2",
       N + "fill 10 109 -6 14 109 -3 minecraft:glass", N + "tp @s 12 110 -4 0 30",
       H + "reel wastes nether 12 106.9 1 200", "wait 4", R + "gather wastes 12 107 1 16",
       N + "tp @s 52 110 -4 0 30",
@@ -100,11 +98,43 @@ L += [R + "batch dp_builtin_bullhead builtin HAS fishingfrenzy:bullhead",
       R + "batch dp_restored_bullhead restored HAS fishingfrenzy:bullhead", "wait 5",
       E + "dp_builtin_bullhead", E + "dp_pack_no_bullhead", E + "dp_pack_discus", E + "dp_restored_bullhead"]
 # --- food and recipes
-L += [R + "eat eat_fish fishingfrenzy:dorado", R + "eat eat_lava_eel_fx fishingfrenzy:lava_eel",
-      R + "eat eat_fillet fishingfrenzy:cooked_fish_fillet",
-      R + "recipes nether_fishing_rod end_fishing_rod deluxe_fishing_rod fish_journal trophy_plaque raw_fish_fillet cooked_fish_fillet_from_smelting magnet",
-      "wait 5", E + "eat_fish", E + "eat_lava_eel_fx", E + "eat_fillet", E + "recipes",
-      E + "lava_fish_live", E + "lava_bucket", E + "lava_bucket_eel"]
+L += [R + "recipes nether_fishing_rod end_fishing_rod deluxe_fishing_rod fish_journal trophy_plaque raw_fish_fillet cooked_fish_fillet_from_smelting magnet",
+      "wait 5", E + "recipes", E + "lava_fish_live"]
+# --- real play: every action below is a real click on the game window (cast, reel, bucket, eat)
+cx, cy, cz = centre("river")
+L += ["echo === real play", "run time set noon", "run weather clear", "run clear @s", "run gamemode survival",
+      "run fill 51 62 12 53 62 14 minecraft:glass", "run fill 51 63 12 53 68 14 minecraft:air", "run tp @s 52.5 63 13.5 180 30", "wait 40"]
+for rod in ("minecraft:fishing_rod", "fishingfrenzy:deluxe_fishing_rod"):
+    L += ["run clear @s", f"run item replace entity @s weapon.mainhand with {rod}", "wait 5", "aim 52.5 62.6 6.5", "wait 3",
+          "click right", "wait 40", f"expect {F}casting yes", f"waitfor 1800 {F}biting", "click right", "wait 60",
+          f"expect {F}casting no", f"expect {F}caught"]
+# Nether rod in lava, and both lava fish scooped with a lava bucket
+L += ["run clear @s", N + "tp @s 12 110 -4 0 30", "wait 40",
+      "run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod", "wait 5", "aim 12.5 106.6 3.5", "wait 3",
+      "click right", "wait 40", f"expect {F}casting yes", f"waitfor 2400 {F}biting", "click right", "wait 60", f"expect {F}caught"]
+for i, fish in enumerate(("magma_slimejack", "lava_eel")):
+    x = 30 + i * 6
+    L += [N + f"fill {x - 1} 117 29 {x + 1} 120 33 minecraft:polished_blackstone", N + f"fill {x} 120 29 {x} 122 30 minecraft:air",
+          N + f"setblock {x} 120 31 minecraft:lava", N + f"fill {x - 1} 121 29 {x + 1} 123 33 minecraft:air",
+          N + f"fill {x - 1} 120 32 {x + 1} 120 33 minecraft:polished_blackstone",
+          N + f"tp @s {x}.5 121 28.5 0 40", N + f"summon fishingfrenzy:{fish} {x}.5 120.2 31.5 {{NoAI:1b}}", "wait 20",
+          "run clear @s", "run item replace entity @s weapon.mainhand with minecraft:lava_bucket", "wait 3",
+          f"aim @{F}nearest fishingfrenzy:{fish} 6", "wait 3", "click right", "wait 10", f"expect {F}hand fishingfrenzy:{fish}_bucket"]
+# eating: hungry, food in hand, hold right click until it is eaten
+# a platform (survival players fall); the chunk only loads once the player is there, so arrive in creative first
+L += ["run gamemode creative", "run execute in minecraft:overworld run tp @s 0.5 120 0.5", "wait 20",
+      "run fill -1 119 -1 1 119 1 minecraft:glass", "run fill -1 120 -1 1 122 1 minecraft:air",
+      "run tp @s 0.5 120 0.5", "run gamemode survival", "wait 20"]
+for food in ("fishingfrenzy:dorado", "fishingfrenzy:cooked_fish_fillet"):
+    L += [f"server {F}hungry 2", "run clear @s", f"run item replace entity @s weapon.mainhand with {food}", "wait 5",
+          "look 0 -90", "hold right", "wait 50", "release right", "wait 5", f"expect {F}food 3"]
+# lava eel: fire resistance is a 50% chance per eat, so eat up to 8 for real and expect it at least once
+L += ["run effect clear @s"]
+for i in range(8):
+    L += [f"server {F}hungry 2", "run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel", "wait 3",
+          "hold right", "wait 50", "release right", "wait 3"]
+L += [f"expect {F}effect minecraft:fire_resistance", "run effect give @s fire_resistance infinite 0 true",
+      "run effect give @s night_vision infinite 0 true", "run clear @s", "run gamemode creative"]
 # --- trophy plaques, in the air above spawn
 L += ["run fill -5 150 -4 5 154 -4 minecraft:stripped_spruce_log[axis=x]", "run fill -5 149 -3 5 149 3 minecraft:spruce_planks",
       "run fill -5 150 -3 5 156 3 minecraft:air"]
@@ -113,16 +143,25 @@ for i, (x, fish) in enumerate([(-3, "sturgeon"), (-1, "largemouth_bass"), (1, "a
 for x, fish in [(-2, "lava_eel"), (0, "blue_discus"), (2, "void_salmon")]:
     L.append(f"run setblock {x} 151 -3 fishingfrenzy:trophy_plaque[facing=south]")
 L.append("wait 5")
+# real right clicks: stand in front, fish in hand, aim at the plaque, click right
+# within the 4.5-block reach a survival player has
+L += ["run gamemode survival", "run tp @s 0.5 150 -0.5 180 0", "wait 10"]
 for x, y, fish in [(-3, 152, "sturgeon"), (-1, 152, "largemouth_bass"), (1, 152, "angler"), (3, 152, "rainbow_trout"),
                    (-2, 151, "lava_eel"), (0, 151, "blue_discus"), (2, 151, "void_salmon")]:
-    L.append(f"server {P}mount {x} {y} -3 {fish}")
-L += ["wait 20", f"expect {P}holds -3 152 -3 sturgeon", f"expect {P}holds 2 151 -3 void_salmon",
-      "run time set noon", "hud off", "run tp @s 0.5 150 2.8 180 8", "wait 40", "screenshot plaques",
-      f"server {P}take 0 151 -3", "wait 10", f"expect {P}holds 0 151 -3 empty"]
+    L += [f"server {F}record {fish}", f"run item replace entity @s weapon.mainhand with fishingfrenzy:{fish}", "wait 2",
+          f"aim {x + 0.5} {y + 0.5} -2.95", "wait 3", "click right", "wait 5"]
+L += ["wait 20", f"expect {P}holds -3 152 -3 sturgeon", f"expect {P}holds 2 151 -3 void_salmon", f"expect {P}holds 1 152 -3 angler",
+      "run time set noon", "hud off", "run tp @s 0.5 150 2.8 180 8", "wait 40", "screenshot plaques", "hud on",
+      "run tp @s 0.5 150 -0.5 180 0", "run item replace entity @s weapon.mainhand with minecraft:air", "wait 5",
+      "aim 0.5 151.5 -2.95", "wait 3", "click right", "wait 10", f"expect {P}holds 0 151 -3 empty", "run gamemode creative"]
 # --- journal and settings screens
-L += ["run clear @s", "run give @s fishingfrenzy:fish_journal", "client net.vg.fishingfrenzy.playtest.JournalHooks#open", "wait 40",
-      "screenshot journal", "client net.vg.fishingfrenzy.playtest.JournalHooks#select 20", "wait 10", "screenshot journal_lava",
-      "screen close", "client net.vg.fishingfrenzy.playtest.JournalHooks#settings", "wait 20", "screenshot settings", "screen close",
+J = "net.vg.fishingfrenzy.playtest.JournalHooks#"
+L += ["run clear @s", "run item replace entity @s weapon.mainhand with fishingfrenzy:fish_journal", "look 0 -90", "wait 5",
+      "click right", "wait 40", f"expect {J}isOpen yes", f"expect {J}selected 0", "screenshot journal",
+      "sounds clear", f"click left @{J}slot 20", "wait 10", f"expect {J}selected 20", "heard minecraft:item.book.page_turn",
+      "screenshot journal_lava", f"click left @{J}slot 4", "wait 5", f"expect {J}selected 4",
+      f"click right @{J}slot 9", "wait 5", f"expect {J}selected 4",
+      "press escape", "wait 10", f"expect {J}isOpen no",
       "quit"]
 import os
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "release-check.txt"), "w").write("\n".join(L) + "\n")

@@ -1,0 +1,26 @@
+# Journal with real input: right-click the journal in hand, left-click fish slots, Escape to close.
+world flat
+wait 40
+run clear @s
+run give @s fishingfrenzy:fish_journal
+look 0 -90
+click right
+wait 20
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen yes
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 0
+sounds clear
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 3
+wait 5
+screenshot journal_slot3
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 3
+heard minecraft:item.book.page_turn
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 20
+click right @net.vg.fishingfrenzy.playtest.JournalHooks#slot 7
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 20
+press escape
+wait 10
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen no
+quit

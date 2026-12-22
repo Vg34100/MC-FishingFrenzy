@@ -52,7 +52,7 @@ public final class RodHooks {
         if (hook == null) { Playtest.note("POLL no hook"); drop(player); return; }
         if (((FishingHookAccessor) hook).getNibble() > 0) {
             bites++;
-            hook.retrieve(player.getMainHandItem());
+            hook.retrieve(player.getMainHandItem()); // playtest-allow: odds: End/void catch batch; real casts and reels are in the release real-play section
             drop(player);
         }
     }

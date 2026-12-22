@@ -323,10 +323,6 @@ wait 100
 screenshot lava_fish
 hud on
 server net.vg.fishingfrenzy.playtest.ReleaseHooks#alive lava_fish_live 52 106 12 16 2
-run gamemode survival
-server net.vg.fishingfrenzy.playtest.ReleaseHooks#bucket lava_bucket minecraft:lava_bucket fishingfrenzy:magma_slimejack_bucket 52 106 12 20
-server net.vg.fishingfrenzy.playtest.ReleaseHooks#bucket lava_bucket_eel minecraft:lava_bucket fishingfrenzy:lava_eel_bucket 12 106 12 20
-run gamemode creative
 run execute in minecraft:the_nether run fill 10 109 -6 14 109 -3 minecraft:glass
 run execute in minecraft:the_nether run tp @s 12 110 -4 0 30
 server net.vg.fishingfrenzy.playtest.FishSpawnHooks#reel wastes nether 12 106.9 1 200
@@ -467,18 +463,181 @@ expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_builtin_bullhead
 expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_pack_no_bullhead
 expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_pack_discus
 expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok dp_restored_bullhead
-server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_fish fishingfrenzy:dorado
-server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_lava_eel_fx fishingfrenzy:lava_eel
-server net.vg.fishingfrenzy.playtest.ReleaseHooks#eat eat_fillet fishingfrenzy:cooked_fish_fillet
 server net.vg.fishingfrenzy.playtest.ReleaseHooks#recipes nether_fishing_rod end_fishing_rod deluxe_fishing_rod fish_journal trophy_plaque raw_fish_fillet cooked_fish_fillet_from_smelting magnet
 wait 5
-expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_fish
-expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_lava_eel_fx
-expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok eat_fillet
 expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok recipes
 expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_fish_live
-expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_bucket
-expect net.vg.fishingfrenzy.playtest.ReleaseHooks#ok lava_bucket_eel
+echo === real play
+run time set noon
+run weather clear
+run clear @s
+run gamemode survival
+run fill 51 62 12 53 62 14 minecraft:glass
+run fill 51 63 12 53 68 14 minecraft:air
+run tp @s 52.5 63 13.5 180 30
+wait 40
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:fishing_rod
+wait 5
+aim 52.5 62.6 6.5
+wait 3
+click right
+wait 40
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting yes
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting no
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
+run clear @s
+run item replace entity @s weapon.mainhand with fishingfrenzy:deluxe_fishing_rod
+wait 5
+aim 52.5 62.6 6.5
+wait 3
+click right
+wait 40
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting yes
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting no
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
+run clear @s
+run execute in minecraft:the_nether run tp @s 12 110 -4 0 30
+wait 40
+run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod
+wait 5
+aim 12.5 106.6 3.5
+wait 3
+click right
+wait 40
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting yes
+waitfor 2400 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
+run execute in minecraft:the_nether run fill 29 117 29 31 120 33 minecraft:polished_blackstone
+run execute in minecraft:the_nether run fill 30 120 29 30 122 30 minecraft:air
+run execute in minecraft:the_nether run setblock 30 120 31 minecraft:lava
+run execute in minecraft:the_nether run fill 29 121 29 31 123 33 minecraft:air
+run execute in minecraft:the_nether run fill 29 120 32 31 120 33 minecraft:polished_blackstone
+run execute in minecraft:the_nether run tp @s 30.5 121 28.5 0 40
+run execute in minecraft:the_nether run summon fishingfrenzy:magma_slimejack 30.5 120.2 31.5 {NoAI:1b}
+wait 20
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:lava_bucket
+wait 3
+aim @net.vg.fishingfrenzy.playtest.RealHooks#nearest fishingfrenzy:magma_slimejack 6
+wait 3
+click right
+wait 10
+expect net.vg.fishingfrenzy.playtest.RealHooks#hand fishingfrenzy:magma_slimejack_bucket
+run execute in minecraft:the_nether run fill 35 117 29 37 120 33 minecraft:polished_blackstone
+run execute in minecraft:the_nether run fill 36 120 29 36 122 30 minecraft:air
+run execute in minecraft:the_nether run setblock 36 120 31 minecraft:lava
+run execute in minecraft:the_nether run fill 35 121 29 37 123 33 minecraft:air
+run execute in minecraft:the_nether run fill 35 120 32 37 120 33 minecraft:polished_blackstone
+run execute in minecraft:the_nether run tp @s 36.5 121 28.5 0 40
+run execute in minecraft:the_nether run summon fishingfrenzy:lava_eel 36.5 120.2 31.5 {NoAI:1b}
+wait 20
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:lava_bucket
+wait 3
+aim @net.vg.fishingfrenzy.playtest.RealHooks#nearest fishingfrenzy:lava_eel 6
+wait 3
+click right
+wait 10
+expect net.vg.fishingfrenzy.playtest.RealHooks#hand fishingfrenzy:lava_eel_bucket
+run gamemode creative
+run execute in minecraft:overworld run tp @s 0.5 120 0.5
+wait 20
+run fill -1 119 -1 1 119 1 minecraft:glass
+run fill -1 120 -1 1 122 1 minecraft:air
+run tp @s 0.5 120 0.5
+run gamemode survival
+wait 20
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run clear @s
+run item replace entity @s weapon.mainhand with fishingfrenzy:dorado
+wait 5
+look 0 -90
+hold right
+wait 50
+release right
+wait 5
+expect net.vg.fishingfrenzy.playtest.RealHooks#food 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run clear @s
+run item replace entity @s weapon.mainhand with fishingfrenzy:cooked_fish_fillet
+wait 5
+look 0 -90
+hold right
+wait 50
+release right
+wait 5
+expect net.vg.fishingfrenzy.playtest.RealHooks#food 3
+run effect clear @s
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+server net.vg.fishingfrenzy.playtest.RealHooks#hungry 2
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 3
+hold right
+wait 50
+release right
+wait 3
+expect net.vg.fishingfrenzy.playtest.RealHooks#effect minecraft:fire_resistance
+run effect give @s fire_resistance infinite 0 true
+run effect give @s night_vision infinite 0 true
+run clear @s
+run gamemode creative
 run fill -5 150 -4 5 154 -4 minecraft:stripped_spruce_log[axis=x]
 run fill -5 149 -3 5 149 3 minecraft:spruce_planks
 run fill -5 150 -3 5 156 3 minecraft:air
@@ -490,35 +649,99 @@ run setblock -2 151 -3 fishingfrenzy:trophy_plaque[facing=south]
 run setblock 0 151 -3 fishingfrenzy:trophy_plaque[facing=south]
 run setblock 2 151 -3 fishingfrenzy:trophy_plaque[facing=south]
 wait 5
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -3 152 -3 sturgeon
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -1 152 -3 largemouth_bass
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 1 152 -3 angler
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 3 152 -3 rainbow_trout
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount -2 151 -3 lava_eel
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 0 151 -3 blue_discus
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#mount 2 151 -3 void_salmon
+run gamemode survival
+run tp @s 0.5 150 -0.5 180 0
+wait 10
+server net.vg.fishingfrenzy.playtest.RealHooks#record sturgeon
+run item replace entity @s weapon.mainhand with fishingfrenzy:sturgeon
+wait 2
+aim -2.5 152.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record largemouth_bass
+run item replace entity @s weapon.mainhand with fishingfrenzy:largemouth_bass
+wait 2
+aim -0.5 152.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record angler
+run item replace entity @s weapon.mainhand with fishingfrenzy:angler
+wait 2
+aim 1.5 152.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record rainbow_trout
+run item replace entity @s weapon.mainhand with fishingfrenzy:rainbow_trout
+wait 2
+aim 3.5 152.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record lava_eel
+run item replace entity @s weapon.mainhand with fishingfrenzy:lava_eel
+wait 2
+aim -1.5 151.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record blue_discus
+run item replace entity @s weapon.mainhand with fishingfrenzy:blue_discus
+wait 2
+aim 0.5 151.5 -2.95
+wait 3
+click right
+wait 5
+server net.vg.fishingfrenzy.playtest.RealHooks#record void_salmon
+run item replace entity @s weapon.mainhand with fishingfrenzy:void_salmon
+wait 2
+aim 2.5 151.5 -2.95
+wait 3
+click right
+wait 5
 wait 20
 expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -3 152 -3 sturgeon
 expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 2 151 -3 void_salmon
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 1 152 -3 angler
 run time set noon
 hud off
 run tp @s 0.5 150 2.8 180 8
 wait 40
 screenshot plaques
-server net.vg.fishingfrenzy.playtest.PlaqueHooks#take 0 151 -3
+hud on
+run tp @s 0.5 150 -0.5 180 0
+run item replace entity @s weapon.mainhand with minecraft:air
+wait 5
+aim 0.5 151.5 -2.95
+wait 3
+click right
 wait 10
 expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 0 151 -3 empty
+run gamemode creative
 run clear @s
-run give @s fishingfrenzy:fish_journal
-client net.vg.fishingfrenzy.playtest.JournalHooks#open
+run item replace entity @s weapon.mainhand with fishingfrenzy:fish_journal
+look 0 -90
+wait 5
+click right
 wait 40
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen yes
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 0
 screenshot journal
-client net.vg.fishingfrenzy.playtest.JournalHooks#select 20
+sounds clear
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
 wait 10
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 20
+heard minecraft:item.book.page_turn
 screenshot journal_lava
-screen close
-client net.vg.fishingfrenzy.playtest.JournalHooks#settings
-wait 20
-screenshot settings
-screen close
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 4
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 4
+click right @net.vg.fishingfrenzy.playtest.JournalHooks#slot 9
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 4
+press escape
+wait 10
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen no
 quit
