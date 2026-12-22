@@ -109,7 +109,8 @@ for rod in ("minecraft:fishing_rod", "fishingfrenzy:deluxe_fishing_rod"):
           "click right", "wait 40", f"expect {F}casting yes", f"waitfor 1800 {F}biting", "click right", "wait 60",
           f"expect {F}casting no", f"expect {F}caught"]
 # Nether rod in lava, and both lava fish scooped with a lava bucket
-L += ["run clear @s", N + "tp @s 12 110 -4 0 30", "wait 40",
+# the spawn test filled this pool with lava fish; a cast that lands on one hooks the fish and never gets a bite
+L += ["run clear @s", N + "tp @s 12 110 -4 0 30", "wait 40", N + "kill @e[type=!minecraft:player,x=-1,y=99,z=-1,dx=26,dy=20,dz=26]", "wait 5",
       "run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod", "wait 5", "aim 12.5 106.6 3.5", "wait 3",
       "click right", "wait 40", f"expect {F}casting yes", f"waitfor 2400 {F}biting", "click right", "wait 60", f"expect {F}caught"]
 for i, fish in enumerate(("magma_slimejack", "lava_eel")):

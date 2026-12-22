@@ -505,6 +505,8 @@ expect net.vg.fishingfrenzy.playtest.RealHooks#caught
 run clear @s
 run execute in minecraft:the_nether run tp @s 12 110 -4 0 30
 wait 40
+run execute in minecraft:the_nether run kill @e[type=!minecraft:player,x=-1,y=99,z=-1,dx=26,dy=20,dz=26]
+wait 5
 run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod
 wait 5
 aim 12.5 106.6 3.5
