@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.1
+
+- fixed journal clicks not working on 26.3
+
 ## 2.0.0
 
 - all the fish redrawn, plus 8 new ones: sturgeon, rainbow trout, ice pip, angler, largemouth bass, slimejack, lava eel and magma slimejack
