@@ -23,25 +23,53 @@ public final class JournalHooks {
         Playtest.note(sb.toString());
     }
 
-    /** client ...#open : opens the journal screen. */
-    public static void open(Minecraft mc, String args) {
-        FishJournalScreen.open();
-    }
-
-    /** client ...#settings : opens the settings screen. */
+    /** client ...#settings : opens the settings screen. playtest-allow: the real entry is the loader's mod list (Mods > Fishing Frenzy > Config), not mod code; everything inside is clicked for real. */
     public static void settings(Minecraft mc, String args) {
         //#if >=26.2
-        //mc.setScreenAndShow(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null));
+        //mc.setScreenAndShow(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null)); // playtest-allow: loader mod list entry
         //#else
-        mc.setScreen(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null));
+        mc.setScreen(new net.vg.fishingfrenzy.client.FishingFrenzySettingsScreen(null)); // playtest-allow: loader mod list entry
         //#endif
     }
 
-    /** client ...#select N : selects the Nth fish in the open journal. */
-    public static void select(Minecraft mc, String args) throws ReflectiveOperationException {
-        Object screen = Playtest.screen(mc);
+    /** move/click @...#slot N : GUI position of the centre of the Nth fish slot in the open journal. */
+    public static int[] slot(Minecraft mc, String args) throws ReflectiveOperationException {
+        Object screen = journal(mc);
+        int n = Integer.parseInt(args.trim());
+        int gridLeft = (int) call(screen, "gridLeft"), gridTop = (int) call(screen, "gridTop");
+        int slot = constant("SLOT"), columns = constant("COLUMNS");
+        return new int[]{gridLeft + (n % columns) * slot + slot / 2, gridTop + (n / columns) * slot + slot / 2};
+    }
+
+    /** expect ...#selected N : the open journal shows the Nth fish. */
+    public static boolean selected(Minecraft mc, String args) throws ReflectiveOperationException {
         var field = FishJournalScreen.class.getDeclaredField("selected");
         field.setAccessible(true);
-        field.setInt(screen, Integer.parseInt(args.trim()));
+        int now = field.getInt(journal(mc));
+        Playtest.note("journal selected " + now);
+        return now == Integer.parseInt(args.trim());
+    }
+
+    /** expect ...#isOpen yes|no : whether the journal screen is open. */
+    public static boolean isOpen(Minecraft mc, String args) {
+        boolean open = Playtest.screen(mc) instanceof FishJournalScreen;
+        Playtest.note("journal open: " + open + " (screen " + Playtest.screen(mc) + ")");
+        return open == args.trim().equals("yes");
+    }
+
+    private static Object journal(Minecraft mc) {
+        Object screen = Playtest.screen(mc);
+        if (!(screen instanceof FishJournalScreen)) throw new IllegalStateException("the journal is not open: " + screen);
+        return screen;
+    }
+    private static Object call(Object target, String name) throws ReflectiveOperationException {
+        var method = target.getClass().getDeclaredMethod(name);
+        method.setAccessible(true);
+        return method.invoke(target);
+    }
+    private static int constant(String name) throws ReflectiveOperationException {
+        var field = FishJournalScreen.class.getDeclaredField(name);
+        field.setAccessible(true);
+        return field.getInt(null);
     }
 }

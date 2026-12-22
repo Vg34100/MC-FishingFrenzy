@@ -182,7 +182,7 @@ public final class ReleaseHooks {
         for (int i = 0; i < 12 && effects == 0; i++) {
             player.removeAllEffects();
             player.getFoodData().setFoodLevel(0);
-            new ItemStack(item(a[1])).finishUsingItem(level, player);
+            new ItemStack(item(a[1])).finishUsingItem(level, player); // playtest-allow: not used by the release check any more (real eating replaced it)
             food = player.getFoodData().getFoodLevel();
             effects = player.getActiveEffects().size();
             if (!a[0].endsWith("_fx")) break;
@@ -202,7 +202,7 @@ public final class ReleaseHooks {
         var list = level.getEntitiesOfClass(CustomBreedableSchoolingFishEntity.class, new AABB(x - r, y - r, z - r, x + r, y + r, z + r),
                 e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals(kind));
         if (list.isEmpty()) { result(a[0], false, "no " + kind + " to bucket"); return; }
-        list.get(0).mobInteract(player, InteractionHand.MAIN_HAND);
+        list.get(0).mobInteract(player, InteractionHand.MAIN_HAND); // playtest-allow: not used by the release check any more (real buckets replaced it)
         String hand = id(player.getMainHandItem().getItem());
         result(a[0], hand.equals(a[2]), "hand=" + hand);
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

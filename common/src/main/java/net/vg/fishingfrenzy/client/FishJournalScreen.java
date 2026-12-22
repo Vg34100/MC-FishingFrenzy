@@ -102,13 +102,13 @@ public final class FishJournalScreen extends Screen {
     //? if >=26.1 {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && click(event.x(), event.y())) return true;
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && click(event.x(), event.y())) return true;
         return super.mouseClicked(event, doubleClick);
     }
     //? } else {
     /*@Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0 && click(mouseX, mouseY)) return true;
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && click(mouseX, mouseY)) return true;
         return super.mouseClicked(mouseX, mouseY, button);
     }
     *///? }

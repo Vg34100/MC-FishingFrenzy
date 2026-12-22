@@ -282,7 +282,7 @@ public final class FishSpawnHooks {
     private static void setNibble(FishingHook hook, int value) throws ReflectiveOperationException {
         Field f = FishingHook.class.getDeclaredField("nibble");
         f.setAccessible(true);
-        f.setInt(hook, value);
+        f.setInt(hook, value); // playtest-allow: odds: catch-odds batch puts a fish on the line; casting and reeling for real is in the release real-play section
     }
 
     /**
@@ -310,7 +310,7 @@ public final class FishSpawnHooks {
             FishingHook hook = deluxe ? new DeluxeFishingHook(player, level, 0, 0, ItemStack.EMPTY) : new FishingHook(player, level, 0, 0);
             hook.setPos(x, y, z);
             setNibble(hook, 20);
-            if (hook.retrieve(rod) == 0) lost++;
+            if (hook.retrieve(rod) == 0) lost++; // playtest-allow: odds: hundreds of catches to check the loot tables; real casts and reels are in the release real-play section
         }
         Playtest.note("REELED " + a[0] + " " + n + (lost > 0 ? " (" + lost + " not reeled)" : ""));
     }

@@ -33,7 +33,7 @@ public final class PlaqueHooks {
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         Direction face = player.level().getBlockState(pos).getValue(TrophyPlaqueBlock.FACING);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false);
-        player.gameMode.useItemOn(player, player.level(), stack, InteractionHand.MAIN_HAND, hit);
+        player.gameMode.useItemOn(player, player.level(), stack, InteractionHand.MAIN_HAND, hit); // playtest-allow: showcase scenarios only; the release check mounts plaques with real clicks
     }
 
     /** "x y z fish": catch the fish (so the journal has a biggest size), then use it on the plaque. */

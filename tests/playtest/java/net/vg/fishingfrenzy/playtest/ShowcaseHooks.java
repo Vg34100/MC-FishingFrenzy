@@ -27,7 +27,7 @@ public final class ShowcaseHooks {
         String[] a = args.trim().split("\\s+");
         AbstractContainerMenu menu = player.containerMenu;
         if (!(menu instanceof CraftingMenu)) { Playtest.note("craft: no crafting menu"); return; }
-        for (int i = 0; i < 9; i++) menu.getSlot(i + 1).set(a[i].equals("-") ? ItemStack.EMPTY : new ItemStack(item(a[i])));
+        for (int i = 0; i < 9; i++) menu.getSlot(i + 1).set(a[i].equals("-") ? ItemStack.EMPTY : new ItemStack(item(a[i]))); // playtest-allow: showcase footage only
         menu.slotsChanged(menu.getSlot(1).container);
         Playtest.note("craft -> " + BuiltInRegistries.ITEM.getKey(menu.getSlot(0).getItem().getItem()));
     }
