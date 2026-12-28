@@ -146,7 +146,9 @@ public final class FishJournal {
                 continue;
             }
             Stat<?> caught = caught(fish);
-            player.getStats().setValue(player, caught, player.getStats().getValue(caught) + stack.getCount());
+            int before = player.getStats().getValue(caught);
+            player.getStats().setValue(player, caught, before + stack.getCount());
+            CatchFanfare.play(player, fish, before == 0);
             int length = Math.round(fish.typicalLengthMm() * (0.7f + player.getRandom().nextFloat() * 0.6f));
             Stat<?> biggest = biggest(fish);
             if (length > player.getStats().getValue(biggest)) {
