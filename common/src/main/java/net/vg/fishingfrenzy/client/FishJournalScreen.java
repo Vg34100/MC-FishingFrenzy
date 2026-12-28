@@ -26,13 +26,14 @@ import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
 import net.vg.fishingfrenzy.journal.FishJournal;
 import net.vg.fishingfrenzy.journal.FishHints;
+import net.vg.fishingfrenzy.journal.JournalFish;
 
 /**
  * The fish journal, drawn as an open green book: every fish on the left page, and the selected
  * fish's entry (rarity, catches, biggest catch, where and when to look) on the right.
  */
 public final class FishJournalScreen extends Screen {
-    private static final int W = 300, H = 204, COLUMNS = 5, SLOT = 22;
+    private static final int W = 300, H = 204, COLUMNS = 6, SLOT = 20;
     private static final int GOLD = 0xFFE3B341, GOLD_DARK = 0xFF9C6F14, GOLD_LIGHT = 0xFFFFE89A;
     private static final int COVER = 0xFF2F5230, COVER_DARK = 0xFF1C331D, COVER_LIGHT = 0xFF44703F;
     private static final int PAPER = 0xFFF3E8CF, PAPER_EDGE = 0xFFDCCBA6, PAPER_LINE = 0xFFC9B68D;
@@ -40,9 +41,9 @@ public final class FishJournalScreen extends Screen {
     private static final int GREEN_INK = 0xFF3F6B37;
     private static final int[] RARITY_COLORS = {0xFF6E6658, 0xFF2D6AA3, 0xFF7B3FA3, 0xFFB37514};
 
-    /** Fish switched off in the settings don't exist in this game, so the journal leaves them out. */
-    private final List<FishRegistry> fish = new ArrayList<>(FishManager.FISH_REGISTRIES.stream()
-            .filter(net.vg.fishingfrenzy.journal.FishHints::shown).toList());
+    /** Vanilla fish first, then the mod's. Fish switched off in the settings don't exist in this game, so the journal leaves them out. */
+    private final List<JournalFish> fish = new ArrayList<>(JournalFish.all().stream()
+            .filter(f -> FishHints.shown(f)).toList());
     private int selected;
     private int left, top;
 
@@ -113,7 +114,7 @@ public final class FishJournalScreen extends Screen {
     }
     *///? }
 
-    private int stat(FishRegistry entry, boolean biggest) {
+    private int stat(JournalFish entry, boolean biggest) {
         if (minecraft.player == null || !FishJournal.registered(entry)) {
             return 0;
         }
@@ -157,7 +158,7 @@ public final class FishJournalScreen extends Screen {
 
     private int caughtKinds() {
         int n = 0;
-        for (FishRegistry entry : fish) if (stat(entry, false) > 0) n++;
+        for (JournalFish entry : fish) if (stat(entry, false) > 0) n++;
         return n;
     }
 
@@ -233,7 +234,7 @@ public final class FishJournalScreen extends Screen {
         int hovered = slotAt(mouseX, mouseY);
         int caughtKinds = 0;
         for (int i = 0; i < fish.size(); i++) {
-            FishRegistry entry = fish.get(i);
+            JournalFish entry = fish.get(i);
             int x = gridLeft() + (i % COLUMNS) * SLOT, y = gridTop() + (i / COLUMNS) * SLOT;
             boolean caught = stat(entry, false) > 0;
             if (caught) caughtKinds++;
@@ -241,9 +242,9 @@ public final class FishJournalScreen extends Screen {
             c.outline(x + 1, y + 1, SLOT - 2, SLOT - 2, i == selected ? RED_INK : 0x4D3B2B1B);
             if (i == selected) c.outline(x, y, SLOT, SLOT, RED_INK);
             if (caught) {
-                c.item(new ItemStack(entry.getFishRegistry().get()), x + 3, y + 3);
+                c.item(new ItemStack(entry.item()), x + (SLOT - 16) / 2, y + (SLOT - 16) / 2);
             } else {
-                c.text(Component.literal("?"), x + SLOT / 2 - font.width("?") / 2 + 1, y + 7, FADED);
+                c.text(Component.literal("?"), x + SLOT / 2 - font.width("?") / 2 + 1, y + SLOT / 2 - 4, FADED);
             }
         }
         int barY = top + H - 34;
@@ -258,11 +259,11 @@ public final class FishJournalScreen extends Screen {
 
         // Right page: the selected fish.
         if (fish.isEmpty()) return;
-        FishRegistry entry = fish.get(selected);
+        JournalFish entry = fish.get(selected);
         int caught = stat(entry, false);
-        int quality = Math.max(0, Math.min(3, entry.getQuality()));
+        int quality = Math.max(0, Math.min(3, entry.quality()));
         int pageLeft = left + W / 2 + 10, pageWidth = W / 2 - 20, pageRight = pageLeft + pageWidth;
-        ItemStack stack = new ItemStack(entry.getFishRegistry().get());
+        ItemStack stack = new ItemStack(entry.item());
         centered(c, stack.getHoverName(), rightCenter, top + 13, caught > 0 ? INK : FADED);
         StringBuilder stars = new StringBuilder();
         for (int i = 0; i < 4; i++) stars.append(i <= quality ? '\u2605' : '\u2606');
@@ -312,7 +313,7 @@ public final class FishJournalScreen extends Screen {
         }
     }
 
-    private List<Component> hints(FishRegistry entry) {
+    private List<Component> hints(JournalFish entry) {
         return FishHints.lines(entry);
     }
 

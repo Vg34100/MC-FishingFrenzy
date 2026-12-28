@@ -1,0 +1,136 @@
+# Vanilla fish in the journal and on trophy plaques, with real input: cast a plain rod, hang cod,
+# salmon, pufferfish and a tropical fish by right-clicking plaques, then read their journal pages.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamemode survival
+run fill -6 56 4 6 62 14 minecraft:stone
+run fill -5 57 5 5 62 13 minecraft:water
+run fillbiome -16 50 -4 16 70 20 minecraft:warm_ocean
+run fill -3 62 -3 3 62 3 minecraft:stone
+run tp @s 0.5 63 2.5 0 40
+wait 20
+server net.vg.fishingfrenzy.playtest.JournalHooks#stats
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:fishing_rod
+wait 5
+aim 0.5 62.6 9.5
+wait 3
+click right
+wait 40
+expect net.vg.fishingfrenzy.playtest.RealHooks#casting yes
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
+aim 0.5 62.6 9.5
+wait 3
+click right
+wait 40
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+aim 0.5 62.6 9.5
+wait 3
+click right
+wait 40
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+click right
+wait 60
+server net.vg.fishingfrenzy.playtest.JournalHooks#stats
+echo === plaques
+run gamemode creative
+run clear @s
+run fill -4 63 -4 4 67 -4 minecraft:stripped_spruce_log[axis=x]
+run fill -4 62 -3 4 62 1 minecraft:spruce_planks
+run setblock -3 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -1 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 1 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 3 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run tp @s 0.5 63 -0.5 180 0
+wait 10
+server net.vg.fishingfrenzy.playtest.RealHooks#record cod
+server net.vg.fishingfrenzy.playtest.RealHooks#record salmon
+server net.vg.fishingfrenzy.playtest.RealHooks#record pufferfish
+server net.vg.fishingfrenzy.playtest.RealHooks#record tropical_fish
+run item replace entity @s weapon.mainhand with minecraft:cod
+wait 2
+aim -2.5 64.5 -2.95
+wait 3
+click right
+wait 5
+run item replace entity @s weapon.mainhand with minecraft:salmon
+wait 2
+aim -0.5 64.5 -2.95
+wait 3
+click right
+wait 5
+run item replace entity @s weapon.mainhand with minecraft:pufferfish
+wait 2
+aim 1.5 64.5 -2.95
+wait 3
+click right
+wait 5
+run item replace entity @s weapon.mainhand with minecraft:tropical_fish
+wait 2
+aim 3.5 64.5 -2.95
+wait 3
+click right
+wait 20
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -3 64 -3 cod
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -1 64 -3 salmon
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 1 64 -3 pufferfish
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 3 64 -3 tropical_fish
+run item replace entity @s weapon.mainhand with minecraft:air
+hud off
+run tp @s 0.5 63 1.6 180 8
+wait 40
+screenshot plaques
+run tp @s -2 63.6 -1.4 180 4
+wait 20
+screenshot plaques_close_left
+run tp @s 2.5 63.6 -1.4 180 4
+wait 20
+screenshot plaques_close_right
+run tp @s -2.5 63 -1.5 180 12
+wait 15
+screenshot front_cod
+run tp @s -0.5 63 -1.5 180 12
+wait 15
+screenshot front_salmon
+run tp @s 1.5 63 -1.5 180 12
+wait 15
+screenshot front_pufferfish
+run tp @s 3.5 63 -1.5 180 12
+wait 15
+screenshot front_tropical
+hud on
+echo === journal
+run tp @s 0.5 63 2.5 0 0
+run clear @s
+run give @s fishingfrenzy:fish_journal
+look 0 -90
+wait 5
+click right
+wait 30
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen yes
+screenshot journal_cod
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 1
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 1
+screenshot journal_salmon
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 2
+wait 5
+screenshot journal_pufferfish
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 3
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 3
+screenshot journal_tropical
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 26
+wait 5
+expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 26
+screenshot journal_last
+press escape
+wait 10
+quit

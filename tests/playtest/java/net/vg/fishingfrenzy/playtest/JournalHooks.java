@@ -15,10 +15,10 @@ public final class JournalHooks {
     /** server ...#stats : logs the journal stats the server holds for the player. */
     public static void stats(ServerPlayer player, String args) {
         StringBuilder sb = new StringBuilder("JOURNAL");
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
-            if (!FishJournal.registered(fish)) { sb.append(' ').append(fish.getFishName()).append("=UNREGISTERED"); continue; }
+        for (var fish : net.vg.fishingfrenzy.journal.JournalFish.all()) {
+            if (!FishJournal.registered(fish)) { sb.append(' ').append(fish.name()).append("=UNREGISTERED"); continue; }
             int caught = player.getStats().getValue(FishJournal.caught(fish));
-            if (caught > 0) sb.append(' ').append(fish.getFishName()).append('=').append(caught).append('/').append(player.getStats().getValue(FishJournal.biggest(fish))).append("mm");
+            if (caught > 0) sb.append(' ').append(fish.name()).append('=').append(caught).append('/').append(player.getStats().getValue(FishJournal.biggest(fish))).append("mm");
         }
         Playtest.note(sb.toString());
     }

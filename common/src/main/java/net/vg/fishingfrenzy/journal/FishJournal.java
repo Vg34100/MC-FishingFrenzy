@@ -57,11 +57,19 @@ public final class FishJournal {
     *///? }
 
     public static Stat<?> caught(FishRegistry fish) {
-        return stat(fish.getFishName() + "_caught", StatFormatter.DEFAULT);
+        return caught(JournalFish.of(fish));
     }
 
     public static Stat<?> biggest(FishRegistry fish) {
-        return stat(fish.getFishName() + "_biggest", StatFormatter.DIVIDE_BY_TEN);
+        return biggest(JournalFish.of(fish));
+    }
+
+    public static Stat<?> caught(JournalFish fish) {
+        return stat(fish.name() + "_caught", StatFormatter.DEFAULT);
+    }
+
+    public static Stat<?> biggest(JournalFish fish) {
+        return stat(fish.name() + "_biggest", StatFormatter.DIVIDE_BY_TEN);
     }
 
     //? if >=26.1 {
@@ -75,9 +83,9 @@ public final class FishJournal {
     *///? }
 
     public static void register() {
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+        for (JournalFish fish : JournalFish.all()) {
             for (String suffix : new String[]{"_caught", "_biggest"}) {
-                var id = id(fish.getFishName() + suffix);
+                var id = id(fish.name() + suffix);
                 IDS.put(id.getPath(), id);
                 STATS.register(id.getPath(), () -> id);
             }
@@ -88,7 +96,7 @@ public final class FishJournal {
     /** Creates the Stat objects (with their formatters) once the registry holds the ids. */
     public static void createStats() {
         int missing = 0;
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+        for (JournalFish fish : JournalFish.all()) {
             if (!registered(fish)) {
                 missing++;
                 continue;
@@ -102,10 +110,15 @@ public final class FishJournal {
     }
 
     public static boolean registered(FishRegistry fish) {
-        return BuiltInRegistries.CUSTOM_STAT.containsKey(id(fish.getFishName() + "_caught"))
-                && BuiltInRegistries.CUSTOM_STAT.containsKey(id(fish.getFishName() + "_biggest"));
+        return registered(JournalFish.of(fish));
     }
 
+    public static boolean registered(JournalFish fish) {
+        return fish != null && BuiltInRegistries.CUSTOM_STAT.containsKey(id(fish.name() + "_caught"))
+                && BuiltInRegistries.CUSTOM_STAT.containsKey(id(fish.name() + "_biggest"));
+    }
+
+    /** The mod fish this item is, or null (vanilla fish included: use {@link JournalFish#forItem}). */
     public static FishRegistry fishFor(Item item) {
         if (BY_ITEM.isEmpty()) {
             for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
@@ -120,16 +133,21 @@ public final class FishJournal {
         return Math.round(fish.getEntityWidth() * 1000);
     }
 
+    /** Whether this fish counts in this world: vanilla fish always do, mod fish unless switched off. */
+    public static boolean active(JournalFish fish, net.minecraft.server.MinecraftServer server) {
+        return fish.vanilla() || net.vg.fishingfrenzy.item.fish.FishRules.of(fish.mod(), server).active(fish.mod());
+    }
+
     /** Records rod catches. Called from the fishing-rod advancement trigger, which every rod fires. */
     public static void record(ServerPlayer player, Collection<ItemStack> caughtItems) {
         for (ItemStack stack : caughtItems) {
-            FishRegistry fish = fishFor(stack.getItem());
+            JournalFish fish = JournalFish.forItem(stack.getItem());
             if (fish == null || !registered(fish)) {
                 continue;
             }
             Stat<?> caught = caught(fish);
             player.getStats().setValue(player, caught, player.getStats().getValue(caught) + stack.getCount());
-            int length = Math.round(typicalLength(fish) * (0.7f + player.getRandom().nextFloat() * 0.6f));
+            int length = Math.round(fish.typicalLengthMm() * (0.7f + player.getRandom().nextFloat() * 0.6f));
             Stat<?> biggest = biggest(fish);
             if (length > player.getStats().getValue(biggest)) {
                 player.getStats().setValue(player, biggest, length);
@@ -141,8 +159,8 @@ public final class FishJournal {
     /** Kinds of fish caught and kinds that exist (switched-off fish don't count). */
     public static int[] progress(ServerPlayer player) {
         int caught = 0, total = 0;
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
-            if (!registered(fish) || !net.vg.fishingfrenzy.item.fish.FishRules.of(fish, player.level().getServer()).active(fish)) continue;
+        for (JournalFish fish : JournalFish.all()) {
+            if (!registered(fish) || !active(fish, player.level().getServer())) continue;
             total++;
             if (player.getStats().getValue(caught(fish)) > 0) caught++;
         }

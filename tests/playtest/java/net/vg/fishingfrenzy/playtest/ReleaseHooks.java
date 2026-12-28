@@ -236,7 +236,7 @@ public final class ReleaseHooks {
     /** server ...#milestones : recording every fish fills the journal and grants all four milestone advancements. */
     public static void milestones(ServerPlayer player, String args) {
         List<ItemStack> stacks = new ArrayList<>();
-        for (FishRegistry f : FishManager.FISH_REGISTRIES) stacks.add(new ItemStack(f.getFishRegistry().get()));
+        for (var f : net.vg.fishingfrenzy.journal.JournalFish.all()) stacks.add(new ItemStack(f.item()));
         FishJournal.record(player, stacks);
         int[] p = FishJournal.progress(player);
         var server = ((ServerLevel) player.level()).getServer();

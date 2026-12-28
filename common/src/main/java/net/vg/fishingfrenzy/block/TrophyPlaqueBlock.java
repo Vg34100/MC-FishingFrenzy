@@ -107,11 +107,11 @@ public class TrophyPlaqueBlock extends Block implements EntityBlock {
     /** Mounts the held fish. Returns false when there is nothing to do. */
     private static boolean tryMount(Level level, BlockPos pos, Player player, ItemStack held) {
         if (!(level.getBlockEntity(pos) instanceof TrophyPlaqueBlockEntity plaque) || !plaque.isEmpty()) return false;
-        FishRegistry fish = FishJournal.fishFor(held.getItem());
+        net.vg.fishingfrenzy.journal.JournalFish fish = net.vg.fishingfrenzy.journal.JournalFish.forItem(held.getItem());
         if (fish == null) return false;
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             int biggest = FishJournal.registered(fish) ? serverPlayer.getStats().getValue(FishJournal.biggest(fish)) : 0;
-            plaque.mount(fish, biggest > 0 ? biggest : FishJournal.typicalLength(fish), player.getName().getString());
+            plaque.mount(fish, biggest > 0 ? biggest : fish.typicalLengthMm(), player.getName().getString());
             if (!player.getAbilities().instabuild) held.shrink(1);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
         }

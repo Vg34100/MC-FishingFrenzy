@@ -17,8 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 //? }
-import net.vg.fishingfrenzy.item.fish.FishManager;
-import net.vg.fishingfrenzy.item.fish.FishRegistry;
+import net.vg.fishingfrenzy.journal.JournalFish;
 import net.vg.fishingfrenzy.registry.ModBlocks;
 
 /** The fish mounted on a trophy plaque: which fish, how long, and who caught it. */
@@ -40,15 +39,12 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
     }
 
     public boolean isEmpty() {
-        return fishRegistry() == null;
+        return fish() == null;
     }
 
-    public FishRegistry fishRegistry() {
-        if (fish.isEmpty()) return null;
-        for (FishRegistry f : FishManager.FISH_REGISTRIES) {
-            if (f.getFishName().equals(fish)) return f;
-        }
-        return null;
+    /** The mounted fish (vanilla or the mod's), or null. */
+    public JournalFish fish() {
+        return fish.isEmpty() ? null : JournalFish.byName(fish);
     }
 
     public int lengthMm() {
@@ -59,8 +55,8 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         return angler;
     }
 
-    public void mount(FishRegistry fish, int lengthMm, String angler) {
-        this.fish = fish.getFishName();
+    public void mount(JournalFish fish, int lengthMm, String angler) {
+        this.fish = fish.name();
         this.lengthMm = lengthMm;
         this.angler = angler;
         changed();
@@ -68,12 +64,12 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
 
     /** Takes the fish off and returns it as an item (empty when there was none). */
     public ItemStack takeDown() {
-        FishRegistry f = fishRegistry();
+        JournalFish f = fish();
         fish = "";
         lengthMm = 0;
         angler = "";
         changed();
-        return f == null ? ItemStack.EMPTY : new ItemStack(f.getFishRegistry().get());
+        return f == null ? ItemStack.EMPTY : new ItemStack(f.item());
     }
 
     private void changed() {

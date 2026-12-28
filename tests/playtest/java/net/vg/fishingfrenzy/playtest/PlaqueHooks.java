@@ -24,9 +24,10 @@ public final class PlaqueHooks {
         return new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
     }
 
-    private static FishRegistry fish(String name) {
-        for (FishRegistry f : FishManager.FISH_REGISTRIES) if (f.getFishName().equals(name)) return f;
-        throw new IllegalArgumentException("no fish " + name);
+    private static net.vg.fishingfrenzy.journal.JournalFish fish(String name) {
+        var f = net.vg.fishingfrenzy.journal.JournalFish.byName(name);
+        if (f == null) throw new IllegalArgumentException("no fish " + name);
+        return f;
     }
 
     private static void use(ServerPlayer player, BlockPos pos, ItemStack stack) {
@@ -39,8 +40,8 @@ public final class PlaqueHooks {
     /** "x y z fish": catch the fish (so the journal has a biggest size), then use it on the plaque. */
     public static void mount(ServerPlayer player, String args) {
         String[] a = args.trim().split("\\s+");
-        FishRegistry fish = fish(a[3]);
-        ItemStack stack = new ItemStack(fish.getFishRegistry().get());
+        var fish = fish(a[3]);
+        ItemStack stack = new ItemStack(fish.item());
         for (int i = 0; i < 5; i++) FishJournal.record(player, List.of(stack.copy()));
         use(player, pos(a), stack);
         Playtest.note("mounted " + a[3] + " biggest=" + player.getStats().getValue(FishJournal.biggest(fish)) + " hand left=" + player.getMainHandItem().getCount());
@@ -51,7 +52,7 @@ public final class PlaqueHooks {
         use(player, pos(args.trim().split("\\s+")), ItemStack.EMPTY);
         int fish = 0;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            if (FishJournal.fishFor(player.getInventory().getItem(i).getItem()) != null) fish += player.getInventory().getItem(i).getCount();
+            if (net.vg.fishingfrenzy.journal.JournalFish.forItem(player.getInventory().getItem(i).getItem()) != null) fish += player.getInventory().getItem(i).getCount();
         }
         Playtest.note("took down, fish in inventory: " + fish);
     }
@@ -63,8 +64,8 @@ public final class PlaqueHooks {
             Playtest.note("no plaque at " + args);
             return false;
         }
-        FishRegistry f = plaque.fishRegistry();
-        String seen = f == null ? "empty" : f.getFishName();
+        var f = plaque.fish();
+        String seen = f == null ? "empty" : f.name();
         Playtest.note("plaque " + args + " -> " + seen + " " + plaque.lengthMm() + "mm by " + plaque.angler());
         return seen.equals(a[3]);
     }

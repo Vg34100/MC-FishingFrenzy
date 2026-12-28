@@ -63,13 +63,27 @@ public final class FishHints {
         return out;
     }
 
+    /** Where and when any journal fish bites. Vanilla fish: any water, plus a line of their own. */
+    public static List<Component> lines(JournalFish fish) {
+        if (!fish.vanilla()) return lines(fish.mod());
+        List<Component> out = new ArrayList<>();
+        out.add(hint("anywhere"));
+        String extra = "journal.fishingfrenzy.hint.extra." + fish.name();
+        if (Language.getInstance().has(extra)) out.add(Component.translatable(extra));
+        return out;
+    }
+
+    public static List<Component> viewerInfo(FishRegistry fish) {
+        return viewerInfo(JournalFish.of(fish));
+    }
+
     /**
      * The JEI/EMI/REI info text for one fish: rarity, then the where-and-when lines. Kept here,
      * not in a viewer's plugin class, so each viewer works without the others installed.
      */
-    public static List<Component> viewerInfo(FishRegistry fish) {
+    public static List<Component> viewerInfo(JournalFish fish) {
         List<Component> out = new ArrayList<>();
-        int quality = Math.max(0, Math.min(3, fish.getQuality()));
+        int quality = Math.max(0, Math.min(3, fish.quality()));
         out.add(Component.translatable("journal.fishingfrenzy.rarity." + quality).withStyle(net.minecraft.ChatFormatting.BOLD));
         out.add(Component.translatable("journal.fishingfrenzy.where").withStyle(net.minecraft.ChatFormatting.DARK_RED));
         for (Component line : lines(fish)) {
@@ -81,6 +95,11 @@ public final class FishHints {
     /** Shown in the journal and recipe viewers: not switched off in the settings or by a data pack. */
     public static boolean shown(FishRegistry entry) {
         return rules(entry).active(entry);
+    }
+
+    /** Vanilla fish are always shown. */
+    public static boolean shown(JournalFish fish) {
+        return fish.vanilla() || shown(fish.mod());
     }
 
     /** In single player the world's data pack rules; on a server the built-in ones. */
