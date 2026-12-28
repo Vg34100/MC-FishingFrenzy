@@ -1,0 +1,217 @@
+# Bite feel per rarity (real casts and reels), lava hiss, the journal opening on a new fish,
+# trophy plaques with comparators (real mounting) and Jade tooltips. Also checks the fish tags and
+# that the loot now adds to vanilla's fishing table instead of replacing it.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamerule send_command_feedback false
+run gamerule advance_time false
+run effect give @s fire_resistance infinite 0 true
+run fill -6 56 4 6 62 14 minecraft:stone
+run fill -5 57 5 5 62 13 minecraft:water
+run fillbiome -16 50 -4 16 70 20 minecraft:river
+run fill -3 62 -3 3 62 3 minecraft:stone
+run fill 7 56 2 14 62 10 minecraft:stone
+run fill 8 59 3 13 62 9 minecraft:lava
+wait 20
+echo === tags and loot
+expect net.vg.fishingfrenzy.playtest.MoreHooks#tags
+expect net.vg.fishingfrenzy.playtest.MoreHooks#odds 0.5 62 9.5 4000
+echo === common bite
+server net.vg.fishingfrenzy.playtest.MoreHooks#pack bream 5000
+run reload
+wait 60
+run gamemode survival
+run tp @s 0.5 63 2.5 0 40
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:fishing_rod[enchantments={"minecraft:lure":3}]
+hud on
+chat clear
+wait 10
+aim 0.5 62.6 9.5
+wait 3
+camera back
+film start ff_bite_common 30
+click right
+wait 30
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+expect net.vg.fishingfrenzy.playtest.MoreHooks#onLine 0
+wait 10
+click right
+wait 40
+film stop
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
+expect net.vg.fishingfrenzy.playtest.MoreHooks#fishCaught 1
+camera first
+echo === rare bite
+server net.vg.fishingfrenzy.playtest.MoreHooks#pack sturgeon 5000
+run reload
+wait 60
+chat clear
+aim 0.5 62.6 9.5
+wait 3
+camera back
+film start ff_bite_rare 30
+click right
+wait 30
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+server net.vg.fishingfrenzy.playtest.MoreHooks#logLine
+wait 10
+click right
+wait 50
+film stop
+echo === legendary bite
+server net.vg.fishingfrenzy.playtest.MoreHooks#pack catfish 5000
+run reload
+wait 60
+chat clear
+aim 0.5 62.6 9.5
+wait 3
+camera back
+film start ff_bite_legendary 30
+click right
+wait 30
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+server net.vg.fishingfrenzy.playtest.MoreHooks#logLine
+wait 6
+screenshot legendary_bite
+wait 4
+click right
+wait 6
+screenshot legendary_trail
+wait 50
+film stop
+aim 0.5 62.6 9.5
+wait 3
+camera back
+film start ff_bite_legendary2 30
+click right
+wait 30
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+server net.vg.fishingfrenzy.playtest.MoreHooks#logLine
+wait 6
+screenshot legendary_bite2
+wait 4
+click right
+wait 6
+screenshot legendary_trail2
+wait 50
+film stop
+expect net.vg.fishingfrenzy.playtest.MoreHooks#fishCaught 2
+server net.vg.fishingfrenzy.playtest.JournalHooks#stats
+echo === lava
+run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod[enchantments={"minecraft:lure":3}]
+run tp @s 7.5 63 2.5 -40 30
+wait 10
+aim 10.5 62.6 6.5
+wait 3
+camera back
+film start ff_lava 30
+click right
+wait 30
+waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
+wait 4
+screenshot lava_bite
+wait 6
+click right
+wait 30
+film stop
+camera first
+echo === journal opens on the new fish
+run tp @s 0.5 63 2.5 0 40
+run item replace entity @s weapon.mainhand with fishingfrenzy:fish_journal
+look 0 60
+wait 5
+toasts clear
+film start ff_journal 30
+click right
+wait 12
+screenshot journal_new
+wait 40
+film stop
+expect net.vg.fishingfrenzy.playtest.JournalHooks#isOpen yes
+press escape
+wait 10
+echo === trophy wall with comparators
+run gamemode creative
+run clear @s
+run fill -4 63 -4 4 67 -4 minecraft:stripped_spruce_log[axis=x]
+run fill -4 62 -3 4 62 1 minecraft:spruce_planks
+run fill -4 63 -21 4 63 -5 minecraft:smooth_stone
+run setblock -3 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -1 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 1 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock 3 64 -3 fishingfrenzy:trophy_plaque[facing=south]
+run setblock -3 64 -5 minecraft:comparator[facing=south]
+run setblock -1 64 -5 minecraft:comparator[facing=south]
+run setblock 1 64 -5 minecraft:comparator[facing=south]
+run setblock 3 64 -5 minecraft:comparator[facing=south]
+run fill -3 64 -20 -3 64 -6 minecraft:redstone_wire
+run fill -1 64 -20 -1 64 -6 minecraft:redstone_wire
+run fill 1 64 -20 1 64 -6 minecraft:redstone_wire
+run fill 3 64 -20 3 64 -6 minecraft:redstone_wire
+run tp @s 0.5 63 -0.5 180 0
+wait 10
+film start ff_plaque 30
+run item replace entity @s weapon.mainhand with minecraft:cod
+wait 2
+aim -2.5 64.5 -2.95
+wait 3
+click right
+wait 15
+run item replace entity @s weapon.mainhand with fishingfrenzy:sturgeon
+wait 2
+aim -0.5 64.5 -2.95
+wait 3
+click right
+wait 15
+run item replace entity @s weapon.mainhand with fishingfrenzy:catfish
+wait 2
+aim 1.5 64.5 -2.95
+wait 3
+click right
+wait 25
+film stop
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -3 64 -3 cod
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds -1 64 -3 sturgeon
+expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 1 64 -3 catfish
+expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator -3 64 -5 3
+expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator -1 64 -5 6
+expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator 1 64 -5 15
+expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator 3 64 -5 0
+run item replace entity @s weapon.mainhand with minecraft:air
+hud off
+run tp @s 0.5 82 -12 0 90
+wait 30
+screenshot trophy_wall_signal
+run tp @s 0.5 63 1.6 180 8
+wait 20
+screenshot trophy_wall_front
+hud on
+echo === jade
+run tp @s 1.5 63 -0.5 180 10
+wait 10
+aim 1.5 64.5 -2.95
+wait 40
+screenshot jade_plaque_catfish
+aim 3.5 64.5 -2.95
+wait 40
+screenshot jade_plaque_empty
+run summon fishingfrenzy:catfish 0.5 61.6 8.5 {NoAI:1b,PersistenceRequired:1b}
+run summon fishingfrenzy:tuna -2.5 61.6 8.5 {NoAI:1b,PersistenceRequired:1b}
+run summon minecraft:cod 3.5 61.6 8.5 {NoAI:1b,PersistenceRequired:1b}
+run effect give @s water_breathing infinite 0 true
+run effect give @s night_vision infinite 0 true
+run tp @s 0.5 60 4 0 0
+wait 20
+aim @entity fishingfrenzy:catfish 10
+wait 40
+screenshot jade_fish_catfish
+aim @entity fishingfrenzy:tuna 10
+wait 40
+screenshot jade_fish_tuna
+aim @entity minecraft:cod 10
+wait 40
+screenshot jade_fish_cod
+quit

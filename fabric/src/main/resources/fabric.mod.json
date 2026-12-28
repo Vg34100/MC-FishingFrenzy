@@ -32,6 +32,9 @@
     "rei_client": [
       "net.vg.fishingfrenzy.compat.rei.FishingFrenzyReiPlugin"
     ],
+    "jade": [
+      "net.vg.fishingfrenzy.compat.jade.FishingFrenzyJadePlugin"
+    ],
     "fabric-datagen": [
       "net.vg.fishingfrenzy.fabric.data.ModDataGenerator"
     ]
@@ -48,6 +51,7 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "jade": "*"
   }
 }

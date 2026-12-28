@@ -25,6 +25,8 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
     private String fish = "";
     private int lengthMm;
     private String angler = "";
+    /** World day the fish went up (1 = the world's first day), 0 for plaques mounted before this was stored. */
+    private long day;
 
     public TrophyPlaqueBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.TROPHY_PLAQUE_ENTITY.get(), pos, state);
@@ -55,10 +57,15 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         return angler;
     }
 
+    public long day() {
+        return day;
+    }
+
     public void mount(JournalFish fish, int lengthMm, String angler) {
         this.fish = fish.name();
         this.lengthMm = lengthMm;
         this.angler = angler;
+        this.day = level == null ? 0 : level.getGameTime() / 24000L + 1;
         changed();
     }
 
@@ -68,13 +75,18 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         fish = "";
         lengthMm = 0;
         angler = "";
+        day = 0;
         changed();
         return f == null ? ItemStack.EMPTY : new ItemStack(f.item());
     }
 
     private void changed() {
         setChanged();
-        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+            // Comparators read the fish's rarity (also through the wall the plaque hangs on).
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        }
     }
 
     //? if >=26.1 {
@@ -84,6 +96,7 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         output.putString("fish", fish);
         output.putInt("length", lengthMm);
         output.putString("angler", angler);
+        output.putLong("day", day);
     }
 
     @Override
@@ -92,6 +105,7 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         fish = input.getStringOr("fish", "");
         lengthMm = input.getIntOr("length", 0);
         angler = input.getStringOr("angler", "");
+        day = input.getLongOr("day", 0L);
     }
 
     @Override
@@ -129,6 +143,7 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         tag.putString("fish", fish);
         tag.putInt("length", lengthMm);
         tag.putString("angler", angler);
+        tag.putLong("day", day);
     }
 
     private void read(CompoundTag tag) {
@@ -136,6 +151,7 @@ public class TrophyPlaqueBlockEntity extends BlockEntity {
         /*fish = tag.getString("fish");
         lengthMm = tag.getInt("length");
         angler = tag.getString("angler");
+        day = tag.getLong("day");
         *///? }
     }
 

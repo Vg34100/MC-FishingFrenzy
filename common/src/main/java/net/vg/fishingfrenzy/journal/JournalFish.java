@@ -57,6 +57,19 @@ public final class JournalFish {
         return null;
     }
 
+    /** The fish an entity is (vanilla cod, salmon, pufferfish, tropical fish or a mod fish), or null. */
+    public static JournalFish forEntity(net.minecraft.world.entity.EntityType<?> type) {
+        var key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        if (key != null && key.getNamespace().equals("minecraft")) {
+            JournalFish vanilla = byName(key.getPath());
+            return vanilla != null && vanilla.vanilla() ? vanilla : null;
+        }
+        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+            if (fish.hasFishEntityType() && fish.getFishEntityTypeDirectly() == type) return of(fish);
+        }
+        return null;
+    }
+
     public static JournalFish of(FishRegistry mod) {
         return byName(mod.getFishName());
     }

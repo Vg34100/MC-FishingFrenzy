@@ -114,48 +114,9 @@ public class DeluxeFishingHook extends FishingHook {
             this.pullEntity(this.getHookedIn());
             i = this.getHookedIn() instanceof ItemEntity ? 3 : 5;
         } else if(hookCountdown > 0) {
-            Constants.LOGGER.debug("luckBonus: {}, playerLuck: {}", this.luckBonus, player.getLuck());
-//            LootContext.Builder lootContextBuilder = (new LootContext.Builder((ServerLevel)this.level()))
-//                    .withParameter(LootContextParams.ORIGIN, this.position())
-//                    .withParameter(LootContextParams.TOOL, usedItem)
-//                    .withParameter(LootContextParams.THIS_ENTITY, this)
-//                    .withLuck((float)this.luckBonus + player.getLuck());
-            LootParams lootParams = (new LootParams.Builder((ServerLevel)this.level()))
-                    .withParameter(LootContextParams.ORIGIN, this.position())
-                    .withParameter(LootContextParams.TOOL, usedItem)
-                    .withParameter(LootContextParams.THIS_ENTITY, this)
-                    .withLuck((float)this.luckBonus + player.getLuck())
-                    .create(LootContextParamSets.FISHING);
-
-
-            //? if >=1.21 {
-            LootTable lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
-            //? } else {
-            /*LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(BuiltInLootTables.FISHING);
-            *///? }
-            if (!baitStack.isEmpty() && baitStack.getItem() instanceof BaitItem baitProperties) {
-                //? if >=1.21 {
-                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(baitProperties.getLootTable());
-                //? } else {
-                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(baitProperties.getLootTable());
-                *///? }
-                Constants.LOGGER.info("{}  {}", baitProperties.getMultiCatchAmount(), baitProperties.getMultiCatchChance());
-            }
-
-
-            FishingMedium medium = FishingMedium.of(usedItem);
-            if (medium != FishingMedium.WATER) {
-                //? if >=1.21 {
-                lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable(this.level()));
-                //? } else {
-                /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable(this.level()));
-                *///? }
-            }
-
-            final LootTable table = lootTable;
-            List<ItemStack> list = net.vg.fishingfrenzy.item.fish.FishCatchFilter.filter(
-                    table.getRandomItems(lootParams), () -> table.getRandomItems(lootParams), this.random,
-                    new net.vg.fishingfrenzy.item.fish.FishCatchFilter.Spot((ServerLevel) this.level(), this.position(), lootParams.getLuck()));
+            // The catch was rolled when the fish bit (see HookedCatch); roll now only if it wasn't.
+            List<ItemStack> rolled = ((net.vg.fishingfrenzy.entity.HookedCatch) this).fishingfrenzy$takeCatch();
+            List<ItemStack> list = rolled != null ? rolled : rollCatch(usedItem);
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)player, usedItem, this, list);
 
 
@@ -182,7 +143,8 @@ public class DeluxeFishingHook extends FishingHook {
                         final int index = l;
                         ItemStack spawnStack;
 
-                        if (targetedFish != null && this.random.nextFloat() < 0.8f) {
+                        // The first catch already went through the bait's 80% in rollCatch.
+                        if (l > 0 && targetedFish != null && this.random.nextFloat() < 0.8f) {
                             spawnStack = new ItemStack(targetedFish);
                         } else {
                             spawnStack = itemStack;
@@ -218,6 +180,51 @@ public class DeluxeFishingHook extends FishingHook {
         }
         this.discard();
         return i;
+    }
+
+    /** Rolls what this hook catches: the bait's table, the medium's (lava, void), or vanilla fishing loot. */
+    public List<ItemStack> rollCatch(ItemStack usedItem) {
+        Player player = this.getPlayerOwner();
+        if (player == null) return List.of();
+        LootParams lootParams = (new LootParams.Builder((ServerLevel)this.level()))
+                .withParameter(LootContextParams.ORIGIN, this.position())
+                .withParameter(LootContextParams.TOOL, usedItem)
+                .withParameter(LootContextParams.THIS_ENTITY, this)
+                .withLuck((float)this.luckBonus + player.getLuck())
+                .create(LootContextParamSets.FISHING);
+
+
+        //? if >=1.21 {
+        LootTable lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
+        //? } else {
+        /*LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(BuiltInLootTables.FISHING);
+        *///? }
+        if (!baitStack.isEmpty() && baitStack.getItem() instanceof BaitItem baitProperties) {
+            //? if >=1.21 {
+            lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(baitProperties.getLootTable());
+            //? } else {
+            /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(baitProperties.getLootTable());
+            *///? }
+        }
+
+
+        FishingMedium medium = FishingMedium.of(usedItem);
+        if (medium != FishingMedium.WATER) {
+            //? if >=1.21 {
+            lootTable = Objects.requireNonNull(this.level().getServer()).reloadableRegistries().getLootTable(medium.lootTable(this.level()));
+            //? } else {
+            /*lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(medium.lootTable(this.level()));
+            *///? }
+        }
+
+        final LootTable table = lootTable;
+        List<ItemStack> caught = new java.util.ArrayList<>(net.vg.fishingfrenzy.item.fish.FishCatchFilter.filter(
+                table.getRandomItems(lootParams), () -> table.getRandomItems(lootParams), this.random,
+                new net.vg.fishingfrenzy.item.fish.FishCatchFilter.Spot((ServerLevel) this.level(), this.position(), lootParams.getLuck())));
+        // Targeted bait: its fish takes the catch 80% of the time (decided now, so the bite and the journal know).
+        Item targeted = !baitStack.isEmpty() && baitStack.getItem() instanceof BaitItem bait ? bait.getTargetedFish() : null;
+        if (targeted != null) caught.replaceAll(stack -> this.random.nextFloat() < 0.8f ? new ItemStack(targeted) : stack);
+        return caught;
     }
 
     private void spawnCaughtItem(ItemStack itemStack, Player player, double d, double e, double f, int index) {

@@ -46,6 +46,12 @@ public final class FishJournalScreen extends Screen {
             .filter(f -> FishHints.shown(f)).toList());
     private int selected;
     private int left, top;
+    /** Fish already looked at in the journal; one caught since then is opened and highlighted. */
+    private final java.util.Set<String> seen = JournalSeen.load(Minecraft.getInstance());
+    private final long openedAt = System.currentTimeMillis();
+    private boolean checkedNew;
+    private int highlighted = -1;
+    private long highlightUntil;
 
     public FishJournalScreen() {
         super(Component.translatable("journal.fishingfrenzy.title"));
@@ -75,6 +81,43 @@ public final class FishJournalScreen extends Screen {
         return false;
     }
 
+    /** Opens on the first fish caught since the journal was last looked at: page turn, gold highlight. */
+    private void checkNew() {
+        if (checkedNew || minecraft.player == null) return;
+        for (int i = 0; i < fish.size(); i++) {
+            if (stat(fish.get(i), false) > 0 && !seen.contains(fish.get(i).name())) {
+                selected = i;
+                highlighted = i;
+                highlightUntil = System.currentTimeMillis() + 3000;
+                checkedNew = true;
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 0.9F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.6F, 0.8F));
+                return;
+            }
+        }
+        // The stats come back from the server a moment after opening; stop looking after that.
+        if (System.currentTimeMillis() - openedAt > 1500) checkedNew = true;
+    }
+
+    @Override
+    public void removed() {
+        for (JournalFish entry : fish) if (stat(entry, false) > 0) seen.add(entry.name());
+        JournalSeen.save(minecraft, seen);
+        super.removed();
+    }
+
+    /** 0..1, pulsing while a new entry is highlighted. */
+    private float glow() {
+        long left = highlightUntil - System.currentTimeMillis();
+        if (left <= 0) return 0;
+        float pulse = 0.5F + 0.5F * (float) Math.sin(System.currentTimeMillis() / 120.0);
+        return Math.min(1.0F, left / 600.0F) * (0.45F + 0.55F * pulse);
+    }
+
+    private static int withAlpha(int rgb, float alpha) {
+        return ((int) (alpha * 255) << 24) | (rgb & 0xFFFFFF);
+    }
+
     private int gridLeft() {
         return left + W / 4 - (COLUMNS * SLOT) / 2 + 2;
     }
@@ -93,6 +136,7 @@ public final class FishJournalScreen extends Screen {
     private boolean click(double mouseX, double mouseY) {
         int index = slotAt(mouseX, mouseY);
         if (index < 0) return false;
+        checkedNew = true;
         if (index != selected) {
             selected = index;
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
@@ -226,6 +270,8 @@ public final class FishJournalScreen extends Screen {
     }
 
     private void drawContents(Canvas c, int mouseX, int mouseY) {
+        checkNew();
+        float glow = glow();
         int leftCenter = left + W / 4 + 2, rightCenter = left + 3 * W / 4 - 2;
 
         // Left page: the catalogue.
@@ -241,6 +287,11 @@ public final class FishJournalScreen extends Screen {
             c.fill(x + 1, y + 1, SLOT - 2, SLOT - 2, i == hovered ? 0x22603A1A : 0x123B2B1B);
             c.outline(x + 1, y + 1, SLOT - 2, SLOT - 2, i == selected ? RED_INK : 0x4D3B2B1B);
             if (i == selected) c.outline(x, y, SLOT, SLOT, RED_INK);
+            if (i == highlighted && glow > 0) {
+                c.fill(x + 1, y + 1, SLOT - 2, SLOT - 2, withAlpha(GOLD_LIGHT, glow * 0.45F));
+                c.outline(x - 1, y - 1, SLOT + 2, SLOT + 2, withAlpha(GOLD, glow));
+                c.outline(x - 2, y - 2, SLOT + 4, SLOT + 4, withAlpha(GOLD_DARK, glow * 0.6F));
+            }
             if (caught) {
                 c.item(new ItemStack(entry.item()), x + (SLOT - 16) / 2, y + (SLOT - 16) / 2);
             } else {
@@ -272,7 +323,13 @@ public final class FishJournalScreen extends Screen {
 
         int frame = 38, fx = rightCenter - frame / 2, fy = top + 36;
         c.fill(fx, fy, frame, frame, 0x163B2B1B);
-        c.corners(fx, fy, frame, frame, 5, INK);
+        boolean isNew = selected == highlighted;
+        if (isNew && glow > 0) c.fill(fx, fy, frame, frame, withAlpha(GOLD_LIGHT, glow * 0.5F));
+        c.corners(fx, fy, frame, frame, 5, isNew ? GOLD_DARK : INK);
+        if (isNew) {
+            Component label = Component.translatable("journal.fishingfrenzy.new");
+            c.text(label, fx + frame + 4, fy + frame / 2 - 4, GOLD_DARK);
+        }
         if (caught > 0) {
             c.item(stack, fx + 3, fy + 3, 2.0F);
         } else {

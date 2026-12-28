@@ -10,7 +10,8 @@
     "FishingHookMediumMixin",
     "FishingHookValidityMixin",
     "RiverSpawnMixin",
-    "FishingHookCatchMixin"
+    "FishingHookCatchMixin",
+    "CatFoodMixin"
   ],
   "injectors": {
     "defaultRequire": 1

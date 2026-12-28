@@ -51,6 +51,10 @@ repositories {
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.blamejared.com/' }
     maven { url 'https://maven.shedaniel.me/' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 if (!usesLegacyLoom) {
@@ -392,6 +396,13 @@ dependencies {
             compileOnly(reiApi) { transitive = false }
             compileOnly(reiPlugin) { transitive = false }
         }
+    }
+    // Optional Jade look-at tooltips; never bundled. The dev runtime copy (-Pjade_dev=false to
+    // leave it out) only goes into runClient, never into the release jar or its dependencies.
+    def jade = "maven.modrinth:jade:${matrixValue('jade_version')}"
+    add(usesLegacyLoom ? 'modCompileOnly' : 'compileOnly', jade)
+    if (providers.gradleProperty('jade_dev').getOrElse('true').toBoolean()) {
+        add(usesLegacyLoom ? 'modLocalRuntime' : 'localRuntime', jade) { transitive = false }
     }
     if (usesLegacyLoom) {
         mappings loom.officialMojangMappings()

@@ -1,0 +1,13 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 8
+  },
+  "gives": {
+    "id": "fishingfrenzy:deluxe_fishing_rod",
+    "count": 1
+  },
+  "max_uses": 3,
+  "xp": 30,
+  "reputation_discount": 0.2
+}
