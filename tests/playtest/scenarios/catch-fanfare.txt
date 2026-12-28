@@ -1,0 +1,31 @@
+# Fishing Frenzy catch fanfare per rarity (feel prototype film).
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamemode survival
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run fill -6 56 4 6 62 14 minecraft:stone
+run fill -5 57 5 5 62 13 minecraft:water
+run fill -3 62 -3 3 62 3 minecraft:stone
+run tp @s 0.5 63 2.5 160 15
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:fishing_rod
+wait 20
+toasts clear
+chat clear
+hud on
+camera back
+wait 30
+chat clear
+film start ff_fanfare
+wait 20
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 0
+wait 50
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 1
+wait 50
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 3
+wait 80
+film stop
+quit
