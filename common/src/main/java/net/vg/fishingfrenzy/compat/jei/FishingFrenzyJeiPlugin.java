@@ -43,11 +43,11 @@ public class FishingFrenzyJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+        for (net.vg.fishingfrenzy.journal.JournalFish fish : net.vg.fishingfrenzy.journal.JournalFish.all()) {
             if (!net.vg.fishingfrenzy.journal.FishHints.shown(fish)) continue;
             List<ItemStack> stacks = new ArrayList<>();
-            stacks.add(new ItemStack(fish.getFishRegistry().get()));
-            if (fish.getBucketItemRegistry() != null) stacks.add(new ItemStack(fish.getBucketItemRegistry().get()));
+            stacks.add(new ItemStack(fish.item()));
+            if (fish.mod() != null && fish.mod().getBucketItemRegistry() != null) stacks.add(new ItemStack(fish.mod().getBucketItemRegistry().get()));
             registration.addItemStackInfo(stacks, FishHints.viewerInfo(fish).toArray(new Component[0]));
         }
         registration.addItemStackInfo(List.of(new ItemStack(ModItems.RAW_FISH_FILLET.get()), new ItemStack(ModItems.COOKED_FISH_FILLET.get())),

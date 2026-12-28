@@ -30,12 +30,12 @@ public class FishingFrenzyEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
-        for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+        for (net.vg.fishingfrenzy.journal.JournalFish fish : net.vg.fishingfrenzy.journal.JournalFish.all()) {
             if (!net.vg.fishingfrenzy.journal.FishHints.shown(fish)) continue;
             List<EmiIngredient> stacks = new ArrayList<>();
-            stacks.add(EmiStack.of(new ItemStack(fish.getFishRegistry().get())));
-            if (fish.getBucketItemRegistry() != null) stacks.add(EmiStack.of(new ItemStack(fish.getBucketItemRegistry().get())));
-            registry.addRecipe(new EmiInfoRecipe(stacks, net.vg.fishingfrenzy.journal.FishHints.viewerInfo(fish), id("/info/" + fish.getFishName())));
+            stacks.add(EmiStack.of(new ItemStack(fish.item())));
+            if (fish.mod() != null && fish.mod().getBucketItemRegistry() != null) stacks.add(EmiStack.of(new ItemStack(fish.mod().getBucketItemRegistry().get())));
+            registry.addRecipe(new EmiInfoRecipe(stacks, net.vg.fishingfrenzy.journal.FishHints.viewerInfo(fish), id("/info/" + fish.name())));
         }
         registry.addRecipe(new EmiInfoRecipe(List.of(EmiStack.of(ModItems.RAW_FISH_FILLET.get()), EmiStack.of(ModItems.COOKED_FISH_FILLET.get())),
                 List.of(Component.translatable("jei.fishingfrenzy.fillet")), id("/info/fish_fillet")));

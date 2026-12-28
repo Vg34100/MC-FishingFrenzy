@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -19,6 +20,7 @@ import net.vg.fishingfrenzy.block.TrophyPlaqueBlock;
 import net.vg.fishingfrenzy.block.TrophyPlaqueBlockEntity;
 import net.vg.fishingfrenzy.item.fish.FishManager;
 import net.vg.fishingfrenzy.item.fish.FishRegistry;
+import net.vg.fishingfrenzy.journal.JournalFish;
 import net.vg.fishingfrenzy.registry.DynamicFishSystem;
 import org.joml.Vector3f;
 //? if >=26.1 {
@@ -51,7 +53,14 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
     private static final float FISH_Y = 9.25F / 16F, PLATE_Y = 4F / 16F, PLATE_WIDTH = 7.4F / 16F;
     private static final int TEXT_COLOR = 0xFF3A240E;
 
-    private record Mount(ModelPart model, Vector3f center, float scale, float halfWidth) {}
+    /**
+     * A fish fitted to the board, with its texture ("namespace:path"), tint (white = none), an
+     * optional pattern layer drawn over it (the tropical fish's stripes) and a glow layer.
+     */
+    private record Mount(ModelPart model, Vector3f center, float scale, float halfWidth, String texture, int tint,
+                         ModelPart pattern, String patternTexture, String glowTexture) {}
+
+    private static final int WHITE = 0xFFFFFFFF;
 
     private final Map<String, Mount> mounts = new HashMap<>();
     private final Font font;
@@ -62,18 +71,28 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
         //? } else {
         /*this.font = context.getFont();
         *///? }
+        // Vanilla fish from vanilla's own models and textures; the tropical fish as a clownfish.
+        String fishTextures = "minecraft:textures/entity/fish/";
+        mounts.put("cod", measure(context.bakeLayer(ModelLayers.COD), fishTextures + "cod.png", WHITE, null, null, null));
+        mounts.put("salmon", measure(context.bakeLayer(ModelLayers.SALMON), fishTextures + "salmon.png", WHITE, null, null, null));
+        // The pufferfish is a thick ball and the clownfish short and tall, so both sit a bit smaller to keep the nameplate clear.
+        mounts.put("pufferfish", shrink(measure(context.bakeLayer(ModelLayers.PUFFERFISH_BIG), fishTextures + "pufferfish.png", WHITE, null, null, null), 0.7F));
+        mounts.put("tropical_fish", shrink(measure(context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL), fishTextures + "tropical_a.png", 0xFFF9801D,
+                context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL_PATTERN), fishTextures + "tropical_a_pattern_1.png", null), 0.85F));
         for (FishRegistry fish : FishManager.FISH_REGISTRIES) {
+            String name = fish.getFishName();
             try {
-                ModelPart model = context.bakeLayer(new ModelLayerLocation(id(fish.getFishName()), "main"));
-                mounts.put(fish.getFishName(), measure(model));
+                ModelPart model = context.bakeLayer(new ModelLayerLocation(id(name), "main"));
+                String glow = DynamicFishSystem.GLOWING_FISH.contains(name) ? Constants.MOD_ID + ":textures/entity/" + name + "_glow.png" : null;
+                mounts.put(name, measure(model, Constants.MOD_ID + ":textures/entity/" + name + ".png", WHITE, null, null, glow));
             } catch (RuntimeException e) {
-                Constants.LOGGER.warn("Trophy plaque: no model for {}", fish.getFishName());
+                Constants.LOGGER.warn("Trophy plaque: no model for {}", name);
             }
         }
     }
 
     /** Fits a fish model onto the board: its bounds in model space, and how far to scale it. */
-    private static Mount measure(ModelPart model) {
+    private static Mount measure(ModelPart model, String texture, int tint, ModelPart pattern, String patternTexture, String glowTexture) {
         Vector3f min = new Vector3f(Float.MAX_VALUE), max = new Vector3f(-Float.MAX_VALUE);
         model.visit(new PoseStack(), (pose, path, index, cube) -> {
             for (int corner = 0; corner < 8; corner++) {
@@ -88,7 +107,11 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
         });
         Vector3f size = new Vector3f(max).sub(min);
         float scale = Math.min(MAX_LENGTH / Math.max(size.z, 1e-3F), MAX_HEIGHT / Math.max(size.y, 1e-3F));
-        return new Mount(model, new Vector3f(min).add(max).mul(0.5F), scale, size.x * scale / 2F);
+        return new Mount(model, new Vector3f(min).add(max).mul(0.5F), scale, size.x * scale / 2F, texture, tint, pattern, patternTexture, glowTexture);
+    }
+
+    private static Mount shrink(Mount m, float factor) {
+        return new Mount(m.model(), m.center(), m.scale() * factor, m.halfWidth() * factor, m.texture(), m.tint(), m.pattern(), m.patternTexture(), m.glowTexture());
     }
 
     private static void rotate(PoseStack poseStack, org.joml.Quaternionf rotation) {
@@ -115,8 +138,8 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
         poseStack.translate(-mount.center().x, -mount.center().y, -mount.center().z);
     }
 
-    private static Component name(FishRegistry fish) {
-        return new ItemStack(fish.getFishRegistry().get()).getHoverName();
+    private static Component name(JournalFish fish) {
+        return new ItemStack(fish.item()).getHoverName();
     }
 
     private static String details(int lengthMm, String angler) {
@@ -146,8 +169,8 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
     public void extractRenderState(TrophyPlaqueBlockEntity plaque, State state, float partialTicks, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(plaque, state, partialTicks, camera, breakProgress);
         state.facing = plaque.getBlockState().getValue(TrophyPlaqueBlock.FACING);
-        FishRegistry fish = plaque.fishRegistry();
-        state.fish = fish == null ? null : fish.getFishName();
+        JournalFish fish = plaque.fish();
+        state.fish = fish == null ? null : fish.name();
         if (fish != null) {
             state.name = name(fish);
             state.details = details(plaque.lengthMm(), plaque.angler());
@@ -163,9 +186,12 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
 
         poseStack.pushPose();
         placeFish(poseStack, mount);
-        collector.submitModelPart(mount.model(), poseStack, RenderTypes.entityCutout(texture(state.fish, "")), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
-        if (DynamicFishSystem.GLOWING_FISH.contains(state.fish)) {
-            collector.submitModelPart(mount.model(), poseStack, RenderTypes.eyes(texture(state.fish, "_glow")), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+        submitPart(collector, mount.model(), poseStack, RenderTypes.entityCutout(texture(mount.texture())), state.lightCoords, mount.tint());
+        if (mount.pattern() != null) {
+            submitPart(collector, mount.pattern(), poseStack, RenderTypes.entityCutout(texture(mount.patternTexture())), state.lightCoords, WHITE);
+        }
+        if (mount.glowTexture() != null) {
+            submitPart(collector, mount.model(), poseStack, RenderTypes.eyes(texture(mount.glowTexture())), state.lightCoords, WHITE);
         }
         poseStack.popPose();
 
@@ -183,8 +209,16 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
         poseStack.popPose();
     }
 
-    private static Identifier texture(String fish, String suffix) {
-        return Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/" + fish + suffix + ".png");
+    private static void submitPart(SubmitNodeCollector collector, ModelPart part, PoseStack poseStack, RenderType type, int light, int tint) {
+        //? if >=26.3 {
+        /*collector.submitModelPart(part, poseStack, type, light, OverlayTexture.NO_OVERLAY, (net.minecraft.client.renderer.texture.UvMapping) null, tint);
+        *///? } else {
+        collector.submitModelPart(part, poseStack, type, light, OverlayTexture.NO_OVERLAY, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null, tint, null);
+        //? }
+    }
+
+    private static Identifier texture(String id) {
+        return Identifier.parse(id);
     }
 
     private static Identifier id(String path) {
@@ -193,17 +227,20 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
     //? } else {
     /*@Override
     public void render(TrophyPlaqueBlockEntity plaque, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
-        FishRegistry fish = plaque.fishRegistry();
-        Mount mount = fish == null ? null : mounts.get(fish.getFishName());
+        JournalFish fish = plaque.fish();
+        Mount mount = fish == null ? null : mounts.get(fish.name());
         if (mount == null) return;
         poseStack.pushPose();
         faceOut(poseStack, plaque.getBlockState().getValue(TrophyPlaqueBlock.FACING));
 
         poseStack.pushPose();
         placeFish(poseStack, mount);
-        mount.model().render(poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(texture(fish.getFishName(), ""))), light, OverlayTexture.NO_OVERLAY);
-        if (DynamicFishSystem.GLOWING_FISH.contains(fish.getFishName())) {
-            mount.model().render(poseStack, buffers.getBuffer(RenderType.eyes(texture(fish.getFishName(), "_glow"))), light, OverlayTexture.NO_OVERLAY);
+        renderPart(mount.model(), poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(texture(mount.texture()))), light, mount.tint());
+        if (mount.pattern() != null) {
+            renderPart(mount.pattern(), poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(texture(mount.patternTexture()))), light, WHITE);
+        }
+        if (mount.glowTexture() != null) {
+            renderPart(mount.model(), poseStack, buffers.getBuffer(RenderType.eyes(texture(mount.glowTexture()))), light, WHITE);
         }
         poseStack.popPose();
 
@@ -221,8 +258,20 @@ public class TrophyPlaqueRenderer implements BlockEntityRenderer<TrophyPlaqueBlo
         poseStack.popPose();
     }
 
-    private static ResourceLocation texture(String fish, String suffix) {
-        return id("textures/entity/" + fish + suffix + ".png");
+    private static void renderPart(ModelPart part, PoseStack poseStack, com.mojang.blaze3d.vertex.VertexConsumer buffer, int light, int tint) {
+        //? if >=1.21 {
+        part.render(poseStack, buffer, light, OverlayTexture.NO_OVERLAY, tint);
+        //? } else {
+        /^part.render(poseStack, buffer, light, OverlayTexture.NO_OVERLAY, ((tint >> 16) & 255) / 255F, ((tint >> 8) & 255) / 255F, (tint & 255) / 255F, 1F);
+        ^///? }
+    }
+
+    private static ResourceLocation texture(String id) {
+        //? if >=1.21 {
+        return ResourceLocation.parse(id);
+        //? } else {
+        /^return new ResourceLocation(id);
+        ^///? }
     }
 
     private static ResourceLocation id(String path) {

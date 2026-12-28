@@ -95,12 +95,9 @@ public final class RealHooks {
 
     /** server ...#record FISH : the journal records five catches of FISH (setup, so the plaque has a size to show). */
     public static void record(ServerPlayer player, String args) {
-        for (FishRegistry f : FishManager.FISH_REGISTRIES) {
-            if (!f.getFishName().equals(args.trim())) continue;
-            for (int i = 0; i < 5; i++) FishJournal.record(player, List.of(new ItemStack(f.getFishRegistry().get())));
-            return;
-        }
-        throw new IllegalArgumentException("no fish " + args);
+        var f = net.vg.fishingfrenzy.journal.JournalFish.byName(args.trim());
+        if (f == null) throw new IllegalArgumentException("no fish " + args);
+        for (int i = 0; i < 5; i++) FishJournal.record(player, List.of(new ItemStack(f.item())));
     }
 
     /** aim @...#nearest TYPE R : the middle of the nearest entity of that type within R blocks (client view). */
