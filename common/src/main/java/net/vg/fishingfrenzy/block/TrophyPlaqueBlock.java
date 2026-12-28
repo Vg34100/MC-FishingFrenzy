@@ -114,6 +114,7 @@ public class TrophyPlaqueBlock extends Block implements EntityBlock {
             plaque.mount(fish, biggest > 0 ? biggest : fish.typicalLengthMm(), player.getName().getString());
             if (!player.getAbilities().instabuild) held.shrink(1);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+            thunk(level, pos, 0.75F, 14);
         }
         return true;
     }
@@ -126,9 +127,60 @@ public class TrophyPlaqueBlock extends Block implements EntityBlock {
             ItemStack fish = plaque.takeDown();
             if (!player.getInventory().add(fish)) Block.popResource(level, pos, fish);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+            thunk(level, pos, 1.1F, 6);
         }
         return true;
     }
+
+    /** A wooden knock and a puff of sawdust off the board as a fish goes up (or comes down). */
+    private static void thunk(Level level, BlockPos pos, float pitch, int dust) {
+        level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, pitch);
+        level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, pitch * 0.8F);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            BlockState planks = net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState();
+            Direction facing = level.getBlockState(pos).getValue(FACING);
+            double x = pos.getX() + 0.5D - facing.getStepX() * 0.35D, z = pos.getZ() + 0.5D - facing.getStepZ() * 0.35D;
+            server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, planks),
+                    x, pos.getY() + 0.5D, z, dust, 0.3D, 0.3D, 0.3D, 0.05D);
+        }
+    }
+
+    // ------------------------------------------------------------------ comparator
+
+    /** Comparator signal by the mounted fish's rarity: empty 0, common 3, uncommon 6, rare 10, legendary 15. */
+    public static int signalFor(net.vg.fishingfrenzy.journal.JournalFish fish) {
+        if (fish == null) return 0;
+        return new int[]{3, 6, 10, 15}[Math.max(0, Math.min(3, fish.quality()))];
+    }
+
+    //? if >=1.21 {
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+    //? } else {
+    /*@Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+    *///? }
+
+    //? if >=26.1 {
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return level.getBlockEntity(pos) instanceof TrophyPlaqueBlockEntity plaque ? signalFor(plaque.fish()) : 0;
+    }
+    //? } else if >=1.21 {
+    /*@Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof TrophyPlaqueBlockEntity plaque ? signalFor(plaque.fish()) : 0;
+    }
+    *///? } else {
+    /*@Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof TrophyPlaqueBlockEntity plaque ? signalFor(plaque.fish()) : 0;
+    }
+    *///? }
 
     //? if >=26.1 {
     @Override

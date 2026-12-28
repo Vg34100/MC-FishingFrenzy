@@ -23,5 +23,6 @@ public class FishingRodHookedTriggerMixin {
     @Inject(method = "trigger", at = @At("HEAD"))
     private void fishingfrenzy$recordCatch(ServerPlayer player, ItemStack rod, FishingHook hook, Collection<ItemStack> items, CallbackInfo ci) {
         FishJournal.record(player, items);
+        net.vg.fishingfrenzy.feel.CatchTrail.follow(hook, items);
     }
 }

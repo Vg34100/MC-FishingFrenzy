@@ -297,5 +297,16 @@
   "tag.item.forge.cooked_fishes": "Cooked Fishes",
   "tag.item.fishingfrenzy.fillet_fish": "Fish That Make Fillets",
   "block.fishingfrenzy.trophy_plaque": "Trophy Plaque",
-  "item.fishingfrenzy.trophy_plaque": "Trophy Plaque"
+  "item.fishingfrenzy.trophy_plaque": "Trophy Plaque",
+  "journal.fishingfrenzy.new": "New",
+  "jade.fishingfrenzy.plaque.empty": "Use a fish on it to mount it",
+  "jade.fishingfrenzy.plaque.length": "Length: %s",
+  "jade.fishingfrenzy.plaque.angler": "Caught by: %s",
+  "jade.fishingfrenzy.plaque.day": "Mounted on day %s",
+  "jade.fishingfrenzy.plaque.signal": "Comparator signal: %s",
+  "jade.fishingfrenzy.fish.caught": "In your journal, caught %s",
+  "jade.fishingfrenzy.fish.not_caught": "Not caught yet",
+  "jade.fishingfrenzy.fish.breeds": "Breeds with: %s",
+  "config.jade.plugin_fishingfrenzy.trophy_plaque": "Trophy plaque",
+  "config.jade.plugin_fishingfrenzy.fish": "Fish rarity and journal"
 }

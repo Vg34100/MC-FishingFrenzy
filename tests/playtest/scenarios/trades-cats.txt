@@ -1,0 +1,172 @@
+# Fisherman trades (buys mod fish, sells bait at journeyman and a Deluxe rod at master) and
+# taming and breeding cats with mod fish, all with real clicks.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamerule send_command_feedback false
+run gamerule advance_time false
+run gamerule spawn_mobs false
+run fill -6 62 -6 6 62 12 minecraft:stone
+run fill -6 63 -6 6 70 12 minecraft:air
+run gamemode survival
+wait 20
+echo === novice buys anchovies
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 1 fishingfrenzy:anchovy
+run clear @s
+run give @s fishingfrenzy:anchovy 14
+run tp @s 0.5 63 2.5 0 10
+wait 20
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:anchovy
+wait 5
+toasts clear
+wait 2
+screenshot trade_anchovy
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv minecraft:emerald 1
+inventory
+run kill @e[type=minecraft:villager]
+echo === journeyman sells bait
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 3 fishingfrenzy:worm_bait
+run give @s minecraft:emerald 2
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:worm_bait
+wait 5
+toasts clear
+wait 2
+screenshot trade_worm_bait
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv fishingfrenzy:worm_bait 6
+run kill @e[type=minecraft:villager]
+echo === master sells a deluxe rod
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 5 fishingfrenzy:deluxe_fishing_rod
+run clear @s
+run give @s minecraft:emerald 8
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:deluxe_fishing_rod
+wait 5
+toasts clear
+wait 2
+screenshot trade_deluxe_rod
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv fishingfrenzy:deluxe_fishing_rod 1
+inventory
+run kill @e[type=minecraft:villager]
+echo === cats
+run fill -3 63 3 4 64 10 minecraft:glass
+run fill -2 63 4 3 64 9 minecraft:air
+run summon minecraft:cat 0.5 63 7.5 {PersistenceRequired:1b}
+run summon minecraft:cat 1.5 63 8.5 {PersistenceRequired:1b}
+run clear @s
+run give @s fishingfrenzy:anchovy 40
+run tp @s 0.5 63 4.5 0 30
+wait 20
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+click right
+wait 20
+expect net.vg.fishingfrenzy.playtest.MoreHooks#cats 2 0
+screenshot cats_tamed
+echo stand both up with an empty hand, then feed them to breed
+run item replace entity @s weapon.mainhand with minecraft:air
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 0
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 1
+click right
+wait 8
+run item replace entity @s weapon.mainhand with fishingfrenzy:anchovy 10
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 0
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 1
+click right
+wait 10
+screenshot cats_love
+waitfor 900 net.vg.fishingfrenzy.playtest.MoreHooks#cats 2 1
+wait 20
+screenshot cats_kitten
+quit
