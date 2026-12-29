@@ -1,22 +1,28 @@
-# Fisherman trades (buys mod fish, sells bait at journeyman and a Deluxe rod at master) and
-# taming and breeding cats with mod fish, all with real clicks.
+# Fisherman trades (all 8: buys mod fish at novice/apprentice/expert, sells bait at journeyman and a
+# Deluxe rod at master), the fish tags, and taming and breeding cats and befriending an ocelot with
+# mod fish, all with real clicks. Works on every version (both gamerule spellings are sent).
 world flat
 wait 60
 run time set noon
 run weather clear
+run gamerule sendCommandFeedback false
 run gamerule send_command_feedback false
+run gamerule doDaylightCycle false
 run gamerule advance_time false
+run gamerule doMobSpawning false
 run gamerule spawn_mobs false
-run fill -6 62 -6 6 62 12 minecraft:stone
-run fill -6 63 -6 6 70 12 minecraft:air
+run fill -8 62 -6 8 62 12 minecraft:stone
+run fill -8 63 -6 8 70 12 minecraft:air
 run gamemode survival
 wait 20
-echo === novice buys anchovies
+echo === tags
+expect net.vg.fishingfrenzy.playtest.MoreHooks#tags
+run tp @s 0.5 63 2.5 0 10
+echo === level 1 fisherman: fishingfrenzy:anchovy 14 -> minecraft:emerald 1
 server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 1 fishingfrenzy:anchovy
 run clear @s
 run give @s fishingfrenzy:anchovy 14
-run tp @s 0.5 63 2.5 0 10
-wait 20
+wait 10
 aim @entity minecraft:villager 6
 wait 3
 click right
@@ -33,10 +39,80 @@ release left.shift
 wait 5
 screen close
 expectinv minecraft:emerald 1
-inventory
 run kill @e[type=minecraft:villager]
-echo === journeyman sells bait
+wait 5
+echo === level 1 fisherman: fishingfrenzy:bream 10 -> minecraft:emerald 1
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 1 fishingfrenzy:bream
+run clear @s
+run give @s fishingfrenzy:bream 10
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:bream
+wait 5
+toasts clear
+wait 2
+screenshot trade_bream
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv minecraft:emerald 1
+run kill @e[type=minecraft:villager]
+wait 5
+echo === level 2 fisherman: fishingfrenzy:bullhead 10 -> minecraft:emerald 1
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 2 fishingfrenzy:bullhead
+run clear @s
+run give @s fishingfrenzy:bullhead 10
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:bullhead
+wait 5
+toasts clear
+wait 2
+screenshot trade_bullhead
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv minecraft:emerald 1
+run kill @e[type=minecraft:villager]
+wait 5
+echo === level 2 fisherman: fishingfrenzy:albacore 8 -> minecraft:emerald 1
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 2 fishingfrenzy:albacore
+run clear @s
+run give @s fishingfrenzy:albacore 8
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:albacore
+wait 5
+toasts clear
+wait 2
+screenshot trade_albacore
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv minecraft:emerald 1
+run kill @e[type=minecraft:villager]
+wait 5
+echo === level 3 fisherman: minecraft:emerald 2 -> fishingfrenzy:worm_bait 6
 server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 3 fishingfrenzy:worm_bait
+run clear @s
 run give @s minecraft:emerald 2
 wait 10
 aim @entity minecraft:villager 6
@@ -56,7 +132,54 @@ wait 5
 screen close
 expectinv fishingfrenzy:worm_bait 6
 run kill @e[type=minecraft:villager]
-echo === master sells a deluxe rod
+wait 5
+echo === level 3 fisherman: minecraft:emerald 5 -> fishingfrenzy:wild_bait 3
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 3 fishingfrenzy:wild_bait
+run clear @s
+run give @s minecraft:emerald 5
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:wild_bait
+wait 5
+toasts clear
+wait 2
+screenshot trade_wild_bait
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv fishingfrenzy:wild_bait 3
+run kill @e[type=minecraft:villager]
+wait 5
+echo === level 4 fisherman: fishingfrenzy:woodskip 8 -> minecraft:emerald 1
+server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 4 fishingfrenzy:woodskip
+run clear @s
+run give @s fishingfrenzy:woodskip 8
+wait 10
+aim @entity minecraft:villager 6
+wait 3
+click right
+wait 15
+expectscreen MerchantScreen
+click left @net.vg.fishingfrenzy.playtest.MoreHooks#offer fishingfrenzy:woodskip
+wait 5
+toasts clear
+wait 2
+screenshot trade_woodskip
+hold left.shift
+click left @slot 2
+release left.shift
+wait 5
+screen close
+expectinv minecraft:emerald 1
+run kill @e[type=minecraft:villager]
+wait 5
+echo === level 5 fisherman: minecraft:emerald 8 -> fishingfrenzy:deluxe_fishing_rod 1
 server net.vg.fishingfrenzy.playtest.MoreHooks#fisherman 0.5 63 5.5 5 fishingfrenzy:deluxe_fishing_rod
 run clear @s
 run give @s minecraft:emerald 8
@@ -77,80 +200,146 @@ release left.shift
 wait 5
 screen close
 expectinv fishingfrenzy:deluxe_fishing_rod 1
-inventory
 run kill @e[type=minecraft:villager]
-echo === cats
-run fill -3 63 3 4 64 10 minecraft:glass
-run fill -2 63 4 3 64 9 minecraft:air
-run summon minecraft:cat 0.5 63 7.5 {PersistenceRequired:1b}
-run summon minecraft:cat 1.5 63 8.5 {PersistenceRequired:1b}
+wait 5
+echo === cats: a 3x1 pit two deep, so the wild cats can't run off (they avoid players)
+run gamemode creative
+run fill -2 59 5 2 62 7 minecraft:stone
+run fill -1 61 6 1 62 6 minecraft:air
+run summon minecraft:cat -0.5 61 6.5 {PersistenceRequired:1b}
+run summon minecraft:cat 1.5 61 6.5 {PersistenceRequired:1b}
 run clear @s
-run give @s fishingfrenzy:anchovy 40
-run tp @s 0.5 63 4.5 0 30
+run item replace entity @s weapon.mainhand with fishingfrenzy:anchovy 64
+run tp @s 0.5 63 5.95 0 60
 wait 20
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
 wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
 click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
+aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat wild
+wait 2
+click right
+wait 8
 wait 20
 expect net.vg.fishingfrenzy.playtest.MoreHooks#cats 2 0
+hud off
+look 0 60
+wait 5
 screenshot cats_tamed
-echo stand both up with an empty hand, then feed them to breed
+hud on
+echo stand both up with an empty hand, then feed each an anchovy to breed them
 run item replace entity @s weapon.mainhand with minecraft:air
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 0
 click right
@@ -165,8 +354,99 @@ wait 8
 aim @net.vg.fishingfrenzy.playtest.MoreHooks#cat 1
 click right
 wait 10
+look 0 60
 screenshot cats_love
 waitfor 900 net.vg.fishingfrenzy.playtest.MoreHooks#cats 2 1
-wait 20
+wait 10
+hud off
+look 0 60
 screenshot cats_kitten
+wait 60
+screenshot cats_kitten2
+run tp @s 0.5 63 4.2 0 35
+wait 10
+screenshot cats_kitten3
+hud on
+echo === ocelot: fed bream until it trusts the player
+# Vanilla's tempt goal drops (and the ocelot won't trust) when a nearby player's pitch is more than
+# 5 degrees off the last one it saw from far away (0 if never), so the ocelot sits at eye level in a
+# one-wide corridor (floor of daylight detectors) and the player looks dead level along it.
+run item replace entity @s weapon.mainhand with minecraft:air
+run fill 5 63 4 7 67 8 minecraft:stone
+run fill 6 64 5 6 64 7 minecraft:daylight_detector
+run fill 6 65 5 6 66 7 minecraft:air
+run fill 6 63 4 6 64 4 minecraft:air
+run tp @s 6.5 63 4.5 0 0
+look 0 0
+wait 10
+run summon minecraft:ocelot 6.5 64.4 7.5 {PersistenceRequired:1b}
+wait 20
+run item replace entity @s weapon.mainhand with fishingfrenzy:bream 64
+wait 60
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+click right
+wait 10
+wait 20
+expect net.vg.fishingfrenzy.playtest.MoreHooks#ocelots 1
+hud off
+wait 5
+screenshot ocelot_trusting
+hud on
 quit
