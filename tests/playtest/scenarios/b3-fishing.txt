@@ -303,8 +303,8 @@ expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 7 64 -3 catfish
 expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator 7 64 -5 15
 run item replace entity @s weapon.mainhand with minecraft:air
 hud off
-run tp @s 0.5 72 -25 0 35
-wait 30
+run tp @s 0.5 70 -24 0 30
+wait 60
 screenshot trophy_wall_signal
 run tp @s 0.5 63.5 1.2 180 6
 wait 20
@@ -330,12 +330,12 @@ run summon fishingfrenzy:catfish 0.5 61.6 8.5 {NoAI:1b,PersistenceRequired:1b}
 run summon minecraft:cod 3.5 61.6 8.5 {NoAI:1b,PersistenceRequired:1b}
 run effect give @s water_breathing infinite 0 true
 run effect give @s night_vision infinite 0 true
-run tp @s 0.5 60 4 0 0
+run tp @s 0.5 63 3.5 0 30
 wait 20
-aim @entity fishingfrenzy:catfish 10
+aim @entity fishingfrenzy:catfish 12
 wait 40
 screenshot jade_fish_catfish
-aim @entity minecraft:cod 10
+aim @entity minecraft:cod 12
 wait 40
 screenshot jade_fish_cod
 quit
