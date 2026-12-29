@@ -158,18 +158,18 @@ film start ff_legendary_catch 30
 click right
 wait 20
 waitfor 1800 net.vg.fishingfrenzy.playtest.RealHooks#biting
-expect net.vg.fishingfrenzy.playtest.MoreHooks#onLine 3
-wait 6
+wait 2
 screenshot legendary_bite
-wait 4
+expect net.vg.fishingfrenzy.playtest.MoreHooks#onLine 3
 click right
-wait 6
+wait 5
 screenshot legendary_trail
-wait 14
+wait 10
 screenshot legendary_fanfare
 wait 40
 film stop
 camera first
+expect net.vg.fishingfrenzy.playtest.RealHooks#caught
 server net.vg.fishingfrenzy.playtest.JournalHooks#stats
 echo === journal: opens on the first fish caught since last look, vanilla fish first
 run item replace entity @s weapon.mainhand with fishingfrenzy:fish_journal
@@ -303,10 +303,10 @@ expect net.vg.fishingfrenzy.playtest.PlaqueHooks#holds 7 64 -3 catfish
 expect net.vg.fishingfrenzy.playtest.MoreHooks#comparator 7 64 -5 15
 run item replace entity @s weapon.mainhand with minecraft:air
 hud off
-run tp @s 0.5 86 -12 0 90
+run tp @s 0.5 72 -25 0 35
 wait 30
 screenshot trophy_wall_signal
-run tp @s 0.5 63.5 2.6 180 8
+run tp @s 0.5 63.5 1.2 180 6
 wait 20
 screenshot trophy_wall_front
 hud on
