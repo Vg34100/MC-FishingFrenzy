@@ -357,23 +357,32 @@ wait 10
 look 0 60
 screenshot cats_love
 waitfor 900 net.vg.fishingfrenzy.playtest.MoreHooks#cats 2 1
-wait 20
+wait 10
 hud off
 look 0 60
-wait 5
 screenshot cats_kitten
+wait 60
+screenshot cats_kitten2
+run tp @s 0.5 63 4.2 0 35
+wait 10
+screenshot cats_kitten3
 hud on
-echo === ocelot: same kind of pit, fed bream until it trusts the player
-run fill 4 59 5 8 62 7 minecraft:stone
-run fill 5 61 6 7 62 6 minecraft:air
-run summon minecraft:ocelot 6.5 61 6.5 {PersistenceRequired:1b}
+echo === ocelot: fed bream until it trusts the player
+# Vanilla's tempt goal drops (and the ocelot won't trust) when a nearby player's pitch is more than
+# 5 degrees off the last one it saw from far away (0 if never), so the ocelot sits at eye level in a
+# one-wide corridor (floor of daylight detectors) and the player looks dead level along it.
+run item replace entity @s weapon.mainhand with minecraft:air
+run fill 5 63 4 7 67 8 minecraft:stone
+run fill 6 64 5 6 64 7 minecraft:daylight_detector
+run fill 6 65 5 6 66 7 minecraft:air
+run fill 6 63 4 6 64 4 minecraft:air
+run tp @s 6.5 63 4.5 0 0
+look 0 0
+wait 10
+run summon minecraft:ocelot 6.5 64.4 7.5 {PersistenceRequired:1b}
+wait 20
 run item replace entity @s weapon.mainhand with fishingfrenzy:bream 64
-run tp @s 6.5 63 5.95 0 60
-wait 40
-# ocelots get scared off the tempt (and won't trust) when the player turns more than 5 degrees,
-# so aim once, let it calm down and come over, then click without turning much
-aim @net.vg.fishingfrenzy.playtest.MoreHooks#ocelot
-wait 120
+wait 60
 click right
 wait 10
 click right
@@ -386,8 +395,6 @@ click right
 wait 10
 click right
 wait 10
-aim @net.vg.fishingfrenzy.playtest.MoreHooks#ocelot
-wait 3
 click right
 wait 10
 click right
@@ -400,8 +407,6 @@ click right
 wait 10
 click right
 wait 10
-aim @net.vg.fishingfrenzy.playtest.MoreHooks#ocelot
-wait 3
 click right
 wait 10
 click right
@@ -414,8 +419,6 @@ click right
 wait 10
 click right
 wait 10
-aim @net.vg.fishingfrenzy.playtest.MoreHooks#ocelot
-wait 3
 click right
 wait 10
 click right
@@ -428,8 +431,6 @@ click right
 wait 10
 click right
 wait 10
-aim @net.vg.fishingfrenzy.playtest.MoreHooks#ocelot
-wait 3
 click right
 wait 10
 click right
@@ -444,4 +445,8 @@ click right
 wait 10
 wait 20
 expect net.vg.fishingfrenzy.playtest.MoreHooks#ocelots 1
+hud off
+wait 5
+screenshot ocelot_trusting
+hud on
 quit

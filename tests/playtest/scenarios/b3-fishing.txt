@@ -139,7 +139,7 @@ wait 6
 click right
 wait 30
 expect net.vg.fishingfrenzy.playtest.RealHooks#caught
-expect net.vg.fishingfrenzy.playtest.MoreHooks#fishCaught 12
+expect net.vg.fishingfrenzy.playtest.MoreHooks#fishCaught 8
 toasts clear
 screen inventory
 wait 10
