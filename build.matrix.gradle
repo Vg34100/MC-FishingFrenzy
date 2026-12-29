@@ -401,7 +401,7 @@ dependencies {
     // leave it out) only goes into runClient, never into the release jar or its dependencies.
     def jade = "maven.modrinth:jade:${matrixValue('jade_version')}"
     add(usesLegacyLoom ? 'modCompileOnly' : 'compileOnly', jade)
-    if (providers.gradleProperty('jade_dev').getOrElse('true').toBoolean()) {
+    if (providers.gradleProperty('jade_dev').getOrElse(matrix.getProperty('jade_dev', 'true')).toBoolean()) {
         add(usesLegacyLoom ? 'modLocalRuntime' : 'localRuntime', jade) { transitive = false }
     }
     if (usesLegacyLoom) {
