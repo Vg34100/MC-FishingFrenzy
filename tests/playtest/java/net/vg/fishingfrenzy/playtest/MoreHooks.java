@@ -62,6 +62,16 @@ public final class MoreHooks {
         return out;
     }
 
+    private static net.minecraft.tags.TagKey<Item> itemTag(String path) {
+        //#if >=26.1
+        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.withDefaultNamespace(path));
+        //#elif >=1.21
+        //return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.withDefaultNamespace(path));
+        //#else
+        //return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("minecraft", path));
+        //#endif
+    }
+
     /** expect ...#tags : every raw mod fish is in #minecraft:fishes, #minecraft:cat_food and #minecraft:ocelot_food. */
     public static boolean tags(Minecraft mc, String args) throws Exception {
         return onServer(mc, player -> {
@@ -70,8 +80,8 @@ public final class MoreHooks {
             for (Item item : fish) {
                 ItemStack s = new ItemStack(item);
                 if (s.is(ItemTags.FISHES)) fishes++;
-                if (s.is(ItemTags.CAT_FOOD)) cat++;
-                if (s.is(ItemTags.OCELOT_FOOD)) ocelot++;
+                if (s.is(itemTag("cat_food"))) cat++;
+                if (s.is(itemTag("ocelot_food"))) ocelot++;
             }
             Playtest.note("TAGS of " + fish.size() + " raw fish: fishes=" + fishes + " cat_food=" + cat + " ocelot_food=" + ocelot);
             return fishes == fish.size() && cat == fish.size() && ocelot == fish.size();
@@ -89,8 +99,13 @@ public final class MoreHooks {
             ServerLevel level = (ServerLevel) player.level();
             Vec3 pos = new Vec3(Double.parseDouble(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]));
             int n = Integer.parseInt(a[3]);
+            //#if >=1.21
             LootTable table = level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
             LootTable fishTable = level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING_FISH);
+            //#else
+            //LootTable table = level.getServer().getLootData().getLootTable(BuiltInLootTables.FISHING);
+            //LootTable fishTable = level.getServer().getLootData().getLootTable(BuiltInLootTables.FISHING_FISH);
+            //#endif
             LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos)
                     .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD)).withLuck(0).create(LootContextParamSets.FISHING);
             List<String> raw = new ArrayList<>();
@@ -103,7 +118,9 @@ public final class MoreHooks {
                 FishRules rules = FishRules.of(f, level);
                 if (rules.bitesAt(f, level, block, pos.y)) total += Math.max(0, Mth.floor(rules.catchWeight));
             }
-            int mod = 0, vanilla = 0, other = 0, leaked = 0;
+            int mod = 0, vanilla = 0, other = 0, leaked = 0, treasure = 0;
+            java.util.Set<String> treasures = java.util.Set.of("minecraft:bow", "minecraft:enchanted_book", "minecraft:fishing_rod",
+                    "minecraft:name_tag", "minecraft:nautilus_shell", "minecraft:saddle");
             Map<String, Integer> counts = new TreeMap<>();
             for (int i = 0; i < n; i++) {
                 List<ItemStack> out = FishCatchFilter.filter(table.getRandomItems(params), () -> table.getRandomItems(params), level.getRandom(),
@@ -115,6 +132,7 @@ public final class MoreHooks {
                     if (id.startsWith("fishingfrenzy:")) mod++;
                     else if (s.is(ItemTags.FISHES)) vanilla++;
                     else other++;
+                    if (treasures.contains(id)) treasure++;
                 }
             }
             double measured = 100.0 * mod / Math.max(1, mod + vanilla);
@@ -122,6 +140,7 @@ public final class MoreHooks {
             Playtest.note(String.format("ODDS %d rolls: mod fish %d, vanilla fish %d, other %d, markers leaked %d; mod share of fish %.1f%% (expected %.1f%%, weights here total %d)",
                     n, mod, vanilla, other, leaked, measured, expected, total));
             Playtest.note("ODDS catches " + counts);
+            Playtest.note(String.format("ODDS of %d rolls: Fishing Frenzy fish %d, vanilla fish %d, treasure %d, junk %d", n, mod, vanilla, treasure, other - treasure));
             return leaked == 0 && Math.abs(measured - expected) < 4.0;
         });
     }
@@ -162,8 +181,13 @@ public final class MoreHooks {
                 for (Path p : files.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(p);
             }
         }
+        //#if >=26.1
         int format = SharedConstants.getCurrentVersion().packVersion(PackType.SERVER_DATA).major();
         write(root, "pack.mcmeta", "{\"pack\":{\"description\":\"ff feel test\",\"min_format\":" + format + ",\"max_format\":" + format + "}}");
+        //#else
+        //int format = SharedConstants.getCurrentVersion().getPackVersion(PackType.SERVER_DATA);
+        //write(root, "pack.mcmeta", "{\"pack\":{\"description\":\"ff feel test\",\"pack_format\":" + format + "}}");
+        //#endif
         String[] a = args.trim().split("\\s+");
         for (int i = 0; i + 1 < a.length; i += 2) {
             write(root, "data/fishingfrenzy/fish_rules/" + a[i] + ".json",
@@ -201,7 +225,11 @@ public final class MoreHooks {
                 Double.parseDouble(a[0]) + 1, Double.parseDouble(a[1]) + 2, Double.parseDouble(a[2]) + 1);
         for (int tries = 0; tries < 80; tries++) {
             level.getServer().getCommands().performPrefixedCommand(source, summon);
+            //#if >=26.1
             for (var v : level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class, box, e -> e.entityTags().contains("ff_trade"))) {
+            //#else
+            //for (var v : level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, box, e -> e.getTags().contains("ff_trade"))) {
+            //#endif
                 List<String> offers = new ArrayList<>();
                 boolean has = false;
                 for (var offer : v.getOffers()) {
@@ -262,7 +290,37 @@ public final class MoreHooks {
         return n[0] >= Integer.parseInt(a[0]) && n[1] >= Integer.parseInt(a[1]);
     }
 
-    /** aim @...#cat wild|N : the middle of the nearest untamed cat (any cat if all are tame), or the Nth nearest cat (client view). */
+    /** expect ...#ocelots TRUSTING : at least that many ocelots within 16 blocks trust the player. */
+    public static boolean ocelots(Minecraft mc, String args) throws Exception {
+        int n = onServer(mc, player -> {
+            int trusting = 0;
+            for (Entity e : player.level().getEntities(player, player.getBoundingBox().inflate(16),
+                    e -> String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())).equals("minecraft:ocelot"))) {
+                try {
+                    var m = e.getClass().getDeclaredMethod("isTrusting");
+                    m.setAccessible(true);
+                    if ((boolean) m.invoke(e)) trusting++;
+                } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
+            }
+            return trusting;
+        });
+        Playtest.note("ocelots trusting: " + n);
+        return n >= Integer.parseInt(args.trim());
+    }
+
+    /** aim @...#ocelot : the middle of the nearest ocelot (client view). */
+    public static double[] ocelot(Minecraft mc, String args) {
+        Entity best = null;
+        for (Entity e : mc.level.getEntitiesOfClass(Entity.class, mc.player.getBoundingBox().inflate(12),
+                e -> String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())).equals("minecraft:ocelot"))) {
+            if (best == null || e.distanceToSqr(mc.player) < best.distanceToSqr(mc.player)) best = e;
+        }
+        if (best == null) return null;
+        var c = best.getBoundingBox().getCenter();
+        return new double[]{c.x, c.y, c.z};
+    }
+
+    /** aim @...#cat wild|N : the middle of the nearest untamed cat (the sky if all are tame), or the Nth nearest cat (client view). */
     public static double[] cat(Minecraft mc, String args) throws Exception {
         boolean wild = args.trim().equals("wild");
         java.util.Set<java.util.UUID> tame = new java.util.HashSet<>(onServer(mc, player -> {
@@ -276,7 +334,10 @@ public final class MoreHooks {
         Entity pick = null;
         if (wild) {
             for (Entity e : cats) if (!tame.contains(e.getUUID())) { pick = e; break; }
-            if (pick == null && !cats.isEmpty()) pick = cats.get(0);
+            if (pick == null) {
+                /* every cat is tame: look at the sky so the remaining clicks hit nothing */
+                return new double[]{mc.player.getX(), mc.player.getEyeY() + 20, mc.player.getZ() + 0.01};
+            }
         } else {
             int n = Integer.parseInt(args.trim());
             if (n < cats.size()) pick = cats.get(n);
