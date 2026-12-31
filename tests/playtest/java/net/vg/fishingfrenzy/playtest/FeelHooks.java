@@ -21,4 +21,18 @@ public final class FeelHooks {
         FishJournal.record(player, List.of(new ItemStack(fish.item())));
         Playtest.note("FANFARE " + fish.name() + " q=" + q);
     }
+
+    /** server ...#record NAME : setup: the fish is already in the journal with a 0.1 cm best, then one catch beats it (record sound). */
+    public static void record(ServerPlayer player, String args) { // playtest-allow: setup: a journal entry with a tiny best, so the next catch is a record
+        JournalFish fish = JournalFish.byName(args.trim());
+        player.getStats().setValue(player, FishJournal.caught(fish), 1);
+        player.getStats().setValue(player, FishJournal.biggest(fish), 1);
+        FishJournal.record(player, List.of(new ItemStack(fish.item())));
+        Playtest.note("RECORD " + fish.name() + " best=" + player.getStats().getValue(FishJournal.biggest(fish)));
+    }
+
+    /** client ...#subtitles on : setup: show subtitles in the film. */
+    public static void subtitles(net.minecraft.client.Minecraft mc, String args) { // playtest-allow: setup: subtitles shown for the film
+        mc.options.showSubtitles().set(args.trim().equals("on"));
+    }
 }

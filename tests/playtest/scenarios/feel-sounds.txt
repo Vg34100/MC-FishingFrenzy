@@ -1,0 +1,90 @@
+# New sound events with subtitles, filmed with real input: journal open/page, record catch,
+# plaque mount/take, bait load, Deluxe reel, lava rod sizzle, End rod void hum.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamerule send_command_feedback false
+run gamerule sendCommandFeedback false
+run gamerule doDaylightCycle false
+run effect give @s fire_resistance infinite 0 true
+run fill -6 -61 4 6 -55 14 minecraft:stone
+run fill -5 -60 5 5 -55 13 minecraft:water
+run fill 7 -61 2 14 -55 10 minecraft:stone
+run fill 8 -58 3 13 -55 9 minecraft:lava
+run fill -4 -60 -6 4 -56 -6 minecraft:spruce_planks
+run setblock 0 -58 -5 fishingfrenzy:trophy_plaque[facing=south]
+run execute in minecraft:the_end run forceload add -16 290 16 310
+run execute in minecraft:the_end run fill -1 69 299 1 69 301 minecraft:obsidian
+server net.vg.fishingfrenzy.playtest.SettingsHooks#set lava true
+run gamemode survival
+run clear @s
+run give @s fishingfrenzy:fish_journal
+run give @s fishingfrenzy:catfish
+run give @s fishingfrenzy:deluxe_fishing_rod
+run give @s fishingfrenzy:worm_bait 8
+run tp @s 0.5 -60 -2.5 180 0
+client net.vg.fishingfrenzy.playtest.FeelHooks#subtitles on
+wait 40
+hud on
+chat clear
+toasts clear
+film start ff_sounds 30
+echo === journal open and page turn
+click right
+wait 25
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 3
+wait 20
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 7
+wait 20
+press escape
+wait 15
+echo === record catch
+server net.vg.fishingfrenzy.playtest.FeelHooks#record bream
+wait 40
+echo === plaque mount and take
+press key.hotbar.2
+wait 5
+aim 0.5 -57.5 -4.6
+wait 5
+click right
+wait 30
+press key.hotbar.9
+wait 5
+click right
+wait 30
+echo === bait load
+screen inventory
+wait 10
+click left @item fishingfrenzy:worm_bait
+wait 4
+click right @item fishingfrenzy:deluxe_fishing_rod
+wait 15
+screen close
+wait 5
+echo === deluxe reel
+run tp @s 0.5 -59 2.5 0 30
+press key.hotbar.3
+wait 10
+click right
+wait 30
+click right
+wait 30
+echo === lava rod
+run item replace entity @s weapon.mainhand with fishingfrenzy:nether_fishing_rod
+run tp @s 10.5 -54 2.5 0 40
+wait 10
+click right
+wait 50
+click right
+wait 15
+echo === end rod over the void
+run item replace entity @s weapon.mainhand with fishingfrenzy:end_fishing_rod
+run execute in minecraft:the_end run tp @s 0 70 300 180 50
+wait 60
+click right
+wait 70
+click right
+wait 15
+film stop
+quit

@@ -735,7 +735,7 @@ sounds clear
 click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
 wait 10
 expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 20
-heard minecraft:item.book.page_turn
+heard fishingfrenzy:item.fish_journal.page_turn
 screenshot journal_lava
 click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 4
 wait 5

@@ -1,0 +1,60 @@
+# UI review: catch notice, journal pages, deluxe rod tooltip, settings screen.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamemode survival
+run clear @s
+run give @s fishingfrenzy:fish_journal
+run give @s fishingfrenzy:deluxe_fishing_rod
+run give @s fishingfrenzy:worm_bait 16
+run give @s fishingfrenzy:magic_bait 4
+wait 20
+toasts clear
+chat clear
+hud on
+look 0 10
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 3
+wait 8
+screenshot ui_notice_legendary
+wait 60
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 0
+wait 8
+screenshot ui_notice_common
+wait 60
+look 0 -90
+click right
+wait 30
+screenshot ui_journal_new
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
+wait 5
+screenshot ui_journal_uncaught
+press escape
+wait 10
+screen inventory
+wait 10
+click left @item fishingfrenzy:worm_bait
+wait 3
+click right @item fishingfrenzy:deluxe_fishing_rod
+wait 3
+click left @item fishingfrenzy:magic_bait
+wait 3
+click right @item fishingfrenzy:deluxe_fishing_rod
+wait 3
+move @item fishingfrenzy:deluxe_fishing_rod
+wait 10
+screenshot ui_rod_tooltip
+run give @s fishingfrenzy:worm_bait 3
+wait 5
+move @item fishingfrenzy:worm_bait
+wait 5
+screenshot ui_bait_tooltip
+screen close
+wait 5
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot ui_settings
+quit
