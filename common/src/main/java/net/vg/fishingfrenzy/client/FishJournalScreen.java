@@ -18,7 +18,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
@@ -29,16 +28,15 @@ import net.vg.fishingfrenzy.journal.FishHints;
 import net.vg.fishingfrenzy.journal.JournalFish;
 
 /**
- * The fish journal, drawn as an open green book: every fish on the left page, and the selected
+ * The fish journal, drawn as an open book (two of vanilla's book pages, from book.png): every fish on the left page, and the selected
  * fish's entry (rarity, catches, biggest catch, where and when to look) on the right.
  */
 public final class FishJournalScreen extends Screen {
-    private static final int W = 300, H = 204, COLUMNS = 6, SLOT = 20;
+    private static final int W = 284, H = 180, COLUMNS = 6, SLOT = 19;
+    /** Sheet: the two-page spread at 0,0; a parchment slot (vanilla's slot, recoloured) at 0,184; an experience bar, empty at 20,184 and full at 20,190. */
+    private static final int SHEET_W = 512, SHEET_H = 256;
     private static final int GOLD = 0xFFE3B341, GOLD_DARK = 0xFF9C6F14, GOLD_LIGHT = 0xFFFFE89A;
-    private static final int COVER = 0xFF2F5230, COVER_DARK = 0xFF1C331D, COVER_LIGHT = 0xFF44703F;
-    private static final int PAPER = 0xFFF3E8CF, PAPER_EDGE = 0xFFDCCBA6, PAPER_LINE = 0xFFC9B68D;
     private static final int INK = 0xFF3B2B1B, FADED = 0xFF9A8769, RED_INK = 0xFF9C2F27, RIBBON = 0xFFA8332B, RIBBON_DARK = 0xFF7A221C;
-    private static final int GREEN_INK = 0xFF3F6B37;
     private static final int[] RARITY_COLORS = {0xFF6E6658, 0xFF2D6AA3, 0xFF7B3FA3, 0xFFB37514};
 
     /** Vanilla fish first, then the mod's. Fish switched off in the settings don't exist in this game, so the journal leaves them out. */
@@ -50,6 +48,7 @@ public final class FishJournalScreen extends Screen {
     private final java.util.Set<String> seen = JournalSeen.load(Minecraft.getInstance());
     private final long openedAt = System.currentTimeMillis();
     private boolean checkedNew;
+    private boolean openSoundPlayed;
     private int highlighted = -1;
     private long highlightUntil;
 
@@ -70,6 +69,10 @@ public final class FishJournalScreen extends Screen {
     protected void init() {
         left = (width - W) / 2;
         top = (height - H) / 2;
+        if (!openSoundPlayed) {
+            openSoundPlayed = true;
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.vg.fishingfrenzy.registry.ModSounds.JOURNAL_OPEN.get(), 1.0F));
+        }
         // Vanilla sends the player's statistics back; the journal reads them every frame.
         if (minecraft.getConnection() != null) {
             minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
@@ -90,8 +93,8 @@ public final class FishJournalScreen extends Screen {
                 highlighted = i;
                 highlightUntil = System.currentTimeMillis() + 3000;
                 checkedNew = true;
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 0.9F));
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.6F, 0.8F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.vg.fishingfrenzy.registry.ModSounds.JOURNAL_PAGE.get(), 0.9F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.vg.fishingfrenzy.registry.ModSounds.JOURNAL_NEW_ENTRY.get(), 1.0F));
                 return;
             }
         }
@@ -119,11 +122,11 @@ public final class FishJournalScreen extends Screen {
     }
 
     private int gridLeft() {
-        return left + W / 4 - (COLUMNS * SLOT) / 2 + 2;
+        return left + W / 4 - (COLUMNS * SLOT) / 2 - 1;
     }
 
     private int gridTop() {
-        return top + 34;
+        return top + 28;
     }
 
     private int slotAt(double mouseX, double mouseY) {
@@ -139,7 +142,7 @@ public final class FishJournalScreen extends Screen {
         checkedNew = true;
         if (index != selected) {
             selected = index;
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.vg.fishingfrenzy.registry.ModSounds.JOURNAL_PAGE.get(), 1.0F));
         }
         return true;
     }
@@ -214,49 +217,27 @@ public final class FishJournalScreen extends Screen {
         return reached;
     }
 
-    /** Cover, page stack, the two pages, spine shading and ribbon bookmarks (one more per milestone, gold trim for a full journal). */
+    /** Vanilla's book pages side by side, ribbon bookmarks (one more per milestone) and gold corners for a full journal. */
     private void drawBook(Canvas c) {
         int x = left, y = top, mid = left + W / 2;
         int reached = milestones();
-        c.fill(x + 3, y + 3, W, H, 0x55000000);
-        c.fill(x + 2, y, W - 4, H, COVER_DARK);
-        c.fill(x, y + 2, W, H - 4, COVER_DARK);
-        c.fill(x + 1, y + 1, W - 2, H - 2, COVER);
-        c.fill(x + 2, y + 2, W - 4, 1, COVER_LIGHT);
-        c.fill(x + 2, y + 2, 1, H - 4, COVER_LIGHT);
+        // Ribbons hang out of the bottom of the right page: red always, then blue, purple and gold as milestones are reached.
+        int[][] ribbons = {{RIBBON, RIBBON_DARK}, {0xFF3A64B8, 0xFF27468A}, {0xFF8A3FB0, 0xFF62287F}, {GOLD, GOLD_DARK}};
+        for (int i = 0; i < Math.max(1, reached); i++) {
+            int rx = mid + 24 + i * 9, len = 20 - i * 3;
+            c.fill(rx, y + H - 6, 6, len, ribbons[i][0]);
+            c.fill(rx + 5, y + H - 6, 1, len, ribbons[i][1]);
+            c.fill(rx, y + H - 6 + len, 2, 2, ribbons[i][0]);
+            c.fill(rx + 4, y + H - 6 + len, 2, 2, ribbons[i][0]);
+        }
+        c.blit(x, y, 0, 0, W, H);
         if (reached >= 4) {
-            // Master Angler: gold trim and gold corners on the cover.
-            c.outline(x + 1, y + 1, W - 2, H - 2, GOLD);
+            // Master Angler: gold corners on the cover.
             for (int[] k : new int[][]{{x, y}, {x + W - 7, y}, {x, y + H - 7}, {x + W - 7, y + H - 7}}) {
                 c.fill(k[0], k[1], 7, 7, GOLD_DARK);
                 c.fill(k[0] + 1, k[1] + 1, 5, 5, GOLD);
                 c.fill(k[0] + 2, k[1] + 2, 2, 2, GOLD_LIGHT);
             }
-        }
-        // Page edges peeking out under each page.
-        for (int i = 0; i < 3; i++) {
-            c.fill(x + 6 + i, y + H - 9 + i * 2, mid - x - 7 - i, 1, PAPER_LINE);
-            c.fill(x + 6 + i, y + H - 8 + i * 2, mid - x - 7 - i, 1, PAPER_EDGE);
-            c.fill(mid + 1, y + H - 9 + i * 2, x + W - 7 - i - mid, 1, PAPER_LINE);
-            c.fill(mid + 1, y + H - 8 + i * 2, x + W - 7 - i - mid, 1, PAPER_EDGE);
-        }
-        c.fill(x + 6, y + 5, mid - x - 7, H - 15, PAPER);
-        c.fill(mid + 1, y + 5, x + W - 7 - mid, H - 15, PAPER);
-        // Pages curve into the spine.
-        int[] shade = {0x38000000, 0x26000000, 0x1A000000, 0x10000000, 0x08000000, 0x04000000};
-        for (int i = 0; i < shade.length; i++) {
-            c.fill(mid - 1 - i, y + 5, 1, H - 15, shade[i]);
-            c.fill(mid + 1 + i, y + 5, 1, H - 15, shade[i]);
-        }
-        c.fill(mid - 1, y + 3, 2, H - 8, COVER_DARK);
-        // Ribbons hanging out of the bottom of the right page: red always, then blue, purple and gold as milestones are reached.
-        int[][] ribbons = {{RIBBON, RIBBON_DARK}, {0xFF3A64B8, 0xFF27468A}, {0xFF8A3FB0, 0xFF62287F}, {GOLD, GOLD_DARK}};
-        for (int i = 0; i < Math.max(1, reached); i++) {
-            int rx = mid + 24 + i * 9, len = 26 - i * 3;
-            c.fill(rx, y + H - 18, 6, len, ribbons[i][0]);
-            c.fill(rx + 5, y + H - 18, 1, len, ribbons[i][1]);
-            c.fill(rx, y + H - 18 + len, 2, 2, ribbons[i][0]);
-            c.fill(rx + 4, y + H - 18 + len, 2, 2, ribbons[i][0]);
         }
     }
 
@@ -272,11 +253,11 @@ public final class FishJournalScreen extends Screen {
     private void drawContents(Canvas c, int mouseX, int mouseY) {
         checkNew();
         float glow = glow();
-        int leftCenter = left + W / 4 + 2, rightCenter = left + 3 * W / 4 - 2;
+        int leftCenter = left + W / 4 + 1, rightCenter = left + 3 * W / 4 + 1;
 
         // Left page: the catalogue.
-        centered(c, title, leftCenter, top + 13, INK);
-        rule(c, leftCenter, top + 25, 40, FADED);
+        centered(c, title, leftCenter, top + 10, INK);
+        rule(c, leftCenter, top + 21, 40, FADED);
         int hovered = slotAt(mouseX, mouseY);
         int caughtKinds = 0;
         for (int i = 0; i < fish.size(); i++) {
@@ -284,8 +265,8 @@ public final class FishJournalScreen extends Screen {
             int x = gridLeft() + (i % COLUMNS) * SLOT, y = gridTop() + (i / COLUMNS) * SLOT;
             boolean caught = stat(entry, false) > 0;
             if (caught) caughtKinds++;
-            c.fill(x + 1, y + 1, SLOT - 2, SLOT - 2, i == hovered ? 0x22603A1A : 0x123B2B1B);
-            c.outline(x + 1, y + 1, SLOT - 2, SLOT - 2, i == selected ? RED_INK : 0x4D3B2B1B);
+            c.blit(x + 1, y + 1, 0, 184, 18, 18);
+            if (i == hovered) c.fill(x + 2, y + 2, 16, 16, 0x80FFFFFF);
             if (i == selected) c.outline(x, y, SLOT, SLOT, RED_INK);
             if (i == highlighted && glow > 0) {
                 c.fill(x + 1, y + 1, SLOT - 2, SLOT - 2, withAlpha(GOLD_LIGHT, glow * 0.45F));
@@ -298,14 +279,13 @@ public final class FishJournalScreen extends Screen {
                 c.text(Component.literal("?"), x + SLOT / 2 - font.width("?") / 2 + 1, y + SLOT / 2 - 4, FADED);
             }
         }
-        int barY = top + H - 34;
+        int barY = top + H - 32;
         centered(c, Component.translatable("journal.fishingfrenzy.progress", caughtKinds, fish.size()), leftCenter, barY - 11, FADED);
-        c.fill(leftCenter - 45, barY, 90, 4, 0x223B2B1B);
-        c.outline(leftCenter - 46, barY - 1, 92, 6, 0x663B2B1B);
-        c.fill(leftCenter - 45, barY, fish.isEmpty() ? 0 : 90 * caughtKinds / fish.size(), 4, caughtKinds == fish.size() && !fish.isEmpty() ? GOLD : GREEN_INK);
-        for (int pct : new int[]{25, 50, 75}) c.fill(leftCenter - 45 + 90 * pct / 100, barY - 1, 1, 6, 0x663B2B1B);
+        // Vanilla's experience bar, shortened.
+        c.blit(leftCenter - 46, barY, 20, 184, 92, 5);
+        if (!fish.isEmpty()) c.blit(leftCenter - 46, barY, 20, 190, 92 * caughtKinds / fish.size(), 5);
         if (!fish.isEmpty() && caughtKinds == fish.size()) {
-            centered(c, Component.translatable("journal.fishingfrenzy.master"), leftCenter, barY + 8, 0xFFB8860B);
+            centered(c, Component.translatable("journal.fishingfrenzy.master"), leftCenter, barY + 9, 0xFFB8860B);
         }
 
         // Right page: the selected fish.
@@ -313,15 +293,15 @@ public final class FishJournalScreen extends Screen {
         JournalFish entry = fish.get(selected);
         int caught = stat(entry, false);
         int quality = Math.max(0, Math.min(3, entry.quality()));
-        int pageLeft = left + W / 2 + 10, pageWidth = W / 2 - 20, pageRight = pageLeft + pageWidth;
+        int pageLeft = left + W / 2 + 14, pageWidth = W / 2 - 28, pageRight = pageLeft + pageWidth;
         ItemStack stack = new ItemStack(entry.item());
-        centered(c, stack.getHoverName(), rightCenter, top + 13, caught > 0 ? INK : FADED);
+        centered(c, stack.getHoverName(), rightCenter, top + 10, caught > 0 ? INK : FADED);
         StringBuilder stars = new StringBuilder();
         for (int i = 0; i < 4; i++) stars.append(i <= quality ? '\u2605' : '\u2606');
         Component rarity = Component.literal(stars + " ").append(Component.translatable("journal.fishingfrenzy.rarity." + quality));
-        centered(c, rarity, rightCenter, top + 24, RARITY_COLORS[quality]);
+        centered(c, rarity, rightCenter, top + 21, RARITY_COLORS[quality]);
 
-        int frame = 38, fx = rightCenter - frame / 2, fy = top + 36;
+        int frame = 38, fx = rightCenter - frame / 2, fy = top + 32;
         c.fill(fx, fy, frame, frame, 0x163B2B1B);
         boolean isNew = selected == highlighted;
         if (isNew && glow > 0) c.fill(fx, fy, frame, frame, withAlpha(GOLD_LIGHT, glow * 0.5F));
@@ -344,14 +324,14 @@ public final class FishJournalScreen extends Screen {
         } else {
             centered(c, Component.translatable("journal.fishingfrenzy.not_caught"), rightCenter, y + 5, FADED);
         }
-        y += 27;
+        y += 25;
         centered(c, Component.translatable("journal.fishingfrenzy.where"), rightCenter, y, RED_INK);
         rule(c, rightCenter, y + 11, 30, 0x809C2F27);
         y += 16;
         for (Component hint : hints(entry)) {
             boolean first = true;
             for (FormattedCharSequence line : font.split(hint, pageWidth - 8)) {
-                if (y > top + H - 22) return;
+                if (y > top + H - 20) return;
                 if (first) c.text(Component.literal("\u2022"), pageLeft, y, RED_INK);
                 c.text(line, pageLeft + 8, y, INK);
                 y += 10;
@@ -396,8 +376,16 @@ public final class FishJournalScreen extends Screen {
             g.text(font, text, 0, 0, color, false);
             g.pose().popMatrix();
         }
+        private static final net.minecraft.resources.Identifier SHEET = FishJournal.id("textures/gui/fish_journal.png");
+        void blit(int x, int y, int u, int v, int w, int h) {
+            if (w > 0) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, SHEET, x, y, u, v, w, h, SHEET_W, SHEET_H);
+        }
         //? } else {
         /*private final GuiGraphics g;
+        private static final net.minecraft.resources.ResourceLocation SHEET = FishJournal.id("textures/gui/fish_journal.png");
+        void blit(int x, int y, int u, int v, int w, int h) {
+            if (w > 0) g.blit(SHEET, x, y, u, v, w, h, SHEET_W, SHEET_H);
+        }
         Canvas(GuiGraphics g, Font font) { this.g = g; this.font = font; }
         void text(Component text, int x, int y, int color) { g.drawString(font, text, x, y, color, false); }
         void text(FormattedCharSequence text, int x, int y, int color) { g.drawString(font, text, x, y, color, false); }

@@ -95,6 +95,7 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             }
 
             pLevel.playSound((Player)null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.NEUTRAL, 1.0F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
+            pLevel.playSound((Player)null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), net.vg.fishingfrenzy.registry.ModSounds.REEL.get(), SoundSource.NEUTRAL, 0.7F, 0.9F + pLevel.getRandom().nextFloat() * 0.2F);
             pPlayer.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
         } else {
             pLevel.playSound((Player)null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
@@ -321,10 +322,10 @@ public class DeluxeFishingRodItem extends FishingRodItem {
         if (bundleContents != null) {
             //? if >=26.1 {
             int used = bundleContents.weight().result().map(w -> Mth.mulAndTruncate(w, 64)).orElse(0);
-            addLine.accept(Component.literal("Bait: " + used + "/64").withStyle(ChatFormatting.GRAY));
+            addLine.accept(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.bait", used, 64).withStyle(ChatFormatting.GRAY));
             //? } else {
             /*int used = Mth.mulAndTruncate(bundleContents.weight(), 64);
-            tooltip.add(Component.literal("Bait: " + used + "/64").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.bait", used, 64).withStyle(ChatFormatting.GRAY));
             *///? }
         }
     }
@@ -352,10 +353,10 @@ public class DeluxeFishingRodItem extends FishingRodItem {
 
     //    Bundle Sounds
     private void playRemoveOneSound(Entity entity) {
-        entity.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8F, 0.8F + entity.level().getRandom().nextFloat() * 0.4F);
+        entity.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_REMOVE.get(), 0.8F, 0.8F + entity.level().getRandom().nextFloat() * 0.4F);
     }
 
     private void playInsertSound(Entity entity) {
-        entity.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + entity.level().getRandom().nextFloat() * 0.4F);
+        entity.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_LOAD.get(), 0.8F, 0.8F + entity.level().getRandom().nextFloat() * 0.4F);
     }
 }

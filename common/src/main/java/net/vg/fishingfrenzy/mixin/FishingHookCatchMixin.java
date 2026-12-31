@@ -37,6 +37,7 @@ public abstract class FishingHookCatchMixin implements HookedCatch {
 
     @Unique private List<ItemStack> fishingfrenzy$onLine;
     @Unique private int fishingfrenzy$lastNibble;
+    @Unique private boolean fishingfrenzy$landed;
 
     @Redirect(method = "retrieve", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;"))
@@ -57,6 +58,7 @@ public abstract class FishingHookCatchMixin implements HookedCatch {
     private void fishingfrenzy$bite(CallbackInfo ci) {
         FishingHook self = (FishingHook) (Object) this;
         if (self.level().isClientSide() || self.isRemoved()) return;
+        if (!fishingfrenzy$landed) fishingfrenzy$landed = BiteFeel.landed(self);
         if (nibble > 0 && fishingfrenzy$lastNibble <= 0) {
             Player player = self.getPlayerOwner();
             ItemStack rod = player == null ? ItemStack.EMPTY

@@ -64,6 +64,13 @@ public final class FishJournal {
         return biggest(JournalFish.of(fish));
     }
 
+    private static final String MOUNTED = "mount_trophy_fish";
+
+    /** fishingfrenzy:mount_trophy_fish, counted each time a fish goes up on a Trophy Plaque. */
+    public static Stat<?> mountedStat() {
+        return stat(MOUNTED, StatFormatter.DEFAULT);
+    }
+
     public static Stat<?> caught(JournalFish fish) {
         return stat(fish.name() + "_caught", StatFormatter.DEFAULT);
     }
@@ -90,6 +97,10 @@ public final class FishJournal {
                 STATS.register(id.getPath(), () -> id);
             }
         }
+        // Like vanilla's interact_with_* stats: fish mounted on Trophy Plaques.
+        var mounted = id(MOUNTED);
+        IDS.put(mounted.getPath(), mounted);
+        STATS.register(mounted.getPath(), () -> mounted);
         STATS.register();
     }
 
@@ -104,6 +115,7 @@ public final class FishJournal {
             caught(fish);
             biggest(fish);
         }
+        mountedStat();
         if (missing > 0) {
             Constants.LOGGER.error("Fish journal: {} fish stats were not registered", missing);
         }
@@ -149,10 +161,16 @@ public final class FishJournal {
             int before = player.getStats().getValue(caught);
             player.getStats().setValue(player, caught, before + stack.getCount());
             CatchFanfare.play(player, fish, before == 0);
+            // Husbandry advancements (data/fishingfrenzy/advancement/husbandry).
+            if (fish.quality() >= 1) award(player, "husbandry/rare_find");
+            if (fish.quality() >= 3) award(player, "husbandry/once_in_a_blue_moon");
+            if (fish.mod() != null && fish.mod().isLavaFish()) award(player, "husbandry/lava_angler");
             int length = Math.round(fish.typicalLengthMm() * (0.7f + player.getRandom().nextFloat() * 0.6f));
             Stat<?> biggest = biggest(fish);
-            if (length > player.getStats().getValue(biggest)) {
+            int best = player.getStats().getValue(biggest);
+            if (length > best) {
                 player.getStats().setValue(player, biggest, length);
+                if (before > 0 && best > 0) CatchFanfare.record(player);
             }
         }
         awardMilestones(player);
@@ -183,7 +201,8 @@ public final class FishJournal {
         }
     }
 
-    private static void award(ServerPlayer player, String path) {
+    /** Grants one of this mod's advancements whose only criterion is the impossible "caught". */
+    public static void award(ServerPlayer player, String path) {
         var server = ((net.minecraft.server.level.ServerLevel) player.level()).getServer();
         //? if >=1.21 {
         var advancement = server.getAdvancements().get(id(path));
