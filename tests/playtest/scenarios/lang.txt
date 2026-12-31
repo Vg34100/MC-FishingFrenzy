@@ -1,0 +1,122 @@
+# Translations: Spanish and Japanese, plus Korean: journal, rod tooltip, catch notice, settings.
+world flat
+wait 60
+run time set noon
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamemode survival
+run clear @s
+run give @s fishingfrenzy:fish_journal
+run give @s fishingfrenzy:deluxe_fishing_rod
+run give @s fishingfrenzy:worm_bait 8
+run give @s fishingfrenzy:tuna_bait 2
+wait 20
+client net.vg.fishingfrenzy.playtest.LangHooks#set es_es
+waitfor 1200 net.vg.fishingfrenzy.playtest.LangHooks#ready es_es
+wait 20
+toasts clear
+chat clear
+hud on
+look 0 10
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 1
+wait 8
+screenshot lang_es_es_notice
+wait 40
+look 0 -90
+click right
+wait 30
+screenshot lang_es_es_journal
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
+wait 5
+screenshot lang_es_es_journal_uncaught
+press escape
+wait 10
+screen inventory
+wait 10
+move @item fishingfrenzy:tuna_bait
+wait 8
+screenshot lang_es_es_bait
+move @item fishingfrenzy:deluxe_fishing_rod
+wait 8
+screenshot lang_es_es_rod
+screen close
+wait 5
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot lang_es_es_settings
+screen close
+wait 10
+client net.vg.fishingfrenzy.playtest.LangHooks#set ja_jp
+waitfor 1200 net.vg.fishingfrenzy.playtest.LangHooks#ready ja_jp
+wait 20
+toasts clear
+chat clear
+hud on
+look 0 10
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 1
+wait 8
+screenshot lang_ja_jp_notice
+wait 40
+look 0 -90
+click right
+wait 30
+screenshot lang_ja_jp_journal
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
+wait 5
+screenshot lang_ja_jp_journal_uncaught
+press escape
+wait 10
+screen inventory
+wait 10
+move @item fishingfrenzy:tuna_bait
+wait 8
+screenshot lang_ja_jp_bait
+move @item fishingfrenzy:deluxe_fishing_rod
+wait 8
+screenshot lang_ja_jp_rod
+screen close
+wait 5
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot lang_ja_jp_settings
+screen close
+wait 10
+client net.vg.fishingfrenzy.playtest.LangHooks#set ko_kr
+waitfor 1200 net.vg.fishingfrenzy.playtest.LangHooks#ready ko_kr
+wait 20
+toasts clear
+chat clear
+hud on
+look 0 10
+server net.vg.fishingfrenzy.playtest.FeelHooks#rarity 1
+wait 8
+screenshot lang_ko_kr_notice
+wait 40
+look 0 -90
+click right
+wait 30
+screenshot lang_ko_kr_journal
+click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
+wait 5
+screenshot lang_ko_kr_journal_uncaught
+press escape
+wait 10
+screen inventory
+wait 10
+move @item fishingfrenzy:tuna_bait
+wait 8
+screenshot lang_ko_kr_bait
+move @item fishingfrenzy:deluxe_fishing_rod
+wait 8
+screenshot lang_ko_kr_rod
+screen close
+wait 5
+hud off
+client net.vg.fishingfrenzy.playtest.JournalHooks#settings
+wait 20
+screenshot lang_ko_kr_settings
+screen close
+wait 10
+quit

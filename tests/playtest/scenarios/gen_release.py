@@ -159,7 +159,7 @@ L += ["wait 20", f"expect {P}holds -3 152 -3 sturgeon", f"expect {P}holds 2 151 
 J = "net.vg.fishingfrenzy.playtest.JournalHooks#"
 L += ["run clear @s", "run item replace entity @s weapon.mainhand with fishingfrenzy:fish_journal", "look 0 -90", "wait 5",
       "click right", "wait 40", f"expect {J}isOpen yes", f"expect {J}selected 0", "screenshot journal",
-      "sounds clear", f"click left @{J}slot 20", "wait 10", f"expect {J}selected 20", "heard minecraft:item.book.page_turn",
+      "sounds clear", f"click left @{J}slot 20", "wait 10", f"expect {J}selected 20", "heard fishingfrenzy:item.fish_journal.page_turn",
       "screenshot journal_lava", f"click left @{J}slot 4", "wait 5", f"expect {J}selected 4",
       f"click right @{J}slot 9", "wait 5", f"expect {J}selected 4",
       "press escape", "wait 10", f"expect {J}isOpen no",

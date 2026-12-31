@@ -1,0 +1,260 @@
+# Picks: husbandry advancements (real mounting and cat taming), extra chest/mob loot, village fishing hut.
+world flat
+wait 60
+run time set noon
+run weather clear
+run gamerule sendCommandFeedback false
+run gamerule send_command_feedback false
+run gamerule doDaylightCycle false
+run gamemode survival
+run clear @s
+wait 20
+toasts clear
+chat clear
+hud on
+echo === catch advancements
+server net.vg.fishingfrenzy.playtest.FeelHooks#record dorado
+wait 20
+server net.vg.fishingfrenzy.playtest.FeelHooks#record catfish
+wait 20
+server net.vg.fishingfrenzy.playtest.FeelHooks#record lava_eel
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/rare_find yes
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/once_in_a_blue_moon yes
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/lava_angler yes
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/hall_of_fame no
+screenshot picks_adv_toasts
+echo === hall of fame: mount a legendary for real
+run fill -4 -60 -6 4 -56 -6 minecraft:spruce_planks
+run setblock 0 -58 -5 fishingfrenzy:trophy_plaque[facing=south]
+run give @s fishingfrenzy:catfish
+run tp @s 0.5 -60 -2.5 180 0
+wait 10
+aim 0.5 -57.5 -4.6
+wait 5
+click right
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/hall_of_fame yes
+expect net.vg.fishingfrenzy.playtest.PicksHooks#stat mount_trophy_fish 1
+screenshot picks_hall_of_fame
+echo === cat person: feed a stray cat Fishing Frenzy fish
+run clear @s
+run give @s fishingfrenzy:anchovy 32
+run summon minecraft:cat 0.5 -60 -0.5 {NoAI:1b,PersistenceRequired:1b}
+run tp @s 0.5 -60 2.5 180 30
+wait 10
+aim @entity minecraft:cat 6
+wait 3
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+click right
+wait 6
+wait 10
+expect net.vg.fishingfrenzy.playtest.PicksHooks#adv husbandry/cat_person yes
+echo === advancement screen
+toasts clear
+press key.advancements
+wait 20
+screenshot picks_adv_screen
+press escape
+wait 10
+echo === loot: shipwreck supply, buried treasure, guardian
+run clear @s
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+run loot give @s loot minecraft:chests/shipwreck_supply
+inventory
+run clear @s
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+run loot give @s loot minecraft:chests/buried_treasure
+inventory
+run clear @s
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+run loot give @s loot minecraft:entities/guardian
+inventory
+run clear @s
+echo === village fishing hut in each village pool
+expect net.vg.fishingfrenzy.playtest.PicksHooks#pool plains
+expect net.vg.fishingfrenzy.playtest.PicksHooks#pool desert
+expect net.vg.fishingfrenzy.playtest.PicksHooks#pool savanna
+expect net.vg.fishingfrenzy.playtest.PicksHooks#pool snowy
+expect net.vg.fishingfrenzy.playtest.PicksHooks#pool taiga
+run gamemode spectator
+run tp @s 16 -50 28 0 35
+wait 40
+run fill 0 -61 36 40 -40 56 minecraft:air
+run fill 0 -62 36 40 -62 56 minecraft:grass_block
+run place template minecraft:village/plains/houses/plains_fisher_cottage_1 2 -62 40
+run place template fishingfrenzy:village/plains/fishing_hut 18 -62 40
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#count 18 -62 40 28 -54 47 trophy_plaque 1
+hud off
+screenshot picks_hut_plains
+hud on
+run tp @s 22.7 -60 44.7 135 15
+wait 20
+hud off
+screenshot picks_hut_plains_inside
+hud on
+run tp @s 16 -50 68 0 35
+wait 40
+run fill 0 -61 76 40 -40 96 minecraft:air
+run fill 0 -62 76 40 -62 96 minecraft:grass_block
+run place template minecraft:village/desert/houses/desert_fisher_1 2 -62 80
+run place template fishingfrenzy:village/desert/fishing_hut 18 -62 80
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#count 18 -62 80 28 -54 87 trophy_plaque 1
+hud off
+screenshot picks_hut_desert
+hud on
+run tp @s 22.7 -60 84.7 135 15
+wait 20
+hud off
+screenshot picks_hut_desert_inside
+hud on
+run tp @s 16 -50 108 0 35
+wait 40
+run fill 0 -61 116 40 -40 136 minecraft:air
+run fill 0 -62 116 40 -62 136 minecraft:grass_block
+run place template minecraft:village/savanna/houses/savanna_fisher_cottage_1 2 -62 120
+run place template fishingfrenzy:village/savanna/fishing_hut 18 -62 120
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#count 18 -62 120 28 -54 127 trophy_plaque 1
+hud off
+screenshot picks_hut_savanna
+hud on
+run tp @s 22.7 -60 124.7 135 15
+wait 20
+hud off
+screenshot picks_hut_savanna_inside
+hud on
+run tp @s 16 -50 148 0 35
+wait 40
+run fill 0 -61 156 40 -40 176 minecraft:air
+run fill 0 -62 156 40 -62 176 minecraft:grass_block
+run place template minecraft:village/snowy/houses/snowy_fisher_cottage 2 -62 160
+run place template fishingfrenzy:village/snowy/fishing_hut 18 -62 160
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#count 18 -62 160 28 -54 167 trophy_plaque 1
+hud off
+screenshot picks_hut_snowy
+hud on
+run tp @s 22.7 -60 164.7 135 15
+wait 20
+hud off
+screenshot picks_hut_snowy_inside
+hud on
+run tp @s 16 -50 188 0 35
+wait 40
+run fill 0 -61 196 40 -40 216 minecraft:air
+run fill 0 -62 196 40 -62 216 minecraft:grass_block
+run place template minecraft:village/taiga/houses/taiga_fisher_cottage_1 2 -62 200
+run place template fishingfrenzy:village/taiga/fishing_hut 18 -62 200
+wait 20
+expect net.vg.fishingfrenzy.playtest.PicksHooks#count 18 -62 200 28 -54 207 trophy_plaque 1
+hud off
+screenshot picks_hut_taiga
+hud on
+run tp @s 22.7 -60 204.7 135 15
+wait 20
+hud off
+screenshot picks_hut_taiga_inside
+hud on
+quit

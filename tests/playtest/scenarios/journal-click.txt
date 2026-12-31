@@ -13,7 +13,7 @@ click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 3
 wait 5
 screenshot journal_slot3
 expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 3
-heard minecraft:item.book.page_turn
+heard fishingfrenzy:item.fish_journal.page_turn
 click left @net.vg.fishingfrenzy.playtest.JournalHooks#slot 20
 wait 5
 expect net.vg.fishingfrenzy.playtest.JournalHooks#selected 20
