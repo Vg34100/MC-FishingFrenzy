@@ -1,0 +1,27 @@
+{
+  "parent": "fishingfrenzy:husbandry/once_in_a_blue_moon",
+  "display": {
+    "icon": {
+      "id": "fishingfrenzy:trophy_plaque",
+      "item": "fishingfrenzy:trophy_plaque"
+    },
+    "title": {
+      "translate": "advancements.fishingfrenzy.husbandry.hall_of_fame.title"
+    },
+    "description": {
+      "translate": "advancements.fishingfrenzy.husbandry.hall_of_fame.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

@@ -54,13 +54,21 @@ public final class CatchFanfare {
         level.sendParticles(sparkle, player.getX(), player.getY() + 1.2D, player.getZ(), count, 0.4D, 0.4D, 0.4D, rarity == 3 ? 0.4D : 0.05D);
 
         if (firstCatch) {
-            schedule(player, SoundEvents.BOOK_PAGE_TURN, 1.0F, 1.0F, 0);
+            schedule(player, net.vg.fishingfrenzy.registry.ModSounds.JOURNAL_PAGE.get(), 1.0F, 1.0F, 0);
             StringBuilder stars = new StringBuilder();
             for (int i = 0; i < 4; i++) stars.append(i <= rarity ? '★' : '☆');
             Component name = new ItemStack(fish.item()).getHoverName().copy().withStyle(RARITY_COLOUR[rarity]);
             player.sendSystemMessage(Component.translatable("journal.fishingfrenzy.new_entry", name,
                     Component.literal(stars.toString()).withStyle(RARITY_COLOUR[rarity])), true);
         }
+    }
+
+    /** A new biggest catch of a fish already in the journal: three rising plings, then an experience ding. */
+    public static void record(ServerPlayer player) {
+        for (int i = 0; i < 3; i++) schedule(player, net.vg.fishingfrenzy.registry.ModSounds.RECORD_CATCH.get(), 0.6F, (float) Math.pow(2, new int[]{0, 4, 7}[i] / 12.0), 12 + i * 3);
+        schedule(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 0.5F, 1.4F, 22);
+        ServerLevel level = (ServerLevel) player.level();
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.2D, player.getZ(), 8, 0.4D, 0.3D, 0.4D, 0.0D);
     }
 
     private static void schedule(ServerPlayer player, SoundEvent sound, float volume, float pitch, int delay) {

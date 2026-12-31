@@ -112,8 +112,10 @@ public class TrophyPlaqueBlock extends Block implements EntityBlock {
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             int biggest = FishJournal.registered(fish) ? serverPlayer.getStats().getValue(FishJournal.biggest(fish)) : 0;
             plaque.mount(fish, biggest > 0 ? biggest : fish.typicalLengthMm(), player.getName().getString());
+            serverPlayer.awardStat(net.vg.fishingfrenzy.journal.FishJournal.mountedStat());
+            if (fish.quality() >= 3) FishJournal.award(serverPlayer, "husbandry/hall_of_fame");
             if (!player.getAbilities().instabuild) held.shrink(1);
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, net.vg.fishingfrenzy.registry.ModSounds.PLAQUE_MOUNT.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             thunk(level, pos, 0.75F, 14);
         }
         return true;
@@ -126,7 +128,7 @@ public class TrophyPlaqueBlock extends Block implements EntityBlock {
         if (!level.isClientSide()) {
             ItemStack fish = plaque.takeDown();
             if (!player.getInventory().add(fish)) Block.popResource(level, pos, fish);
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, net.vg.fishingfrenzy.registry.ModSounds.PLAQUE_TAKE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             thunk(level, pos, 1.1F, 6);
         }
         return true;

@@ -54,7 +54,7 @@ tasks.named('prepareCommonLegacyResources', Sync) {
             file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)) + '\n', 'UTF-8')
         }
         // Registry data directories were singularized after 1.20.1.
-        def renamed = [recipe: 'recipes', advancement: 'advancements', loot_table: 'loot_tables',
+        def renamed = [recipe: 'recipes', advancement: 'advancements', loot_table: 'loot_tables', structure: 'structures',
                        'tags/item': 'tags/items', 'tags/block': 'tags/blocks', 'tags/entity_type': 'tags/entity_types']
         new File(root, 'data').listFiles().findAll { it.isDirectory() }.each { namespace ->
             renamed.each { before, after ->

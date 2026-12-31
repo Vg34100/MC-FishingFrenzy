@@ -1,0 +1,159 @@
+{
+  "item.fish_journal.open": {
+    "subtitle": "subtitles.fishingfrenzy.item.fish_journal.open",
+    "sounds": [
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "item.fish_journal.page_turn": {
+    "subtitle": "subtitles.fishingfrenzy.item.fish_journal.page_turn",
+    "sounds": [
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event",
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "item.fish_journal.new_entry": {
+    "subtitle": "subtitles.fishingfrenzy.item.fish_journal.new_entry",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.6
+      }
+    ]
+  },
+  "entity.fishing_bobber.record_catch": {
+    "subtitle": "subtitles.fishingfrenzy.entity.fishing_bobber.record_catch",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.pling",
+        "type": "event",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.fishing_bobber.heavy_splash": {
+    "subtitle": "subtitles.fishingfrenzy.entity.fishing_bobber.heavy_splash",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash.high_speed",
+        "type": "event",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "entity.fishing_bobber.legendary_bite": {
+    "subtitle": "subtitles.fishingfrenzy.entity.fishing_bobber.legendary_bite",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bass",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.fishing_bobber.lava_splash": {
+    "subtitle": "subtitles.fishingfrenzy.entity.fishing_bobber.lava_splash",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.fishing_bobber.void_splash": {
+    "subtitle": "subtitles.fishingfrenzy.entity.fishing_bobber.void_splash",
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal_frame.fill",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "item.deluxe_fishing_rod.reel": {
+    "subtitle": "subtitles.fishingfrenzy.item.deluxe_fishing_rod.reel",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.loading_middle",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.7
+      }
+    ]
+  },
+  "item.deluxe_fishing_rod.bait_load": {
+    "subtitle": "subtitles.fishingfrenzy.item.deluxe_fishing_rod.bait_load",
+    "sounds": [
+      {
+        "name": "minecraft:item.bundle.insert",
+        "type": "event",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "item.deluxe_fishing_rod.bait_remove": {
+    "subtitle": "subtitles.fishingfrenzy.item.deluxe_fishing_rod.bait_remove",
+    "sounds": [
+      {
+        "name": "minecraft:item.bundle.remove_one",
+        "type": "event"
+      }
+    ]
+  },
+  "block.trophy_plaque.mount": {
+    "subtitle": "subtitles.fishingfrenzy.block.trophy_plaque.mount",
+    "sounds": [
+      {
+        "name": "minecraft:entity.item_frame.add_item",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "block.trophy_plaque.take": {
+    "subtitle": "subtitles.fishingfrenzy.block.trophy_plaque.take",
+    "sounds": [
+      {
+        "name": "minecraft:entity.item_frame.remove_item",
+        "type": "event",
+        "pitch": 0.95
+      }
+    ]
+  }
+}

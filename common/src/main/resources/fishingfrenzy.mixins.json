@@ -11,7 +11,9 @@
     "FishingHookValidityMixin",
     "RiverSpawnMixin",
     "FishingHookCatchMixin",
-    "CatFoodMixin"
+    "CatFoodMixin",
+    "CatTameMixin",
+    "StructureTemplatePoolAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

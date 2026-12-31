@@ -23,9 +23,12 @@ public final class FishingFrenzy {
         net.vg.fishingfrenzy.journal.CatchFanfare.init();
         net.vg.fishingfrenzy.feel.CatchTrail.init();
         net.vg.fishingfrenzy.loot.FishingLootModifier.init();
+        net.vg.fishingfrenzy.loot.ExtraLoot.init();
+        net.vg.fishingfrenzy.world.VillageHut.init();
         net.vg.fishingfrenzy.registry.FishermanTrades.register();
         dev.architectury.event.events.common.LifecycleEvent.SETUP.register(net.vg.fishingfrenzy.journal.FishJournal::createStats);
         DynamicFishEntityGenerator.init();
+        net.vg.fishingfrenzy.registry.ModSounds.register();
         net.vg.fishingfrenzy.registry.ModBlocks.register();
         ModItems.register();
         DynamicFishEntityGenerator.registerEntityAttributes();

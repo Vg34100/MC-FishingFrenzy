@@ -35,6 +35,29 @@ public final class BiteFeel {
         return best;
     }
 
+    /**
+     * The moment a Nether or End rod's bobber settles in its medium: a sizzle on lava, a low
+     * portal hum over the void. True once it has landed (water rods: right away, vanilla splashes).
+     */
+    public static boolean landed(FishingHook hook) {
+        net.minecraft.world.entity.player.Player owner = hook.getPlayerOwner();
+        FishingMedium medium = FishingMedium.of(owner);
+        if (medium == FishingMedium.WATER) return true;
+        if (!(hook.level() instanceof ServerLevel level)) return true;
+        net.minecraft.core.BlockPos pos = hook.blockPosition();
+        if (medium.fluidFor(level, pos, level.getFluidState(pos), owner).isEmpty()) return false;
+        double x = hook.getX(), y = hook.getY(), z = hook.getZ();
+        if (medium == FishingMedium.LAVA) {
+            level.playSound(null, x, y, z, net.vg.fishingfrenzy.registry.ModSounds.LAVA_SPLASH.get(), SoundSource.NEUTRAL, 0.8F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+            level.sendParticles(ParticleTypes.LAVA, x, y + 0.1D, z, 4, 0.15D, 0.0D, 0.15D, 0.0D);
+            level.sendParticles(ParticleTypes.SMOKE, x, y + 0.2D, z, 6, 0.15D, 0.05D, 0.15D, 0.01D);
+        } else {
+            level.playSound(null, x, y, z, net.vg.fishingfrenzy.registry.ModSounds.VOID_SPLASH.get(), SoundSource.NEUTRAL, 0.8F, 1.0F);
+            level.sendParticles(ParticleTypes.PORTAL, x, y + 0.2D, z, 16, 0.2D, 0.1D, 0.2D, 0.3D);
+        }
+        return true;
+    }
+
     public static void bite(FishingHook hook, List<ItemStack> onLine) {
         if (!(hook.level() instanceof ServerLevel level)) return;
         double x = hook.getX(), y = hook.getY(), z = hook.getZ();
@@ -45,13 +68,13 @@ public final class BiteFeel {
             level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 0.2D, z, 6, 0.15D, 0.1D, 0.15D, 0.02D);
             level.sendParticles(ParticleTypes.LAVA, x, y + 0.1D, z, 3 + rarity * 2, 0.1D, 0.0D, 0.1D, 0.0D);
         } else if (rarity >= 1) {
-            level.playSound(null, x, y, z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 0.5F + rarity * 0.15F, 1.1F);
+            level.playSound(null, x, y, z, net.vg.fishingfrenzy.registry.ModSounds.HEAVY_SPLASH.get(), SoundSource.NEUTRAL, 0.5F + rarity * 0.15F, 1.1F);
             level.playSound(null, x, y, z, SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.NEUTRAL, 0.9F, 0.55F);
             level.sendParticles(ParticleTypes.SPLASH, x, y + 0.1D, z, 24 + rarity * 12, 0.35D, 0.05D, 0.35D, 0.25D);
             level.sendParticles(ParticleTypes.BUBBLE, x, y - 0.2D, z, 10, 0.3D, 0.1D, 0.3D, 0.1D);
         }
         if (rarity == 3) {
-            level.playSound(null, x, y, z, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.NEUTRAL, 1.0F, 0.5F);
+            level.playSound(null, x, y, z, net.vg.fishingfrenzy.registry.ModSounds.LEGENDARY_BITE.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
             level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.2F, 0.8F);
             level.sendParticles(ParticleTypes.END_ROD, x, y + 0.3D, z, 16, 0.2D, 0.2D, 0.2D, 0.08D);
         }

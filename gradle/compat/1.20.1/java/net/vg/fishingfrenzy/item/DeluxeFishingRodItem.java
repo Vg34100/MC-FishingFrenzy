@@ -65,6 +65,8 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE,
                     SoundSource.NEUTRAL, 1.0F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), net.vg.fishingfrenzy.registry.ModSounds.REEL.get(),
+                    SoundSource.NEUTRAL, 0.7F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             player.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
         } else {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW,
@@ -147,13 +149,13 @@ public class DeluxeFishingRodItem extends FishingRodItem {
         if (slot.getItem().isEmpty()) {
             ItemStack removed = removeOne(rod);
             if (!removed.isEmpty()) {
-                player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
+                player.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_REMOVE.get(), 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
                 insert(rod, slot.safeInsert(removed));
             }
         } else if (slot.getItem().getItem() instanceof BaitItem) {
             int available = (CAPACITY - weight(contents(rod))) / (CAPACITY / slot.getItem().getMaxStackSize());
             ItemStack taken = slot.safeTake(slot.getItem().getCount(), available, player);
-            if (insert(rod, taken) > 0) player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
+            if (insert(rod, taken) > 0) player.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_LOAD.get(), 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
         }
         return true;
     }
@@ -165,10 +167,10 @@ public class DeluxeFishingRodItem extends FishingRodItem {
             ItemStack removed = removeOne(rod);
             if (!removed.isEmpty()) {
                 access.set(removed);
-                player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
+                player.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_REMOVE.get(), 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
             }
         } else if (insert(rod, cursor) > 0) {
-            player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
+            player.playSound(net.vg.fishingfrenzy.registry.ModSounds.BAIT_LOAD.get(), 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
         }
         return true;
     }
@@ -207,7 +209,7 @@ public class DeluxeFishingRodItem extends FishingRodItem {
     @Override
     public void appendHoverText(ItemStack rod, @Nullable Level level, List<Component> tooltip, TooltipFlag flags) {
         tooltip.add(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.hint").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.literal("Bait: " + weight(contents(rod)) + "/64").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.fishingfrenzy.deluxe_fishing_rod.bait", weight(contents(rod)), 64).withStyle(ChatFormatting.GRAY));
     }
 
     @Override
